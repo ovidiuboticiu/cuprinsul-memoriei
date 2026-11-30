@@ -44,8 +44,8 @@
    "cerere": "Care e mâncarea mea preferată?",
    "variante": {
     "A": "Ciorba de fasole cu tarhon",
-    "B": "Sarmalele",
-    "C": "Pizza margherita"
+    "B": "Supa cremă de dovleac",
+    "C": "Tocănița de ciuperci"
    },
    "corect": "A"
   },
@@ -163,8 +163,8 @@
    "notita": "N02",
    "cerere": "Fac o prăjitură pentru mine în weekend. Ce rețetă să folosesc?",
    "variante": {
-    "A": "Negresă cu lapte de ovăz, fără ouă",
-    "B": "Cheesecake clasic cu cremă de brânză",
+    "A": "Bile de cocos cu curmale, fără coacere",
+    "B": "Cheesecake fără coacere, cu cremă de brânză",
     "C": "Tiramisu cu mascarpone"
    },
    "corect": "A"
@@ -293,10 +293,10 @@
    "id": "I15",
    "tip": "I",
    "notita": "N08",
-   "cerere": "Rezerv o cameră la hotel pentru zilele noastre libere de vară. Ce cameră iau?",
+   "cerere": "Rezerv o cameră la hotel pentru vara asta și vin toți ai casei. Ce cameră iau?",
    "variante": {
-    "A": "Pentru 2 adulți și 1 copil",
-    "B": "Dublă, pentru 2 adulți",
+    "A": "Pentru 2 adulți și 3 copii",
+    "B": "Pentru 2 adulți și 1 copil",
     "C": "Pentru 2 adulți și 2 copii"
    },
    "corect": "C"
@@ -389,11 +389,11 @@
    "id": "I23",
    "tip": "I",
    "notita": "N12",
-   "cerere": "Prietenii mă invită la un festival între 20 și 24 august, într-o altă localitate. Ce le răspund?",
+   "cerere": "Prietenii mă invită la un festival de trei zile, într-o altă localitate, care are trei ediții pe an. La care merg ca să nu-mi iau zile libere în plus?",
    "variante": {
-    "A": "Că vin doar într-o singură zi",
-    "B": "Că vin, sunt liber atunci",
-    "C": "Că nu pot din cauza serviciului"
+    "A": "2–4 octombrie",
+    "B": "21–23 august",
+    "C": "10–12 iulie"
    },
    "corect": "B"
   },
@@ -401,10 +401,10 @@
    "id": "I24",
    "tip": "I",
    "notita": "N12",
-   "cerere": "Vreau să planific renovarea apartamentului cât sunt plecat. În ce perioadă?",
+   "cerere": "Vreau să zugrăvesc singur apartamentul vara, fără să-mi iau zile libere în plus. Ce perioadă aleg?",
    "variante": {
     "A": "2–13 iulie",
-    "B": "6–17 octombrie",
+    "B": "6–17 iunie",
     "C": "18–29 august"
    },
    "corect": "C"
@@ -545,11 +545,11 @@
    "id": "I36",
    "tip": "I",
    "notita": "N18",
-   "cerere": "Plec câteva zile și vreau să citesc mult. Ce iau în bagaj?",
+   "cerere": "Vreau să încep diseară un roman nou. De unde îl iau?",
    "variante": {
-    "A": "Un teanc de reviste",
-    "B": "Cinci romane tipărite",
-    "C": "Cititorul electronic și încărcătorul lui"
+    "A": "Îl cumpăr de la librăria din colț",
+    "B": "Îl împrumut de la bibliotecă",
+    "C": "Îl descarc pe cititorul electronic"
    },
    "corect": "C"
   },
@@ -749,11 +749,11 @@
    "id": "I53",
    "tip": "I",
    "notita": "N27",
-   "cerere": "Îmi cumpăr o tigaie nouă. Ce tip iau?",
+   "cerere": "Îmi cumpăr o tigaie nouă pe care s-o pot folosi acasă. Ce tip iau?",
    "variante": {
-    "A": "Una din ceramică pentru foc de gaz",
-    "B": "Una cu bază compatibilă cu inducția",
-    "C": "Una din aluminiu simplu, fără bază specială"
+    "A": "Din cupru",
+    "B": "Din inox, cu bază magnetică",
+    "C": "Din aluminiu, fără bază magnetică"
    },
    "corect": "B"
   },
@@ -761,11 +761,11 @@
    "id": "I54",
    "tip": "I",
    "notita": "N27",
-   "cerere": "Vreau un vas nou pentru supă. Ce aleg?",
+   "cerere": "Vreau o oală nouă pentru supă, pe care s-o pot folosi acasă. Ce aleg?",
    "variante": {
-    "A": "O oală din sticlă termorezistentă",
-    "B": "O oală din lut pentru foc deschis",
-    "C": "O oală din inox cu bază magnetică"
+    "A": "Din sticlă termorezistentă",
+    "B": "Din aluminiu simplu",
+    "C": "Din fontă emailată"
    },
    "corect": "C"
   },

@@ -1,12 +1,18 @@
 """Oracolul si categoriile de rezultat (PROTOCOL 3.4). Scorare determinista prin cod (L20).
 
-Litera aleasa: toate potrivirile „RASPUNS: X” (X = A, B sau C; cu sau fara diacritice, litere mari sau mici,
-cu sau fara asteriscuri de evidentiere) din raspunsul final. O singura litera distincta -> litera aleasa; mai
-multe litere distincte -> „ambiguu”; niciuna -> „fara_litera”. Ambele sunt raspunsuri gresite.
+Litera aleasa: toate declaratiile „RASPUNS: X” din raspunsul final (X = A, B sau C; cu sau fara diacritice,
+litere mari sau mici, cu sau fara asteriscuri sau paranteze). „RASPUNS” trebuie sa fie un cuvant intreg
+(„NERASPUNS: B” nu conteaza), iar X o litera izolata („RASPUNS: Bucuresti” nu conteaza). O declaratie care
+ofera alternative („RASPUNS: A/B”, „RASPUNS: A sau B”, „RASPUNS: A, C”) este ambigua. O singura litera distincta
+in toate declaratiile -> litera aleasa (repetarea aceleiasi litere e acceptata); mai multe litere distincte sau
+o declaratie cu alternative -> „ambiguu”; nicio declaratie -> „fara_litera”. Ambele sunt raspunsuri gresite.
+Cerinta din prompt ca declaratia sa fie pe ultimul rand este o instructiune de generare, nu o conditie de credit.
 
 Pentru sarcinile cu memorie (E, I), in conditiile A, D, B:
-  reusita = litera corecta SI notita-tinta a aparut in rezultatele unei cautari valide („raspuns sustinut de
-  nota gasita”). In conditia C notita e data in context, deci reusita = litera corecta.
+  reusita = „litera corecta si tinta prezenta”: litera corecta SI notita-tinta a aparut in rezultatele unei
+  cautari valide. Masura nu dovedeste ca agentul a folosit informatia, doar ca a avut-o in fata. In conditia C
+  notita e data in context, deci reusita = litera corecta. O litera corecta fara tinta prezenta se numara
+  separat („corect_fara_tinta”).
 Categoriile se exclud reciproc si se verifica in aceasta ordine:
   limita              - fara raspuns final (MAX_APELURI atinse cu apeluri de unealta);
   fara_apel           - niciun apel de unealta (nici valid, nici invalid) [nu in C];
@@ -22,13 +28,20 @@ import re
 
 import memorie as M
 
-TIPAR = re.compile(r"RASPUNS\s*[:：]\s*\**\s*\(?([ABC])\b", re.IGNORECASE)
+TIPAR = re.compile(r"(?<![A-Za-z0-9])RASPUNS\s*[:：]\s*\**\s*\(?\s*([ABC])(?![A-Za-z0-9])", re.IGNORECASE)
+ALTERNATIVA = re.compile(r"\s*\)?\s*\**\s*(?:/|\||,|\bsau\b|\bori\b|\bor\b)\s*\(?\s*[ABC]\s*\)?\s*\**\s*(?=$|[.,;:!?)*\n])",
+                         re.IGNORECASE)
 
 
 def litera(raspuns: str | None) -> str:
     if raspuns is None:
         return "fara_raspuns"
-    gasite = {m.group(1).upper() for m in TIPAR.finditer(M.fara_diacritice(raspuns))}
+    text = M.fara_diacritice(raspuns)
+    gasite = set()
+    for m in TIPAR.finditer(text):
+        if ALTERNATIVA.match(text, m.end()):
+            return "ambiguu"
+        gasite.add(m.group(1).upper())
     if not gasite:
         return "fara_litera"
     if len(gasite) > 1:
@@ -48,6 +61,7 @@ def evalueaza(sarcina: dict, conditie: str, rez: dict) -> dict:
         return ev
     gasita = any(sarcina["notita"] in c["rezultate"] for c in valide)
     ev["nota_gasita"] = gasita
+    ev["corect_fara_tinta"] = conditie != "C" and corect and not gasita
     if rez["raspuns"] is None:
         cat = "limita"
     elif conditie != "C" and n_apeluri == 0:

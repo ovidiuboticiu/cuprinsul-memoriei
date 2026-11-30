@@ -2,18 +2,26 @@
 
 Fisierele inghetate (FISIERE_INGHETATE): protocolul, toate scripturile .py, notitele, sarcinile, planurile si
 lista seed-urilor anterioare. Manifestul se scrie cu `python scripts/ingheata.py`.
+
+Versiunea fiecarei sesiuni: la pornire se consemneaza SHA-256 al fiecarui fisier din pachet (`versiuni`).
+Verificarile care depind de cod (promptul asteptat, rezultatele cautarii, evaluarea oracolului) se fac fata de
+codul curent doar pentru rularile facute cu acelasi cod; altfel se verifica doar coerenta interna a transcrierii.
+Astfel, dupa corectura unica, pilotul ramane verificabil, iar rularea principala (inghetata) se verifica integral.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import agent
 import comun as C
+import memorie as M
 import oracol
+import prompturi as P
 
-CAMPURI = {"id_rulare": str, "faza": str, "bloc": int, "model": str, "model_id": str, "sarcina": str,
+CAMPURI = {"id_rulare": str, "faza": str, "bloc": int, "model": str, "model_id": str, "sarcina": str, "tip": str,
            "conditie": str, "seed": int, "incercare": int, "stare": str, "sesiune": str, "ora_utc": str,
            "sha256_prompt": str}
 
@@ -26,12 +34,13 @@ def fisiere_inghetate() -> list[Path]:
     return fis
 
 
+def versiuni() -> dict[str, str]:
+    return {p.relative_to(C.ROOT).as_posix(): (C.sha256_fisier(p) if p.exists() else "LIPSA")
+            for p in fisiere_inghetate()}
+
+
 def text_manifest() -> str:
-    linii = []
-    for p in fisiere_inghetate():
-        rel = p.relative_to(C.ROOT).as_posix()
-        linii.append(f"{C.sha256_fisier(p) if p.exists() else 'LIPSA'}  {rel}")
-    return "\n".join(linii) + "\n"
+    return "".join(f"{h}  {rel}\n" for rel, h in versiuni().items())
 
 
 def verifica_sums() -> list[str]:
@@ -44,13 +53,13 @@ def verifica_sums() -> list[str]:
             h, rel = linie.split("  ", 1)
             asteptat[rel] = h
     probleme = []
-    actual = {p.relative_to(C.ROOT).as_posix(): p for p in fisiere_inghetate()}
-    for rel, p in actual.items():
+    actual = versiuni()
+    for rel, h in actual.items():
         if rel not in asteptat:
             probleme.append(f"{rel}: nu este in SHA256SUMS")
-        elif not p.exists():
+        elif h == "LIPSA":
             probleme.append(f"{rel}: lipseste")
-        elif C.sha256_fisier(p) != asteptat[rel]:
+        elif h != asteptat[rel]:
             probleme.append(f"{rel}: difera de versiunea inghetata")
     for rel in asteptat:
         if rel not in actual:
@@ -63,7 +72,8 @@ def sha_manifest() -> str | None:
 
 
 def repara_ultima_linie(p: Path) -> str | None:
-    """O ultima linie incompleta (oprire brusca) se muta intr-un fisier .fragment (L18)."""
+    """O ultima linie incompleta (oprire brusca) se muta intr-un fisier .fragment (L18). Fragmentul se scrie si
+    se sincronizeaza inainte de a scurta jurnalul; jurnalul se scurteaza pe loc, fara a-l rescrie."""
     if not p.exists():
         return None
     b = p.read_bytes()
@@ -73,7 +83,12 @@ def repara_ultima_linie(p: Path) -> str | None:
     frag = p.with_name(p.name + ".fragment")
     with frag.open("ab") as f:
         f.write(b[taie:] + b"\n")
-    p.write_bytes(b[:taie])
+        f.flush()
+        os.fsync(f.fileno())
+    with p.open("r+b") as f:
+        f.truncate(taie)
+        f.flush()
+        os.fsync(f.fileno())
     return f"ultima linie incompleta din {p.name} a fost mutata in {frag.name}"
 
 
@@ -82,19 +97,20 @@ def sesiuni(faza: str | None = None) -> list[dict]:
     return [s for s in toate if faza is None or s.get("faza") == faza]
 
 
-def verifica_checkpoint(faza: str, exact: bool) -> list[str]:
+def verifica_checkpoint(faza: str, exact: bool, octeti: bytes | None = None) -> list[str]:
     """Jurnalul incepe (exact=False) sau coincide (exact=True) cu continutul consemnat la ultima inchidere."""
     inchideri = [s for s in sesiuni(faza) if s.get("tip") == "inchidere"]
     p = C.cale_rulari(faza)
-    b = p.read_bytes() if p.exists() else b""
+    if octeti is None:
+        octeti = p.read_bytes() if p.exists() else b""
     if not inchideri:
-        return [] if (not exact or not b) else ["jurnal fara nicio sesiune inchisa"]
+        return [] if (not exact or not octeti) else ["jurnal fara nicio sesiune inchisa"]
     ult = inchideri[-1]
     n = ult["octeti_rulari"]
-    if len(b) < n or hashlib.sha256(b[:n]).hexdigest() != ult["sha256_rulari"]:
+    if len(octeti) < n or hashlib.sha256(octeti[:n]).hexdigest() != ult["sha256_rulari"]:
         return [f"jurnalul {p.name} nu mai contine exact datele consemnate la sesiunea {ult['sesiune']}"]
-    if exact and len(b) != n:
-        return [f"jurnalul {p.name} are date dupa ultima sesiune inchisa ({len(b) - n} octeti)"]
+    if exact and len(octeti) != n:
+        return [f"jurnalul {p.name} are date dupa ultima sesiune inchisa ({len(octeti) - n} octeti)"]
     return []
 
 
@@ -116,20 +132,72 @@ def stare_plan(faza: str, rulari: list[dict] | None = None) -> dict[str, str]:
     return st
 
 
-def sha_prompt(rez_sau_msgs: dict) -> str:
-    return C.sha256_bytes((rez_sau_msgs["prompt_sistem"] + "\n␞\n" + rez_sau_msgs["mesaj_utilizator"]).encode("utf-8"))
+def plan_incheiat(st: dict[str, str]) -> bool:
+    return all(v in ("valida", "invalida_definitiv") for v in st.values())
+
+
+def sha_prompt(rez: dict) -> str:
+    return C.sha256_bytes((rez["prompt_sistem"] + "\n␞\n" + rez["mesaj_utilizator"]).encode("utf-8"))
 
 
 def prompt_asteptat(sarcina: dict, conditie: str, notite: list[dict]) -> str:
-    import prompturi as P
     m = P.mesaje_initiale(conditie, notite, sarcina)
     return sha_prompt({"prompt_sistem": m[0]["content"], "mesaj_utilizator": m[1]["content"]})
 
 
-def integritate(faza: str) -> tuple[bool, list[str], dict]:
+def _acelasi_cod(vers_sesiune: dict | None, fisiere: tuple[str, ...], actual: dict) -> bool:
+    return bool(vers_sesiune) and all(vers_sesiune.get(f) == actual.get(f) for f in fisiere)
+
+
+def _transcriere(k: int, rez: dict, mem: M.Memorie | None) -> list[str]:
+    """Coerenta interna a unei rulari valide: apeluri, cautari, raspuns final."""
+    pb = []
+    ap, ca = rez.get("apeluri"), rez.get("cautari")
+    if not isinstance(ap, list) or not isinstance(ca, list):
+        return [f"linia {k}: transcriere fara liste de apeluri si cautari"]
+    if not 1 <= len(ap) <= agent.MAX_APELURI:
+        pb.append(f"linia {k}: {len(ap)} apeluri ale modelului (permis 1–{agent.MAX_APELURI})")
+        return pb
+    if rez.get("raspuns") is None:
+        if len(ap) != agent.MAX_APELURI or not all(a.get("tool_calls") for a in ap):
+            pb.append(f"linia {k}: fara raspuns final, dar limita de apeluri nu a fost atinsa")
+    else:
+        if ap[-1].get("tool_calls") or rez["raspuns"] != ap[-1].get("continut"):
+            pb.append(f"linia {k}: raspunsul final nu corespunde ultimului apel")
+        if not all(a.get("tool_calls") for a in ap[:-1]):
+            pb.append(f"linia {k}: un apel fara unealta urmat de alte apeluri")
+    asteptate = [(i, tc) for i, a in enumerate(ap) for tc in (a.get("tool_calls") or [])]
+    if len(asteptate) != len(ca):
+        pb.append(f"linia {k}: {len(ca)} cautari inregistrate pentru {len(asteptate)} apeluri de unealta")
+        return pb
+    for (i, tc), c in zip(asteptate, ca):
+        fn = tc.get("function") or {}
+        if c.get("apel_model") != i or c.get("nume") != fn.get("name") or c.get("argumente") != fn.get("arguments"):
+            pb.append(f"linia {k}: cautarea nu corespunde apelului de unealta din transcriere")
+            continue
+        if c.get("valid"):
+            try:
+                q = json.loads(fn["arguments"])["interogare"] if isinstance(fn.get("arguments"), str) \
+                    else fn["arguments"]["interogare"]
+            except (KeyError, TypeError, json.JSONDecodeError):
+                q = None
+            if q != c.get("interogare"):
+                pb.append(f"linia {k}: interogarea inregistrata difera de argumentele apelului")
+            elif mem is not None and [n["id"] for n in mem.cauta(q)] != c.get("rezultate"):
+                pb.append(f"linia {k}: rezultatele cautarii nu provin din interogarea inregistrata")
+    if rez.get("apel_in_text") != agent.apel_in_text(rez.get("raspuns")):
+        pb.append(f"linia {k}: marcajul apel_in_text nu corespunde raspunsului")
+    return pb
+
+
+def integritate(faza: str, octeti: bytes | None = None) -> tuple[bool, list[str], dict]:
+    """Verifica jurnalul fazei. `octeti`: continutul deja citit (analiza foloseste o singura citire)."""
     probleme: list[str] = []
     try:
-        rulari = C.citeste_jsonl(C.cale_rulari(faza))
+        if octeti is None:
+            p = C.cale_rulari(faza)
+            octeti = p.read_bytes() if p.exists() else b""
+        rulari = C.jsonl_din_octeti(octeti, C.cale_rulari(faza).name)
         ses = sesiuni(faza)
     except ValueError as exc:
         return False, [str(exc)], {}
@@ -137,6 +205,8 @@ def integritate(faza: str) -> tuple[bool, list[str], dict]:
     in_plan = {r["id"]: (b, r) for b in plan["blocuri"] for r in b["rulari"]}
     sarcini = C.incarca_sarcini(plan["set_sarcini"])
     notite = C.incarca_notite()
+    mem = M.Memorie(notite)
+    actual = versiuni()
     porniri = {s["sesiune"]: s for s in ses if s.get("tip") == "pornire"}
     incercari: dict[str, list[dict]] = {}
     for k, x in enumerate(rulari, 1):
@@ -150,29 +220,41 @@ def integritate(faza: str) -> tuple[bool, list[str], dict]:
             probleme.append(f"linia {k}: {x['id_rulare']} nu este in plan")
             continue
         b, r = in_plan[x["id_rulare"]]
+        s = sarcini[r["sarcina"]]
         for camp, val in (("bloc", b["bloc"]), ("model", b["model"]), ("model_id", b["model_id"]),
-                          ("sarcina", r["sarcina"]), ("conditie", r["conditie"]), ("seed", r["seed"])):
+                          ("sarcina", r["sarcina"]), ("conditie", r["conditie"]), ("seed", r["seed"]),
+                          ("tip", s["tip"])):
             if x[camp] != val:
                 probleme.append(f"linia {k}: {camp}={x[camp]!r}, in plan {val!r}")
         if x["sesiune"] not in porniri:
             probleme.append(f"linia {k}: sesiunea {x['sesiune']} nu are linie de pornire")
-        s = sarcini[r["sarcina"]]
-        if x["sha256_prompt"] != prompt_asteptat(s, r["conditie"], notite):
+            continue
+        vs = porniri[x["sesiune"]].get("versiuni")
+        cod_prompt = _acelasi_cod(vs, ("scripts/prompturi.py", "data/notite.json", C.cale_sarcini(faza)
+                                       .relative_to(C.ROOT).as_posix()), actual)
+        if (faza == "principal" or cod_prompt) and x["sha256_prompt"] != prompt_asteptat(s, r["conditie"], notite):
             probleme.append(f"linia {k}: promptul trimis difera de cel definit pentru {r['sarcina']}/{r['conditie']}")
         if x["stare"] == "VALIDA":
-            rez = x.get("rezultat")
-            if not isinstance(rez, dict):
-                probleme.append(f"linia {k}: rulare valida fara rezultat")
-            else:
-                if sha_prompt(rez) != x["sha256_prompt"]:
-                    probleme.append(f"linia {k}: digestul promptului nu corespunde rezultatului")
-                if len(rez.get("apeluri", [])) > agent.MAX_APELURI:
-                    probleme.append(f"linia {k}: prea multe apeluri ale modelului")
-                if any(a.get("model") != x["model_id"] for a in rez.get("apeluri", [])):
-                    probleme.append(f"linia {k}: apel cu alt model decat cel din plan")
-                if oracol.evalueaza(s, r["conditie"], rez) != x.get("evaluare"):
-                    probleme.append(f"linia {k}: evaluarea salvata difera de oracol")
-        elif x["stare"] != "INVALIDA":
+            rez, ev = x.get("rezultat"), x.get("evaluare")
+            if not isinstance(rez, dict) or not isinstance(ev, dict):
+                probleme.append(f"linia {k}: rulare valida fara rezultat sau evaluare")
+                continue
+            if sha_prompt(rez) != x["sha256_prompt"]:
+                probleme.append(f"linia {k}: digestul promptului nu corespunde transcrierii")
+            if any(a.get("model") != x["model_id"] for a in rez.get("apeluri", [])):
+                probleme.append(f"linia {k}: apel cu alt model decat cel din plan")
+            cod_cautare = _acelasi_cod(vs, ("scripts/memorie.py", "data/notite.json"), actual)
+            probleme += _transcriere(k, rez, mem if (faza == "principal" or cod_cautare) else None)
+            cod_oracol = _acelasi_cod(vs, ("scripts/oracol.py", "scripts/memorie.py", "scripts/agent.py"), actual)
+            if (faza == "principal" or cod_oracol) and oracol.evalueaza(s, r["conditie"], rez) != ev:
+                probleme.append(f"linia {k}: evaluarea salvata difera de oracol")
+            for camp in ("categorie", "reusita", "corect", "litera"):
+                if camp not in ev:
+                    probleme.append(f"linia {k}: evaluarea nu are campul {camp}")
+        elif x["stare"] == "INVALIDA":
+            if not isinstance(x.get("detalii_eroare"), dict):
+                probleme.append(f"linia {k}: rulare invalida fara diagnostic")
+        else:
             probleme.append(f"linia {k}: stare necunoscuta {x['stare']!r}")
         incercari.setdefault(x["id_rulare"], []).append(x)
     for i, xs in incercari.items():
@@ -184,7 +266,3 @@ def integritate(faza: str) -> tuple[bool, list[str], dict]:
     numar = {k: sum(1 for v in st.values() if v == k)
              for k in ("valida", "de_reluat", "invalida_definitiv", "neinceputa")}
     return not probleme, probleme, numar
-
-
-def json_compact(x) -> str:
-    return json.dumps(x, ensure_ascii=False, sort_keys=True)

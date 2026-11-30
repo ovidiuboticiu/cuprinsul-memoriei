@@ -11,11 +11,19 @@ import json
 import time
 from typing import Callable
 
+import lmstudio
 import memorie as M
 import prompturi as P
 
 MAX_APELURI = 4
 NUME_UNEALTA = P.UNEALTA["function"]["name"]
+SEMNE_APEL_TEXT = ("<tool_call", NUME_UNEALTA, '"name"', "function_call")
+
+
+def apel_in_text(continut: str | None) -> bool:
+    """Tentativa vizibila de apel scrisa ca text in raspunsul final (fara `tool_calls` structurate).
+    Doar pentru lectura pilotului si raportare descriptiva; scorarea ramane cea nativa."""
+    return bool(continut) and any(semn in continut for semn in SEMNE_APEL_TEXT)
 
 
 def _executa(tc: dict, mem: M.Memorie) -> tuple[dict, str]:
@@ -45,7 +53,12 @@ def ruleaza_sarcina(sarcina: dict, conditie: str, notite: list[dict], model_id: 
     raspuns = None
     t0 = time.monotonic()
     for k in range(MAX_APELURI):
-        r = apel(msgs, model_id, seed + k, [P.UNEALTA])
+        try:
+            r = apel(msgs, model_id, seed + k, [P.UNEALTA])
+        except lmstudio.EroareInfrastructura as exc:          # L15: pastram si apelurile deja reusite
+            exc.detalii["apeluri_anterioare"] = apeluri
+            exc.detalii["cautari_anterioare"] = cautari
+            raise
         apeluri.append({k2: r[k2] for k2 in ("model", "system_fingerprint", "finish_reason", "tokeni_prompt",
                                              "tokeni_completare", "durata_s", "continut", "tool_calls")})
         if not r["tool_calls"]:
@@ -56,7 +69,7 @@ def ruleaza_sarcina(sarcina: dict, conditie: str, notite: list[dict], model_id: 
             inreg, text = _executa(tc, mem)
             inreg["apel_model"] = k
             cautari.append(inreg)
-            msgs.append({"role": "tool", "tool_call_id": (tc or {}).get("id") or f"apel_{k}_{i}", "content": text})
-    return {"raspuns": raspuns, "apeluri": apeluri, "cautari": cautari,
+            msgs.append({"role": "tool", "tool_call_id": tc["id"], "content": text})   # ID validat in lmstudio
+    return {"raspuns": raspuns, "apeluri": apeluri, "cautari": cautari, "apel_in_text": apel_in_text(raspuns),
             "timp_s": round(time.monotonic() - t0, 3),
             "prompt_sistem": msgs[0]["content"], "mesaj_utilizator": msgs[1]["content"]}

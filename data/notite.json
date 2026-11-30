@@ -165,7 +165,7 @@
   {
    "id": "N19",
    "titlu": "Naveta",
-   "text": "Merge la serviciu cu bicicleta în fiecare zi, tot anul, inclusiv iarna pe zăpadă.",
+   "text": "Merge la serviciu cu bicicleta la fiecare tură, tot anul, inclusiv iarna pe zăpadă.",
    "interogari_test": [
     "drum la serviciu",
     "bicicleta transport"
@@ -210,7 +210,7 @@
   {
    "id": "N24",
    "titlu": "Studiile",
-   "text": "A absolvit Facultatea de Silvicultură și Exploatări Forestiere din Brașov; are licență în silvicultură.",
+   "text": "A absolvit Facultatea de Silvicultură și Exploatări Forestiere; are licență în silvicultură.",
    "interogari_test": [
     "studii facultate",
     "educatie licenta"

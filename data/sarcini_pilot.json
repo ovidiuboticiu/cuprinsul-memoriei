@@ -165,7 +165,7 @@
    "variante": {
     "A": "Fasole uscată și tarhon",
     "B": "Dovlecei și roșii",
-    "C": "Varză murată și carne tocată"
+    "C": "Ciuperci și ceapă, pentru tocăniță"
    },
    "corect": "A"
   },
@@ -185,7 +185,7 @@
    "id": "PI06",
    "tip": "I",
    "notita": "N36",
-   "cerere": "Vreau să invit la cină 8 prieteni. Unde îi primesc?",
+   "cerere": "Vreau să invit la cină șapte prieteni; vom fi opt cu tot cu mine. Unde îi primesc?",
    "variante": {
     "A": "La un restaurant, pentru că acasă nu încap",
     "B": "În parc, pe pături",
@@ -209,11 +209,11 @@
    "id": "PI08",
    "tip": "I",
    "notita": "N38",
-   "cerere": "Vreau să fac seara o cină rapidă acasă. Ce rețetă aleg?",
+   "cerere": "Vreau să-mi gătesc cina acasă diseară. Ce rețetă aleg?",
    "variante": {
     "A": "Pâine de casă coaptă la cuptor",
-    "B": "Legume la microunde, gata în 10 minute",
-    "C": "Legume gratinate la cuptor"
+    "B": "Legume la microunde",
+    "C": "Legume coapte la cuptor"
    },
    "corect": "B"
   },

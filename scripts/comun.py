@@ -9,6 +9,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
+for _flux in (sys.stdout, sys.stderr):            # consola Windows (cp1252): diacriticele nu opresc programul (L16)
+    if hasattr(_flux, "reconfigure"):
+        try:
+            _flux.reconfigure(encoding="utf-8", errors="replace")
+        except (ValueError, OSError):
+            pass
 
 ROOT = Path(__file__).resolve().parent.parent          # radacina repo-ului = singurul folder activ (L17)
 SCRIPTS = ROOT / "scripts"
@@ -34,6 +40,36 @@ def seteaza_radacina(p: Path) -> None:
     DATA = ROOT / "data"
     REZULTATE = ROOT / "rezultate"
     SUMS = SCRIPTS / "SHA256SUMS"
+
+
+class Rezervare:
+    """Rezervare exclusiva unica pentru orice rulare, raport de pilot sau analiza (L17): un singur proces
+    citeste sau scrie jurnalele la un moment dat. Fisierul se creeaza atomic; daca exista, al doilea proces
+    refuza. Dupa o oprire brusca fisierul ramane si trebuie sters manual, dupa verificare."""
+
+    def __init__(self, scop: str):
+        self.cale = DATA / ".rezervare.lock"
+        self.scop = scop
+        self.fd = None
+
+    def __enter__(self):
+        self.cale.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            self.fd = os.open(self.cale, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            return None
+        os.write(self.fd, f"{self.scop} | pid {os.getpid()} | {acum()}\n".encode("utf-8"))
+        return self
+
+    def __exit__(self, *exc):
+        if self.fd is not None:
+            os.close(self.fd)
+            self.cale.unlink(missing_ok=True)
+        return False
+
+
+MESAJ_REZERVAT = ("OPRIT: experimentul este rezervat de alt proces (data/.rezervare.lock). Daca nu ruleaza nimic "
+                  "altceva, verifica si sterge manual fisierul, apoi porneste din nou.")
 
 
 def acum() -> str:
@@ -77,14 +113,18 @@ def citeste_jsonl(p: Path) -> list[dict]:
     """Citeste un jurnal complet. O linie corupta ridica ValueError (verificarea de integritate o raporteaza)."""
     if not p.exists():
         return []
+    return jsonl_din_octeti(p.read_bytes(), p.name)
+
+
+def jsonl_din_octeti(b: bytes, nume: str = "jurnal") -> list[dict]:
     out = []
-    for i, linie in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+    for i, linie in enumerate(b.decode("utf-8").split("\n"), 1):
         if not linie.strip():
             continue
         try:
             out.append(json.loads(linie))
         except json.JSONDecodeError as exc:
-            raise ValueError(f"{p.name}: linia {i} nu este JSON valid ({exc})") from exc
+            raise ValueError(f"{nume}: linia {i} nu este JSON valid ({exc})") from exc
     return out
 
 

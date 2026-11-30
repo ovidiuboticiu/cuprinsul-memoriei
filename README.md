@@ -6,7 +6,7 @@ Un agent cu memorie externă găsește o informație doar dacă decide s-o caute
 
 Experimentul nu studiază uitarea din antrenare: informația există mereu în memoria externă, iar întrebarea este dacă agentul ajunge la ea.
 
-**Stare:** protocol și cod pregătite pentru auditul unic; pilotul nu a rulat încă. Detaliile sunt în [PROTOCOL.md](PROTOCOL.md).
+**Stare:** protocol și cod corectate după auditul unic; urmează pilotul. Până la înghețare, protocolul este un proiect de preînregistrare. Detaliile sunt în [PROTOCOL.md](PROTOCOL.md).
 
 ## Structura
 
@@ -23,4 +23,4 @@ Cercetare independentă, realizată cu AI, nu de AI: întrebarea, deciziile și 
 
 ## Summary
 
-*Does a small local AI agent consult its memory more often if its system prompt shows only the titles of the stored notes?* This pre-registered experiment compares four conditions on Qwen3.5 4B and 9B (LM Studio, CPU only): a memory-search tool alone; the tool plus a generic reminder; the reminder plus a table of contents of the 40 note titles; and the reminder plus the relevant note given directly. The primary measure is the share of correct answers backed by the retrieved note, on 60 requests whose need for memory is implicit. All materials are in Romanian. Independent research, done with AI rather than by AI.
+*Does a small local AI agent consult its memory more often if its system prompt shows only the titles of the stored notes?* This experiment (a preregistration draft until the protocol is frozen) compares four conditions on Qwen3.5 4B and 9B (LM Studio, CPU only): a memory-search tool alone; the tool plus a generic reminder; the reminder plus a table of contents of the 40 note titles; and the reminder plus the relevant note given directly. The primary measure is “correct letter with the target note present in the search results”, on 60 requests whose need for memory is implicit. All materials are in Romanian. Independent research, done with AI rather than by AI.

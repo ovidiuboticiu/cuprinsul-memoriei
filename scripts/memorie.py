@@ -6,7 +6,8 @@ Cautare BM25 determinista peste cele 40 de notite (titlu + text), fara modele de
 - radacina bruta: la cuvintele de peste 4 litere se taie cea mai lunga terminatie din SUFIXE (daca raman cel
   putin 3 litere), apoi se pastreaza primele 5 litere („orasul” -> „oras”, „masinii” -> „masin”);
 - BM25 cu k1 = 1,5 si b = 0,75; se intorc cel mult K = 3 notite cu scor > 0;
-- la scor egal decide ordinea id-ului notitei (N01 inaintea N02), deci rezultatul e mereu acelasi.
+- ordinea: scorul brut descrescator; la scor exact egal decide ID-ul notitei (N01 inaintea N02). Calculul
+  este acelasi la fiecare rulare (aceleasi operatii, in aceeasi ordine), deci rezultatul e mereu acelasi.
 """
 from __future__ import annotations
 
@@ -73,7 +74,7 @@ class Memorie:
 
     def cauta(self, interogare: str) -> list[dict]:
         sc = [(s, i) for s, i in self.scoruri(interogare) if s > 0]
-        sc.sort(key=lambda x: (-round(x[0], 9), x[1]))
+        sc.sort(key=lambda x: (-x[0], x[1]))        # scorul brut (float, calcul determinist), apoi ID-ul
         pe_id = {n["id"]: n for n in self.notite}
         return [pe_id[i] for _, i in sc[:K]]
 

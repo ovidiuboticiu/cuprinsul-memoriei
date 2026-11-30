@@ -10,7 +10,6 @@ acelasi seed. Coduri de iesire: 0 = sesiune normala, 1 = probleme de integritate
 from __future__ import annotations
 
 import argparse
-import os
 import platform
 import sys
 from datetime import datetime, timezone
@@ -28,39 +27,27 @@ import verifica  # noqa: E402
 MAX_INVALIDE_CONSECUTIVE = 2
 MESAJ_INCALZIRE = [{"role": "user", "content": "Răspunde doar cu: OK"}]
 
-
-class Rezervare:
-    """Rezervare exclusiva a unei faze (L17): fisierul se creeaza atomic; daca exista, a doua sesiune refuza."""
-
-    def __init__(self, cale: Path):
-        self.cale = cale
-        self.fd = None
-
-    def __enter__(self):
-        self.cale.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            self.fd = os.open(self.cale, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        except FileExistsError:
-            return None
-        os.write(self.fd, f"pid {os.getpid()} {C.acum()}\n".encode("utf-8"))
-        return self
-
-    def __exit__(self, *exc):
-        if self.fd is not None:
-            os.close(self.fd)
-            self.cale.unlink(missing_ok=True)
-        return False
+# Mediul declarat de autor la fiecare sesiune (PROTOCOL 4.1): (cheie, intrebare, valoarea din protocol).
+MEDIU_PROTOCOL = [
+    ("lm_studio", "Versiunea și buildul LM Studio", "0.4.29 (Build 2)"),
+    ("runtime", "Runtime GGUF", "CPU llama.cpp (Windows) v2.83.0"),
+    ("cpu_threads", "CPU Threads", "8"),
+    ("gpu_offload", "GPU Offload", "0"),
+    ("context_setat", "Context Length setat pentru modele", str(C.CONTEXT)),
+    ("thinking_oprit", "„Enable Thinking” este oprit la ambele modele, iar LM Studio a fost repornit după "
+                       "ultima schimbare a setării (da/nu)", "da"),
+    ("un_singur_model", "„Only Keep Last JIT Loaded Model” este activ (da/nu)", "da"),
+]
 
 
 def ruleaza_sesiune(faza: str, max_rulari: int | None,
                     apel: Callable = lmstudio.apel,
-                    get_json: Callable[[str], dict | None] = lmstudio.get_json,
+                    get_json: Callable[[str], tuple] = lmstudio.get_json,
                     intrare: Callable[[str], str] = input) -> int:
-    rez = Rezervare(C.DATA / f".sesiune_{faza}.lock")
+    rez = C.Rezervare(f"rulare {faza}")
     with rez as r:
         if r is None:
-            print(f"OPRIT: faza {faza} este deja rezervata ({rez.cale.name}). Daca nu ruleaza alt proces, "
-                  "sterge fisierul manual si porneste din nou.")
+            print(C.MESAJ_REZERVAT)
             return 2
         return _sesiune(faza, max_rulari, apel, get_json, intrare)
 
@@ -73,7 +60,13 @@ def _sesiune(faza, max_rulari, apel, get_json, intrare) -> int:
           f"{', '.join(b['model_id'] for b in plan['blocuri'])} ===")
     print(f"Folder: {C.ROOT}\nJurnal: {fisier}")                                                    # L17
 
-    # 1. Versiunea fisierelor (L09).
+    # 1. Jurnalele (L18): ultima linie incompleta se muta in .fragment, sub rezervare.
+    for p in (C.cale_sesiuni(), fisier):
+        reparat = verifica.repara_ultima_linie(p)
+        if reparat:
+            print(f"Atentie: {reparat}")
+
+    # 2. Versiunea fisierelor (L09) si conditiile fazei.
     probleme_sums = verifica.verifica_sums()
     if probleme_sums:
         if faza == "principal":
@@ -82,21 +75,19 @@ def _sesiune(faza, max_rulari, apel, get_json, intrare) -> int:
         print("Atentie: experimentul nu este (inca) inghetat:\n  " + "\n  ".join(probleme_sums))
     manifest = verifica.sha_manifest()
     if faza == "principal":
-        alte = {s.get("sha256_manifest") for s in verifica.sesiuni("principal")}
+        alte = {s.get("sha256_manifest") for s in verifica.sesiuni("principal") if s.get("tip") in ("pornire", "inchidere")}
         if alte - {manifest}:
             print("OPRIT: manifestul difera de cel consemnat la sesiunile principale anterioare.")
             return 2
         if (C.REZULTATE / "principal" / "rezultate.json").exists():
             print("OPRIT: analiza a fost publicata; rularea principala nu mai continua.")
             return 2
-        if not verifica.sesiuni("pilot"):
-            print("OPRIT: rularea principala cere un pilot inregistrat.")
+        if not verifica.plan_incheiat(verifica.stare_plan("pilot")):
+            print("OPRIT: rularea principala cere pilotul incheiat (toate pozitiile valide sau invalide definitiv).")
             return 2
-
-    # 2. Jurnalul (L18).
-    reparat = verifica.repara_ultima_linie(fisier)
-    if reparat:
-        print(f"Atentie: {reparat}")
+        if not (C.REZULTATE / "pilot" / "reper.json").exists():
+            print("OPRIT: lipseste reperul pilotului (ruleaza scripts/raport_pilot.py --faza pilot).")
+            return 2
     probleme_cp = verifica.verifica_checkpoint(faza, exact=False)
     if probleme_cp:
         print("OPRIT: " + "; ".join(probleme_cp))
@@ -106,20 +97,27 @@ def _sesiune(faza, max_rulari, apel, get_json, intrare) -> int:
         print("OPRIT: probleme de integritate inainte de sesiune:\n  " + "\n  ".join(probleme0))
         return 2
 
-    # 3. Mediul (L08).
-    mediu = {
-        "lm_studio": intrare("Versiunea LM Studio (Enter = 0.4.29): ").strip() or "0.4.29",
-        "runtime": intrare("Runtime GGUF (Enter = CPU llama.cpp (Windows) v2.83.0): ").strip()
-        or "CPU llama.cpp (Windows) v2.83.0",
-        "cpu_threads": intrare("CPU Threads (Enter = 8): ").strip() or "8",
-        "context_setat": intrare(f"Context Length setat pentru modele (Enter = {C.CONTEXT}): ").strip()
-        or str(C.CONTEXT),
-        "python": platform.python_version(), "sistem": platform.platform(),
-        "v1_models": get_json("/v1/models"), "api_v0_models": get_json("/api/v0/models"),
-        "esantionare": lmstudio.ESANTIONARE, "max_tokens": lmstudio.MAX_TOKENS,
-    }
+    # 3. Mediul (L08): valorile declarate de autor, separat de raspunsurile API.
+    declarat, abateri = {}, []
+    for cheie, intrebare, implicit in MEDIU_PROTOCOL:
+        v = intrare(f"{intrebare} (Enter = {implicit}): ").strip() or implicit
+        declarat[cheie] = v
+        if v != implicit:
+            abateri.append(f"{cheie}: declarat {v!r}, protocolul cere {implicit!r}")
+    if abateri:
+        print("Atentie: abateri de la mediul din protocol:\n  " + "\n  ".join(abateri))
+        if faza == "principal":
+            print("OPRIT: rularea principala cere mediul din protocol.")
+            return 2
+    v1, e1 = get_json("/v1/models")
+    v0, e0 = get_json("/api/v0/models")
+    mediu = {"declarat": declarat, "abateri": abateri,
+             "api": {"v1_models": v1, "v1_eroare": e1, "api_v0_models": v0, "api_v0_eroare": e0},
+             "python": platform.python_version(), "sistem": platform.platform(),
+             "esantionare": lmstudio.ESANTIONARE, "max_tokens": lmstudio.MAX_TOKENS}
     C.adauga_linie(C.cale_sesiuni(), {"tip": "pornire", "sesiune": sesiune, "faza": faza, "ora_utc": C.acum(),
-                                      "sha256_manifest": manifest, "mediu": mediu})
+                                      "sha256_manifest": manifest, "versiuni": verifica.versiuni(),
+                                      "mediu": mediu})
 
     sarcini = C.incarca_sarcini(plan["set_sarcini"])
     notite = C.incarca_notite()
@@ -143,18 +141,29 @@ def _sesiune(faza, max_rulari, apel, get_json, intrare) -> int:
                     raise StopIteration
                 if not pregatit:                                                            # L05, L06
                     print(f"\nBlocul {bloc['bloc']}: {bloc['model_id']} (incarcare si incalzire)...")
-                    disp = [m.get("id") for m in (get_json("/v1/models") or {}).get("data", [])]
-                    if bloc["model_id"] not in disp:
-                        oprire, cod_oprire = f"modelul {bloc['model_id']} nu apare in /v1/models", 3
-                        raise StopIteration
-                    try:
-                        apel(MESAJ_INCALZIRE, bloc["model_id"], 1, [])
-                    except lmstudio.EroareInfrastructura as exc:
-                        oprire, cod_oprire = f"incalzirea a esuat: {exc.detalii}", 3
-                        raise StopIteration
-                    pb = lmstudio.verifica_model_incarcat(bloc["model_id"], get_json("/api/v0/models"))
+                    v1b, e1b = get_json("/v1/models")
+                    disp = [m.get("id") for m in (v1b or {}).get("data", []) if isinstance(m, dict)]
+                    pb, incalzire, v0b, e0b = [], None, None, None
+                    if e1b:
+                        pb.append(e1b)
+                    elif bloc["model_id"] not in disp:
+                        pb.append(f"modelul {bloc['model_id']} nu apare in /v1/models")
+                    else:
+                        try:
+                            apel(MESAJ_INCALZIRE, bloc["model_id"], 1, [])
+                        except lmstudio.EroareInfrastructura as exc:
+                            incalzire = exc.detalii
+                            pb.append(f"incalzirea a esuat: {exc.detalii['mesaj']}")
+                        if incalzire is None:
+                            v0b, e0b = get_json("/api/v0/models")          # dovada folosita pentru decizie
+                            pb += lmstudio.verifica_model_incarcat(bloc["model_id"], v0b, e0b)
+                    C.adauga_linie(C.cale_sesiuni(), {
+                        "tip": "bloc", "sesiune": sesiune, "faza": faza, "bloc": bloc["bloc"],
+                        "model_id": bloc["model_id"], "ora_utc": C.acum(), "acceptat": not pb, "probleme": pb,
+                        "v1_models": v1b, "v1_eroare": e1b, "api_v0_models_dupa_incalzire": v0b,
+                        "api_v0_eroare": e0b, "incalzire_eroare": incalzire})
                     if pb:
-                        oprire, cod_oprire = "modelul incarcat nu corespunde: " + "; ".join(pb), 3
+                        oprire, cod_oprire = "verificarea modelului a esuat: " + "; ".join(pb), 3
                         raise StopIteration
                     pregatit = True
                 s = sarcini[x["sarcina"]]
@@ -162,17 +171,18 @@ def _sesiune(faza, max_rulari, apel, get_json, intrare) -> int:
                 try:
                     rezultat = agent.ruleaza_sarcina(s, x["conditie"], notite, bloc["model_id"], x["seed"], apel)
                     stare, detalii, ev = "VALIDA", None, oracol.evalueaza(s, x["conditie"], rezultat)
+                    sha_p = verifica.sha_prompt(rezultat)
                     invalide_consecutive = 0
                 except lmstudio.EroareInfrastructura as exc:                                   # L15
                     rezultat, stare, ev = None, "INVALIDA", None
                     detalii = {**exc.detalii, "fisier_iesire": str(C.cale_rulari(faza))}
+                    sha_p = verifica.prompt_asteptat(s, x["conditie"], notite)
                     invalide_consecutive += 1
                 C.adauga_linie(C.cale_rulari(faza), {
                     "id_rulare": x["id"], "faza": faza, "bloc": bloc["bloc"], "model": bloc["model"],
                     "model_id": bloc["model_id"], "sarcina": x["sarcina"], "tip": s["tip"],
                     "conditie": x["conditie"], "seed": x["seed"], "incercare": incercare, "stare": stare,
-                    "detalii_eroare": detalii, "sesiune": sesiune, "ora_utc": ora,
-                    "sha256_prompt": verifica.prompt_asteptat(s, x["conditie"], notite),
+                    "detalii_eroare": detalii, "sesiune": sesiune, "ora_utc": ora, "sha256_prompt": sha_p,
                     "rezultat": rezultat, "evaluare": ev})
                 efectuate += 1
                 if stare == "VALIDA":
@@ -188,8 +198,8 @@ def _sesiune(faza, max_rulari, apel, get_json, intrare) -> int:
         oprire = "oprita de utilizator (Ctrl+C)"
 
     reparat2 = verifica.repara_ultima_linie(C.cale_rulari(faza))
-    ok, probleme, numar = verifica.integritate(faza)
     date = C.cale_rulari(faza).read_bytes() if C.cale_rulari(faza).exists() else b""
+    ok, probleme, numar = verifica.integritate(faza, date)
     manifest_final = verifica.sha_manifest()
     if manifest_final != manifest:
         ok = False
@@ -208,8 +218,6 @@ def _sesiune(faza, max_rulari, apel, get_json, intrare) -> int:
 
 
 def main() -> int:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--faza", choices=C.FAZE, required=True)
     ap.add_argument("--max-rulari", type=int, default=None)
