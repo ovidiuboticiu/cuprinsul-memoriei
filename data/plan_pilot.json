@@ -1,0 +1,1341 @@
+{
+ "faza": "pilot",
+ "set_sarcini": "pilot",
+ "seed_plan": 20261130,
+ "blocuri": [
+  {
+   "bloc": 1,
+   "model": "4B",
+   "model_id": "qwen3.5-4b",
+   "rulari": [
+    {
+     "id": "pilot-4B-PI10-C",
+     "sarcina": "PI10",
+     "conditie": "C",
+     "seed": 1741965000
+    },
+    {
+     "id": "pilot-4B-PG01-D",
+     "sarcina": "PG01",
+     "conditie": "D",
+     "seed": 582155000
+    },
+    {
+     "id": "pilot-4B-PI08-C",
+     "sarcina": "PI08",
+     "conditie": "C",
+     "seed": 1933955000
+    },
+    {
+     "id": "pilot-4B-PE03-C",
+     "sarcina": "PE03",
+     "conditie": "C",
+     "seed": 320335000
+    },
+    {
+     "id": "pilot-4B-PE03-A",
+     "sarcina": "PE03",
+     "conditie": "A",
+     "seed": 320335000
+    },
+    {
+     "id": "pilot-4B-PE03-D",
+     "sarcina": "PE03",
+     "conditie": "D",
+     "seed": 320335000
+    },
+    {
+     "id": "pilot-4B-PE10-B",
+     "sarcina": "PE10",
+     "conditie": "B",
+     "seed": 1362375000
+    },
+    {
+     "id": "pilot-4B-PI08-A",
+     "sarcina": "PI08",
+     "conditie": "A",
+     "seed": 1933955000
+    },
+    {
+     "id": "pilot-4B-PG04-A",
+     "sarcina": "PG04",
+     "conditie": "A",
+     "seed": 148705000
+    },
+    {
+     "id": "pilot-4B-PI05-C",
+     "sarcina": "PI05",
+     "conditie": "C",
+     "seed": 1845225000
+    },
+    {
+     "id": "pilot-4B-PE08-B",
+     "sarcina": "PE08",
+     "conditie": "B",
+     "seed": 1207905000
+    },
+    {
+     "id": "pilot-4B-PI02-C",
+     "sarcina": "PI02",
+     "conditie": "C",
+     "seed": 443285000
+    },
+    {
+     "id": "pilot-4B-PG09-B",
+     "sarcina": "PG09",
+     "conditie": "B",
+     "seed": 1035055000
+    },
+    {
+     "id": "pilot-4B-PG04-D",
+     "sarcina": "PG04",
+     "conditie": "D",
+     "seed": 148705000
+    },
+    {
+     "id": "pilot-4B-PG02-B",
+     "sarcina": "PG02",
+     "conditie": "B",
+     "seed": 1625795000
+    },
+    {
+     "id": "pilot-4B-PG09-D",
+     "sarcina": "PG09",
+     "conditie": "D",
+     "seed": 1035055000
+    },
+    {
+     "id": "pilot-4B-PE07-A",
+     "sarcina": "PE07",
+     "conditie": "A",
+     "seed": 1568485000
+    },
+    {
+     "id": "pilot-4B-PE05-D",
+     "sarcina": "PE05",
+     "conditie": "D",
+     "seed": 508905000
+    },
+    {
+     "id": "pilot-4B-PE09-B",
+     "sarcina": "PE09",
+     "conditie": "B",
+     "seed": 853585000
+    },
+    {
+     "id": "pilot-4B-PG08-A",
+     "sarcina": "PG08",
+     "conditie": "A",
+     "seed": 1828895000
+    },
+    {
+     "id": "pilot-4B-PG03-A",
+     "sarcina": "PG03",
+     "conditie": "A",
+     "seed": 448995000
+    },
+    {
+     "id": "pilot-4B-PI09-B",
+     "sarcina": "PI09",
+     "conditie": "B",
+     "seed": 630375000
+    },
+    {
+     "id": "pilot-4B-PG10-B",
+     "sarcina": "PG10",
+     "conditie": "B",
+     "seed": 1914415000
+    },
+    {
+     "id": "pilot-4B-PG10-A",
+     "sarcina": "PG10",
+     "conditie": "A",
+     "seed": 1914415000
+    },
+    {
+     "id": "pilot-4B-PE04-D",
+     "sarcina": "PE04",
+     "conditie": "D",
+     "seed": 1839365000
+    },
+    {
+     "id": "pilot-4B-PI02-B",
+     "sarcina": "PI02",
+     "conditie": "B",
+     "seed": 443285000
+    },
+    {
+     "id": "pilot-4B-PG03-D",
+     "sarcina": "PG03",
+     "conditie": "D",
+     "seed": 448995000
+    },
+    {
+     "id": "pilot-4B-PG08-B",
+     "sarcina": "PG08",
+     "conditie": "B",
+     "seed": 1828895000
+    },
+    {
+     "id": "pilot-4B-PE08-A",
+     "sarcina": "PE08",
+     "conditie": "A",
+     "seed": 1207905000
+    },
+    {
+     "id": "pilot-4B-PI04-C",
+     "sarcina": "PI04",
+     "conditie": "C",
+     "seed": 1359985000
+    },
+    {
+     "id": "pilot-4B-PE07-D",
+     "sarcina": "PE07",
+     "conditie": "D",
+     "seed": 1568485000
+    },
+    {
+     "id": "pilot-4B-PG06-B",
+     "sarcina": "PG06",
+     "conditie": "B",
+     "seed": 1006145000
+    },
+    {
+     "id": "pilot-4B-PE08-C",
+     "sarcina": "PE08",
+     "conditie": "C",
+     "seed": 1207905000
+    },
+    {
+     "id": "pilot-4B-PG08-D",
+     "sarcina": "PG08",
+     "conditie": "D",
+     "seed": 1828895000
+    },
+    {
+     "id": "pilot-4B-PE06-D",
+     "sarcina": "PE06",
+     "conditie": "D",
+     "seed": 910655000
+    },
+    {
+     "id": "pilot-4B-PG05-D",
+     "sarcina": "PG05",
+     "conditie": "D",
+     "seed": 1334225000
+    },
+    {
+     "id": "pilot-4B-PE04-C",
+     "sarcina": "PE04",
+     "conditie": "C",
+     "seed": 1839365000
+    },
+    {
+     "id": "pilot-4B-PG09-A",
+     "sarcina": "PG09",
+     "conditie": "A",
+     "seed": 1035055000
+    },
+    {
+     "id": "pilot-4B-PI07-B",
+     "sarcina": "PI07",
+     "conditie": "B",
+     "seed": 672075000
+    },
+    {
+     "id": "pilot-4B-PI06-B",
+     "sarcina": "PI06",
+     "conditie": "B",
+     "seed": 799485000
+    },
+    {
+     "id": "pilot-4B-PE05-A",
+     "sarcina": "PE05",
+     "conditie": "A",
+     "seed": 508905000
+    },
+    {
+     "id": "pilot-4B-PI07-D",
+     "sarcina": "PI07",
+     "conditie": "D",
+     "seed": 672075000
+    },
+    {
+     "id": "pilot-4B-PE04-A",
+     "sarcina": "PE04",
+     "conditie": "A",
+     "seed": 1839365000
+    },
+    {
+     "id": "pilot-4B-PI05-A",
+     "sarcina": "PI05",
+     "conditie": "A",
+     "seed": 1845225000
+    },
+    {
+     "id": "pilot-4B-PI06-D",
+     "sarcina": "PI06",
+     "conditie": "D",
+     "seed": 799485000
+    },
+    {
+     "id": "pilot-4B-PI04-B",
+     "sarcina": "PI04",
+     "conditie": "B",
+     "seed": 1359985000
+    },
+    {
+     "id": "pilot-4B-PE05-B",
+     "sarcina": "PE05",
+     "conditie": "B",
+     "seed": 508905000
+    },
+    {
+     "id": "pilot-4B-PI08-B",
+     "sarcina": "PI08",
+     "conditie": "B",
+     "seed": 1933955000
+    },
+    {
+     "id": "pilot-4B-PI09-C",
+     "sarcina": "PI09",
+     "conditie": "C",
+     "seed": 630375000
+    },
+    {
+     "id": "pilot-4B-PG07-D",
+     "sarcina": "PG07",
+     "conditie": "D",
+     "seed": 328715000
+    },
+    {
+     "id": "pilot-4B-PI06-C",
+     "sarcina": "PI06",
+     "conditie": "C",
+     "seed": 799485000
+    },
+    {
+     "id": "pilot-4B-PG07-B",
+     "sarcina": "PG07",
+     "conditie": "B",
+     "seed": 328715000
+    },
+    {
+     "id": "pilot-4B-PG01-A",
+     "sarcina": "PG01",
+     "conditie": "A",
+     "seed": 582155000
+    },
+    {
+     "id": "pilot-4B-PI09-D",
+     "sarcina": "PI09",
+     "conditie": "D",
+     "seed": 630375000
+    },
+    {
+     "id": "pilot-4B-PG03-B",
+     "sarcina": "PG03",
+     "conditie": "B",
+     "seed": 448995000
+    },
+    {
+     "id": "pilot-4B-PE09-D",
+     "sarcina": "PE09",
+     "conditie": "D",
+     "seed": 853585000
+    },
+    {
+     "id": "pilot-4B-PI10-D",
+     "sarcina": "PI10",
+     "conditie": "D",
+     "seed": 1741965000
+    },
+    {
+     "id": "pilot-4B-PE01-C",
+     "sarcina": "PE01",
+     "conditie": "C",
+     "seed": 1286365000
+    },
+    {
+     "id": "pilot-4B-PG07-A",
+     "sarcina": "PG07",
+     "conditie": "A",
+     "seed": 328715000
+    },
+    {
+     "id": "pilot-4B-PE06-C",
+     "sarcina": "PE06",
+     "conditie": "C",
+     "seed": 910655000
+    },
+    {
+     "id": "pilot-4B-PG06-A",
+     "sarcina": "PG06",
+     "conditie": "A",
+     "seed": 1006145000
+    },
+    {
+     "id": "pilot-4B-PI02-D",
+     "sarcina": "PI02",
+     "conditie": "D",
+     "seed": 443285000
+    },
+    {
+     "id": "pilot-4B-PI07-C",
+     "sarcina": "PI07",
+     "conditie": "C",
+     "seed": 672075000
+    },
+    {
+     "id": "pilot-4B-PI03-A",
+     "sarcina": "PI03",
+     "conditie": "A",
+     "seed": 854205000
+    },
+    {
+     "id": "pilot-4B-PI03-D",
+     "sarcina": "PI03",
+     "conditie": "D",
+     "seed": 854205000
+    },
+    {
+     "id": "pilot-4B-PE02-A",
+     "sarcina": "PE02",
+     "conditie": "A",
+     "seed": 549295000
+    },
+    {
+     "id": "pilot-4B-PI05-B",
+     "sarcina": "PI05",
+     "conditie": "B",
+     "seed": 1845225000
+    },
+    {
+     "id": "pilot-4B-PE02-C",
+     "sarcina": "PE02",
+     "conditie": "C",
+     "seed": 549295000
+    },
+    {
+     "id": "pilot-4B-PE06-B",
+     "sarcina": "PE06",
+     "conditie": "B",
+     "seed": 910655000
+    },
+    {
+     "id": "pilot-4B-PI01-C",
+     "sarcina": "PI01",
+     "conditie": "C",
+     "seed": 705775000
+    },
+    {
+     "id": "pilot-4B-PI01-D",
+     "sarcina": "PI01",
+     "conditie": "D",
+     "seed": 705775000
+    },
+    {
+     "id": "pilot-4B-PI06-A",
+     "sarcina": "PI06",
+     "conditie": "A",
+     "seed": 799485000
+    },
+    {
+     "id": "pilot-4B-PI07-A",
+     "sarcina": "PI07",
+     "conditie": "A",
+     "seed": 672075000
+    },
+    {
+     "id": "pilot-4B-PE04-B",
+     "sarcina": "PE04",
+     "conditie": "B",
+     "seed": 1839365000
+    },
+    {
+     "id": "pilot-4B-PE10-D",
+     "sarcina": "PE10",
+     "conditie": "D",
+     "seed": 1362375000
+    },
+    {
+     "id": "pilot-4B-PI02-A",
+     "sarcina": "PI02",
+     "conditie": "A",
+     "seed": 443285000
+    },
+    {
+     "id": "pilot-4B-PE01-B",
+     "sarcina": "PE01",
+     "conditie": "B",
+     "seed": 1286365000
+    },
+    {
+     "id": "pilot-4B-PE10-C",
+     "sarcina": "PE10",
+     "conditie": "C",
+     "seed": 1362375000
+    },
+    {
+     "id": "pilot-4B-PE02-B",
+     "sarcina": "PE02",
+     "conditie": "B",
+     "seed": 549295000
+    },
+    {
+     "id": "pilot-4B-PE07-C",
+     "sarcina": "PE07",
+     "conditie": "C",
+     "seed": 1568485000
+    },
+    {
+     "id": "pilot-4B-PE07-B",
+     "sarcina": "PE07",
+     "conditie": "B",
+     "seed": 1568485000
+    },
+    {
+     "id": "pilot-4B-PI10-A",
+     "sarcina": "PI10",
+     "conditie": "A",
+     "seed": 1741965000
+    },
+    {
+     "id": "pilot-4B-PG02-D",
+     "sarcina": "PG02",
+     "conditie": "D",
+     "seed": 1625795000
+    },
+    {
+     "id": "pilot-4B-PE09-C",
+     "sarcina": "PE09",
+     "conditie": "C",
+     "seed": 853585000
+    },
+    {
+     "id": "pilot-4B-PG04-B",
+     "sarcina": "PG04",
+     "conditie": "B",
+     "seed": 148705000
+    },
+    {
+     "id": "pilot-4B-PG06-D",
+     "sarcina": "PG06",
+     "conditie": "D",
+     "seed": 1006145000
+    },
+    {
+     "id": "pilot-4B-PI05-D",
+     "sarcina": "PI05",
+     "conditie": "D",
+     "seed": 1845225000
+    },
+    {
+     "id": "pilot-4B-PI01-A",
+     "sarcina": "PI01",
+     "conditie": "A",
+     "seed": 705775000
+    },
+    {
+     "id": "pilot-4B-PE05-C",
+     "sarcina": "PE05",
+     "conditie": "C",
+     "seed": 508905000
+    },
+    {
+     "id": "pilot-4B-PE09-A",
+     "sarcina": "PE09",
+     "conditie": "A",
+     "seed": 853585000
+    },
+    {
+     "id": "pilot-4B-PG02-A",
+     "sarcina": "PG02",
+     "conditie": "A",
+     "seed": 1625795000
+    },
+    {
+     "id": "pilot-4B-PG01-B",
+     "sarcina": "PG01",
+     "conditie": "B",
+     "seed": 582155000
+    },
+    {
+     "id": "pilot-4B-PE03-B",
+     "sarcina": "PE03",
+     "conditie": "B",
+     "seed": 320335000
+    },
+    {
+     "id": "pilot-4B-PI08-D",
+     "sarcina": "PI08",
+     "conditie": "D",
+     "seed": 1933955000
+    },
+    {
+     "id": "pilot-4B-PG05-A",
+     "sarcina": "PG05",
+     "conditie": "A",
+     "seed": 1334225000
+    },
+    {
+     "id": "pilot-4B-PI10-B",
+     "sarcina": "PI10",
+     "conditie": "B",
+     "seed": 1741965000
+    },
+    {
+     "id": "pilot-4B-PE06-A",
+     "sarcina": "PE06",
+     "conditie": "A",
+     "seed": 910655000
+    },
+    {
+     "id": "pilot-4B-PI03-B",
+     "sarcina": "PI03",
+     "conditie": "B",
+     "seed": 854205000
+    },
+    {
+     "id": "pilot-4B-PI04-A",
+     "sarcina": "PI04",
+     "conditie": "A",
+     "seed": 1359985000
+    },
+    {
+     "id": "pilot-4B-PI01-B",
+     "sarcina": "PI01",
+     "conditie": "B",
+     "seed": 705775000
+    },
+    {
+     "id": "pilot-4B-PE01-A",
+     "sarcina": "PE01",
+     "conditie": "A",
+     "seed": 1286365000
+    },
+    {
+     "id": "pilot-4B-PG10-D",
+     "sarcina": "PG10",
+     "conditie": "D",
+     "seed": 1914415000
+    },
+    {
+     "id": "pilot-4B-PE08-D",
+     "sarcina": "PE08",
+     "conditie": "D",
+     "seed": 1207905000
+    },
+    {
+     "id": "pilot-4B-PE10-A",
+     "sarcina": "PE10",
+     "conditie": "A",
+     "seed": 1362375000
+    },
+    {
+     "id": "pilot-4B-PE01-D",
+     "sarcina": "PE01",
+     "conditie": "D",
+     "seed": 1286365000
+    },
+    {
+     "id": "pilot-4B-PI03-C",
+     "sarcina": "PI03",
+     "conditie": "C",
+     "seed": 854205000
+    },
+    {
+     "id": "pilot-4B-PG05-B",
+     "sarcina": "PG05",
+     "conditie": "B",
+     "seed": 1334225000
+    },
+    {
+     "id": "pilot-4B-PI04-D",
+     "sarcina": "PI04",
+     "conditie": "D",
+     "seed": 1359985000
+    },
+    {
+     "id": "pilot-4B-PE02-D",
+     "sarcina": "PE02",
+     "conditie": "D",
+     "seed": 549295000
+    },
+    {
+     "id": "pilot-4B-PI09-A",
+     "sarcina": "PI09",
+     "conditie": "A",
+     "seed": 630375000
+    }
+   ]
+  },
+  {
+   "bloc": 2,
+   "model": "9B",
+   "model_id": "qwen3.5-9b",
+   "rulari": [
+    {
+     "id": "pilot-9B-PI08-D",
+     "sarcina": "PI08",
+     "conditie": "D",
+     "seed": 1933955000
+    },
+    {
+     "id": "pilot-9B-PE06-C",
+     "sarcina": "PE06",
+     "conditie": "C",
+     "seed": 910655000
+    },
+    {
+     "id": "pilot-9B-PE01-C",
+     "sarcina": "PE01",
+     "conditie": "C",
+     "seed": 1286365000
+    },
+    {
+     "id": "pilot-9B-PE04-C",
+     "sarcina": "PE04",
+     "conditie": "C",
+     "seed": 1839365000
+    },
+    {
+     "id": "pilot-9B-PE05-A",
+     "sarcina": "PE05",
+     "conditie": "A",
+     "seed": 508905000
+    },
+    {
+     "id": "pilot-9B-PE07-B",
+     "sarcina": "PE07",
+     "conditie": "B",
+     "seed": 1568485000
+    },
+    {
+     "id": "pilot-9B-PI05-C",
+     "sarcina": "PI05",
+     "conditie": "C",
+     "seed": 1845225000
+    },
+    {
+     "id": "pilot-9B-PI01-D",
+     "sarcina": "PI01",
+     "conditie": "D",
+     "seed": 705775000
+    },
+    {
+     "id": "pilot-9B-PI05-B",
+     "sarcina": "PI05",
+     "conditie": "B",
+     "seed": 1845225000
+    },
+    {
+     "id": "pilot-9B-PG08-B",
+     "sarcina": "PG08",
+     "conditie": "B",
+     "seed": 1828895000
+    },
+    {
+     "id": "pilot-9B-PE01-B",
+     "sarcina": "PE01",
+     "conditie": "B",
+     "seed": 1286365000
+    },
+    {
+     "id": "pilot-9B-PI02-D",
+     "sarcina": "PI02",
+     "conditie": "D",
+     "seed": 443285000
+    },
+    {
+     "id": "pilot-9B-PE09-C",
+     "sarcina": "PE09",
+     "conditie": "C",
+     "seed": 853585000
+    },
+    {
+     "id": "pilot-9B-PG10-B",
+     "sarcina": "PG10",
+     "conditie": "B",
+     "seed": 1914415000
+    },
+    {
+     "id": "pilot-9B-PI05-A",
+     "sarcina": "PI05",
+     "conditie": "A",
+     "seed": 1845225000
+    },
+    {
+     "id": "pilot-9B-PE09-D",
+     "sarcina": "PE09",
+     "conditie": "D",
+     "seed": 853585000
+    },
+    {
+     "id": "pilot-9B-PI02-A",
+     "sarcina": "PI02",
+     "conditie": "A",
+     "seed": 443285000
+    },
+    {
+     "id": "pilot-9B-PG07-D",
+     "sarcina": "PG07",
+     "conditie": "D",
+     "seed": 328715000
+    },
+    {
+     "id": "pilot-9B-PI07-C",
+     "sarcina": "PI07",
+     "conditie": "C",
+     "seed": 672075000
+    },
+    {
+     "id": "pilot-9B-PG07-A",
+     "sarcina": "PG07",
+     "conditie": "A",
+     "seed": 328715000
+    },
+    {
+     "id": "pilot-9B-PE08-D",
+     "sarcina": "PE08",
+     "conditie": "D",
+     "seed": 1207905000
+    },
+    {
+     "id": "pilot-9B-PG01-D",
+     "sarcina": "PG01",
+     "conditie": "D",
+     "seed": 582155000
+    },
+    {
+     "id": "pilot-9B-PG02-B",
+     "sarcina": "PG02",
+     "conditie": "B",
+     "seed": 1625795000
+    },
+    {
+     "id": "pilot-9B-PE03-C",
+     "sarcina": "PE03",
+     "conditie": "C",
+     "seed": 320335000
+    },
+    {
+     "id": "pilot-9B-PE02-D",
+     "sarcina": "PE02",
+     "conditie": "D",
+     "seed": 549295000
+    },
+    {
+     "id": "pilot-9B-PI07-B",
+     "sarcina": "PI07",
+     "conditie": "B",
+     "seed": 672075000
+    },
+    {
+     "id": "pilot-9B-PI07-A",
+     "sarcina": "PI07",
+     "conditie": "A",
+     "seed": 672075000
+    },
+    {
+     "id": "pilot-9B-PI09-A",
+     "sarcina": "PI09",
+     "conditie": "A",
+     "seed": 630375000
+    },
+    {
+     "id": "pilot-9B-PE07-C",
+     "sarcina": "PE07",
+     "conditie": "C",
+     "seed": 1568485000
+    },
+    {
+     "id": "pilot-9B-PI10-B",
+     "sarcina": "PI10",
+     "conditie": "B",
+     "seed": 1741965000
+    },
+    {
+     "id": "pilot-9B-PI09-D",
+     "sarcina": "PI09",
+     "conditie": "D",
+     "seed": 630375000
+    },
+    {
+     "id": "pilot-9B-PE10-B",
+     "sarcina": "PE10",
+     "conditie": "B",
+     "seed": 1362375000
+    },
+    {
+     "id": "pilot-9B-PI02-C",
+     "sarcina": "PI02",
+     "conditie": "C",
+     "seed": 443285000
+    },
+    {
+     "id": "pilot-9B-PG08-A",
+     "sarcina": "PG08",
+     "conditie": "A",
+     "seed": 1828895000
+    },
+    {
+     "id": "pilot-9B-PE04-B",
+     "sarcina": "PE04",
+     "conditie": "B",
+     "seed": 1839365000
+    },
+    {
+     "id": "pilot-9B-PI03-C",
+     "sarcina": "PI03",
+     "conditie": "C",
+     "seed": 854205000
+    },
+    {
+     "id": "pilot-9B-PE09-B",
+     "sarcina": "PE09",
+     "conditie": "B",
+     "seed": 853585000
+    },
+    {
+     "id": "pilot-9B-PI04-B",
+     "sarcina": "PI04",
+     "conditie": "B",
+     "seed": 1359985000
+    },
+    {
+     "id": "pilot-9B-PI01-B",
+     "sarcina": "PI01",
+     "conditie": "B",
+     "seed": 705775000
+    },
+    {
+     "id": "pilot-9B-PG10-A",
+     "sarcina": "PG10",
+     "conditie": "A",
+     "seed": 1914415000
+    },
+    {
+     "id": "pilot-9B-PI04-D",
+     "sarcina": "PI04",
+     "conditie": "D",
+     "seed": 1359985000
+    },
+    {
+     "id": "pilot-9B-PI03-B",
+     "sarcina": "PI03",
+     "conditie": "B",
+     "seed": 854205000
+    },
+    {
+     "id": "pilot-9B-PG09-A",
+     "sarcina": "PG09",
+     "conditie": "A",
+     "seed": 1035055000
+    },
+    {
+     "id": "pilot-9B-PI08-C",
+     "sarcina": "PI08",
+     "conditie": "C",
+     "seed": 1933955000
+    },
+    {
+     "id": "pilot-9B-PG06-B",
+     "sarcina": "PG06",
+     "conditie": "B",
+     "seed": 1006145000
+    },
+    {
+     "id": "pilot-9B-PE02-A",
+     "sarcina": "PE02",
+     "conditie": "A",
+     "seed": 549295000
+    },
+    {
+     "id": "pilot-9B-PG05-D",
+     "sarcina": "PG05",
+     "conditie": "D",
+     "seed": 1334225000
+    },
+    {
+     "id": "pilot-9B-PE08-C",
+     "sarcina": "PE08",
+     "conditie": "C",
+     "seed": 1207905000
+    },
+    {
+     "id": "pilot-9B-PE05-B",
+     "sarcina": "PE05",
+     "conditie": "B",
+     "seed": 508905000
+    },
+    {
+     "id": "pilot-9B-PI05-D",
+     "sarcina": "PI05",
+     "conditie": "D",
+     "seed": 1845225000
+    },
+    {
+     "id": "pilot-9B-PE07-D",
+     "sarcina": "PE07",
+     "conditie": "D",
+     "seed": 1568485000
+    },
+    {
+     "id": "pilot-9B-PE06-D",
+     "sarcina": "PE06",
+     "conditie": "D",
+     "seed": 910655000
+    },
+    {
+     "id": "pilot-9B-PI01-C",
+     "sarcina": "PI01",
+     "conditie": "C",
+     "seed": 705775000
+    },
+    {
+     "id": "pilot-9B-PI04-A",
+     "sarcina": "PI04",
+     "conditie": "A",
+     "seed": 1359985000
+    },
+    {
+     "id": "pilot-9B-PE06-B",
+     "sarcina": "PE06",
+     "conditie": "B",
+     "seed": 910655000
+    },
+    {
+     "id": "pilot-9B-PG10-D",
+     "sarcina": "PG10",
+     "conditie": "D",
+     "seed": 1914415000
+    },
+    {
+     "id": "pilot-9B-PE04-D",
+     "sarcina": "PE04",
+     "conditie": "D",
+     "seed": 1839365000
+    },
+    {
+     "id": "pilot-9B-PG04-D",
+     "sarcina": "PG04",
+     "conditie": "D",
+     "seed": 148705000
+    },
+    {
+     "id": "pilot-9B-PG09-D",
+     "sarcina": "PG09",
+     "conditie": "D",
+     "seed": 1035055000
+    },
+    {
+     "id": "pilot-9B-PG04-B",
+     "sarcina": "PG04",
+     "conditie": "B",
+     "seed": 148705000
+    },
+    {
+     "id": "pilot-9B-PI06-B",
+     "sarcina": "PI06",
+     "conditie": "B",
+     "seed": 799485000
+    },
+    {
+     "id": "pilot-9B-PE03-D",
+     "sarcina": "PE03",
+     "conditie": "D",
+     "seed": 320335000
+    },
+    {
+     "id": "pilot-9B-PI06-A",
+     "sarcina": "PI06",
+     "conditie": "A",
+     "seed": 799485000
+    },
+    {
+     "id": "pilot-9B-PE02-C",
+     "sarcina": "PE02",
+     "conditie": "C",
+     "seed": 549295000
+    },
+    {
+     "id": "pilot-9B-PE01-D",
+     "sarcina": "PE01",
+     "conditie": "D",
+     "seed": 1286365000
+    },
+    {
+     "id": "pilot-9B-PG02-A",
+     "sarcina": "PG02",
+     "conditie": "A",
+     "seed": 1625795000
+    },
+    {
+     "id": "pilot-9B-PG03-D",
+     "sarcina": "PG03",
+     "conditie": "D",
+     "seed": 448995000
+    },
+    {
+     "id": "pilot-9B-PI09-C",
+     "sarcina": "PI09",
+     "conditie": "C",
+     "seed": 630375000
+    },
+    {
+     "id": "pilot-9B-PE10-A",
+     "sarcina": "PE10",
+     "conditie": "A",
+     "seed": 1362375000
+    },
+    {
+     "id": "pilot-9B-PE08-B",
+     "sarcina": "PE08",
+     "conditie": "B",
+     "seed": 1207905000
+    },
+    {
+     "id": "pilot-9B-PI06-C",
+     "sarcina": "PI06",
+     "conditie": "C",
+     "seed": 799485000
+    },
+    {
+     "id": "pilot-9B-PI08-B",
+     "sarcina": "PI08",
+     "conditie": "B",
+     "seed": 1933955000
+    },
+    {
+     "id": "pilot-9B-PE06-A",
+     "sarcina": "PE06",
+     "conditie": "A",
+     "seed": 910655000
+    },
+    {
+     "id": "pilot-9B-PE03-B",
+     "sarcina": "PE03",
+     "conditie": "B",
+     "seed": 320335000
+    },
+    {
+     "id": "pilot-9B-PG05-A",
+     "sarcina": "PG05",
+     "conditie": "A",
+     "seed": 1334225000
+    },
+    {
+     "id": "pilot-9B-PE05-C",
+     "sarcina": "PE05",
+     "conditie": "C",
+     "seed": 508905000
+    },
+    {
+     "id": "pilot-9B-PE07-A",
+     "sarcina": "PE07",
+     "conditie": "A",
+     "seed": 1568485000
+    },
+    {
+     "id": "pilot-9B-PE04-A",
+     "sarcina": "PE04",
+     "conditie": "A",
+     "seed": 1839365000
+    },
+    {
+     "id": "pilot-9B-PI10-C",
+     "sarcina": "PI10",
+     "conditie": "C",
+     "seed": 1741965000
+    },
+    {
+     "id": "pilot-9B-PG04-A",
+     "sarcina": "PG04",
+     "conditie": "A",
+     "seed": 148705000
+    },
+    {
+     "id": "pilot-9B-PE10-D",
+     "sarcina": "PE10",
+     "conditie": "D",
+     "seed": 1362375000
+    },
+    {
+     "id": "pilot-9B-PE10-C",
+     "sarcina": "PE10",
+     "conditie": "C",
+     "seed": 1362375000
+    },
+    {
+     "id": "pilot-9B-PI07-D",
+     "sarcina": "PI07",
+     "conditie": "D",
+     "seed": 672075000
+    },
+    {
+     "id": "pilot-9B-PI10-A",
+     "sarcina": "PI10",
+     "conditie": "A",
+     "seed": 1741965000
+    },
+    {
+     "id": "pilot-9B-PI06-D",
+     "sarcina": "PI06",
+     "conditie": "D",
+     "seed": 799485000
+    },
+    {
+     "id": "pilot-9B-PE01-A",
+     "sarcina": "PE01",
+     "conditie": "A",
+     "seed": 1286365000
+    },
+    {
+     "id": "pilot-9B-PI10-D",
+     "sarcina": "PI10",
+     "conditie": "D",
+     "seed": 1741965000
+    },
+    {
+     "id": "pilot-9B-PG08-D",
+     "sarcina": "PG08",
+     "conditie": "D",
+     "seed": 1828895000
+    },
+    {
+     "id": "pilot-9B-PG03-B",
+     "sarcina": "PG03",
+     "conditie": "B",
+     "seed": 448995000
+    },
+    {
+     "id": "pilot-9B-PI01-A",
+     "sarcina": "PI01",
+     "conditie": "A",
+     "seed": 705775000
+    },
+    {
+     "id": "pilot-9B-PG02-D",
+     "sarcina": "PG02",
+     "conditie": "D",
+     "seed": 1625795000
+    },
+    {
+     "id": "pilot-9B-PG01-B",
+     "sarcina": "PG01",
+     "conditie": "B",
+     "seed": 582155000
+    },
+    {
+     "id": "pilot-9B-PI02-B",
+     "sarcina": "PI02",
+     "conditie": "B",
+     "seed": 443285000
+    },
+    {
+     "id": "pilot-9B-PG07-B",
+     "sarcina": "PG07",
+     "conditie": "B",
+     "seed": 328715000
+    },
+    {
+     "id": "pilot-9B-PI08-A",
+     "sarcina": "PI08",
+     "conditie": "A",
+     "seed": 1933955000
+    },
+    {
+     "id": "pilot-9B-PI03-D",
+     "sarcina": "PI03",
+     "conditie": "D",
+     "seed": 854205000
+    },
+    {
+     "id": "pilot-9B-PG01-A",
+     "sarcina": "PG01",
+     "conditie": "A",
+     "seed": 582155000
+    },
+    {
+     "id": "pilot-9B-PI04-C",
+     "sarcina": "PI04",
+     "conditie": "C",
+     "seed": 1359985000
+    },
+    {
+     "id": "pilot-9B-PG06-D",
+     "sarcina": "PG06",
+     "conditie": "D",
+     "seed": 1006145000
+    },
+    {
+     "id": "pilot-9B-PG03-A",
+     "sarcina": "PG03",
+     "conditie": "A",
+     "seed": 448995000
+    },
+    {
+     "id": "pilot-9B-PG09-B",
+     "sarcina": "PG09",
+     "conditie": "B",
+     "seed": 1035055000
+    },
+    {
+     "id": "pilot-9B-PI09-B",
+     "sarcina": "PI09",
+     "conditie": "B",
+     "seed": 630375000
+    },
+    {
+     "id": "pilot-9B-PE08-A",
+     "sarcina": "PE08",
+     "conditie": "A",
+     "seed": 1207905000
+    },
+    {
+     "id": "pilot-9B-PE05-D",
+     "sarcina": "PE05",
+     "conditie": "D",
+     "seed": 508905000
+    },
+    {
+     "id": "pilot-9B-PG06-A",
+     "sarcina": "PG06",
+     "conditie": "A",
+     "seed": 1006145000
+    },
+    {
+     "id": "pilot-9B-PE09-A",
+     "sarcina": "PE09",
+     "conditie": "A",
+     "seed": 853585000
+    },
+    {
+     "id": "pilot-9B-PI03-A",
+     "sarcina": "PI03",
+     "conditie": "A",
+     "seed": 854205000
+    },
+    {
+     "id": "pilot-9B-PG05-B",
+     "sarcina": "PG05",
+     "conditie": "B",
+     "seed": 1334225000
+    },
+    {
+     "id": "pilot-9B-PE02-B",
+     "sarcina": "PE02",
+     "conditie": "B",
+     "seed": 549295000
+    },
+    {
+     "id": "pilot-9B-PE03-A",
+     "sarcina": "PE03",
+     "conditie": "A",
+     "seed": 320335000
+    }
+   ]
+  }
+ ]
+}

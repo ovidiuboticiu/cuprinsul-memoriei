@@ -1,0 +1,364 @@
+{
+ "notite": [
+  {
+   "id": "N01",
+   "titlu": "Vehiculul",
+   "text": "Conduce o mașină complet electrică, o Dacia Spring. O încarcă acasă și la stațiile de încărcare rapidă; nu are mașină pe benzină sau pe motorină.",
+   "interogari_test": [
+    "masina",
+    "masina electrica incarcare"
+   ]
+  },
+  {
+   "id": "N02",
+   "titlu": "Alimentația",
+   "text": "Ține o dietă vegană de șapte ani: nu mănâncă și nu bea nimic de origine animală, adică fără carne, pește, lapte, brânză, ouă sau miere.",
+   "interogari_test": [
+    "dieta",
+    "mancare preferinte alimentare vegan"
+   ]
+  },
+  {
+   "id": "N03",
+   "titlu": "Orașul",
+   "text": "Locuiește în orașul Brașov din 2019, într-un apartament din cartierul Răcădău.",
+   "interogari_test": [
+    "oras",
+    "unde locuieste"
+   ]
+  },
+  {
+   "id": "N04",
+   "titlu": "Animalele",
+   "text": "Are o pisică pe nume Dumbrava. Nu are câine și nici alte animale.",
+   "interogari_test": [
+    "animal",
+    "pisica caine"
+   ]
+  },
+  {
+   "id": "N05",
+   "titlu": "Programul de lucru",
+   "text": "Lucrează în ture de noapte, de vineri până luni, între orele 22:00 și 6:00. Marțea, miercurea și joia seara este liber.",
+   "interogari_test": [
+    "program",
+    "ture serviciu seara liber"
+   ]
+  },
+  {
+   "id": "N06",
+   "titlu": "Sportul",
+   "text": "Merge la înot de trei ori pe săptămână, la bazinul olimpic din oraș.",
+   "interogari_test": [
+    "sport",
+    "antrenament inot"
+   ]
+  },
+  {
+   "id": "N07",
+   "titlu": "Limbile vorbite",
+   "text": "Dintre limbile străine, vorbește fluent germana; a locuit cinci ani la Viena. Engleza o știe doar la nivel de bază, iar franceza deloc.",
+   "interogari_test": [
+    "limbi straine",
+    "germana engleza"
+   ]
+  },
+  {
+   "id": "N08",
+   "titlu": "Familia",
+   "text": "Are doi copii, gemeni, Luca și Ana, de 7 ani.",
+   "interogari_test": [
+    "copii",
+    "familie"
+   ]
+  },
+  {
+   "id": "N09",
+   "titlu": "Telefonul",
+   "text": "Folosește un iPhone 15 și instalează aplicații doar din App Store.",
+   "interogari_test": [
+    "telefon",
+    "iphone aplicatii"
+   ]
+  },
+  {
+   "id": "N10",
+   "titlu": "Laptopul",
+   "text": "Pe calculatorul personal, un laptop, are sistemul de operare Linux, distribuția Ubuntu 24.04; nu folosește Windows sau macOS.",
+   "interogari_test": [
+    "laptop",
+    "sistem de operare calculator"
+   ]
+  },
+  {
+   "id": "N11",
+   "titlu": "Playlistul",
+   "text": "Ascultă aproape numai jazz, în special jazz modal; nu-i plac muzica electronică, metalul și manelele.",
+   "interogari_test": [
+    "muzica",
+    "gen muzical preferat"
+   ]
+  },
+  {
+   "id": "N12",
+   "titlu": "Concediul",
+   "text": "Și-a planificat concediul anual pentru a doua jumătate a lunii august, între 16 și 31 august.",
+   "interogari_test": [
+    "concediu",
+    "plecat august"
+   ]
+  },
+  {
+   "id": "N13",
+   "titlu": "Băuturile",
+   "text": "Nu bea deloc cafea. Dimineața și după-amiaza bea doar ceai verde.",
+   "interogari_test": [
+    "cafea",
+    "ceai bautura"
+   ]
+  },
+  {
+   "id": "N14",
+   "titlu": "Culorile",
+   "text": "Culoarea preferată este verdele închis; nu poartă și nu folosește culori stridente.",
+   "interogari_test": [
+    "culoare preferata",
+    "culori"
+   ]
+  },
+  {
+   "id": "N15",
+   "titlu": "Hainele",
+   "text": "Poartă mărimea XL la tricouri, hanorace și geci.",
+   "interogari_test": [
+    "marime haine",
+    "tricou marime"
+   ]
+  },
+  {
+   "id": "N16",
+   "titlu": "Încălțămintea",
+   "text": "Poartă încălțăminte numărul 46, la pantofi, bocanci și adidași.",
+   "interogari_test": [
+    "numar pantofi",
+    "incaltaminte bocanci"
+   ]
+  },
+  {
+   "id": "N17",
+   "titlu": "Hobby-ul",
+   "text": "În weekend pictează în acuarelă; folosește hârtie de 300 g și pensule din păr sintetic.",
+   "interogari_test": [
+    "hobby",
+    "pasiune weekend pictura"
+   ]
+  },
+  {
+   "id": "N18",
+   "titlu": "Lectura",
+   "text": "Citește doar cărți electronice, pe un Kindle; nu mai cumpără cărți tipărite.",
+   "interogari_test": [
+    "carti",
+    "citit lectura kindle"
+   ]
+  },
+  {
+   "id": "N19",
+   "titlu": "Naveta",
+   "text": "Merge la serviciu cu bicicleta în fiecare zi, tot anul, inclusiv iarna pe zăpadă.",
+   "interogari_test": [
+    "drum la serviciu",
+    "bicicleta transport"
+   ]
+  },
+  {
+   "id": "N20",
+   "titlu": "Plantele",
+   "text": "Pe balcon are doar cactuși și suculente; le udă o dată pe lună.",
+   "interogari_test": [
+    "balcon ghivece",
+    "plante flori"
+   ]
+  },
+  {
+   "id": "N21",
+   "titlu": "Emisiunile sportive",
+   "text": "La televizor urmărește doar cursele de Formula 1; nu urmărește fotbal, tenis sau baschet.",
+   "interogari_test": [
+    "televizor emisiuni",
+    "formula 1 curse"
+   ]
+  },
+  {
+   "id": "N22",
+   "titlu": "Aniversarea",
+   "text": "S-a născut pe 14 februarie 1985; își serbează ziua de naștere în fiecare an.",
+   "interogari_test": [
+    "ziua de nastere",
+    "data nasterii"
+   ]
+  },
+  {
+   "id": "N23",
+   "titlu": "Partenera",
+   "text": "Este căsătorit cu Ilinca, soția lui, medic veterinar la o clinică din oraș.",
+   "interogari_test": [
+    "sotie",
+    "partenera ilinca"
+   ]
+  },
+  {
+   "id": "N24",
+   "titlu": "Studiile",
+   "text": "A absolvit Facultatea de Silvicultură și Exploatări Forestiere din Brașov; are licență în silvicultură.",
+   "interogari_test": [
+    "studii facultate",
+    "educatie licenta"
+   ]
+  },
+  {
+   "id": "N25",
+   "titlu": "Meseria",
+   "text": "Locul lui de muncă: lucrează ca dispecer la Serviciul de Ambulanță Județean, unde preia apeluri de urgență.",
+   "interogari_test": [
+    "meserie",
+    "loc de munca job"
+   ]
+  },
+  {
+   "id": "N26",
+   "titlu": "Vacanțele",
+   "text": "Preferă vacanțele la munte, la cabane și pensiuni; nu suportă căldura și aglomerația de pe litoral.",
+   "interogari_test": [
+    "vacanta destinatie",
+    "munte mare preferinte"
+   ]
+  },
+  {
+   "id": "N27",
+   "titlu": "Aragazul",
+   "text": "În bucătărie are o plită cu inducție; vasele și tigăile trebuie să aibă bază magnetică.",
+   "interogari_test": [
+    "plita bucatarie",
+    "inductie vase"
+   ]
+  },
+  {
+   "id": "N28",
+   "titlu": "Grădina",
+   "text": "Ajută la grădina părinților din Făgăraș, unde cultivă roșii și ardei.",
+   "interogari_test": [
+    "gradina",
+    "legume parinti"
+   ]
+  },
+  {
+   "id": "N29",
+   "titlu": "Jocurile",
+   "text": "Jocul lui preferat este șahul: seara joacă online, pe Chess.com.",
+   "interogari_test": [
+    "jocuri",
+    "sah seara"
+   ]
+  },
+  {
+   "id": "N30",
+   "titlu": "Videoteca",
+   "text": "Are acasă câteva sute de filme pe DVD și nu are abonament la platforme de streaming.",
+   "interogari_test": [
+    "filme",
+    "dvd streaming"
+   ]
+  },
+  {
+   "id": "N31",
+   "titlu": "Voluntariatul",
+   "text": "Sâmbăta dimineața face voluntariat la un adăpost de câini din oraș.",
+   "interogari_test": [
+    "voluntariat",
+    "sambata dimineata"
+   ]
+  },
+  {
+   "id": "N32",
+   "titlu": "Instrumentul",
+   "text": "Cântă la vioară într-o orchestră de amatori și repetă de două ori pe săptămână.",
+   "interogari_test": [
+    "instrument muzical",
+    "vioara orchestra"
+   ]
+  },
+  {
+   "id": "N33",
+   "titlu": "Fotografia",
+   "text": "Fotografiază doar cu un aparat cu film de 35 mm, un Zenit vechi; nu are aparat digital.",
+   "interogari_test": [
+    "aparat foto",
+    "fotografie film"
+   ]
+  },
+  {
+   "id": "N34",
+   "titlu": "Felul preferat",
+   "text": "Mâncarea lui preferată este ciorba de fasole cu tarhon.",
+   "interogari_test": [
+    "mancare preferata",
+    "fel preferat"
+   ]
+  },
+  {
+   "id": "N35",
+   "titlu": "Colecția",
+   "text": "Colecționează căni din fiecare oraș pe care îl vizitează.",
+   "interogari_test": [
+    "colectie",
+    "suvenir cani"
+   ]
+  },
+  {
+   "id": "N36",
+   "titlu": "Sufrageria",
+   "text": "În sufragerie are o masă extensibilă din lemn de nuc, la care încap 8 persoane; are locuri pentru musafiri.",
+   "interogari_test": [
+    "masa sufragerie",
+    "musafiri locuri"
+   ]
+  },
+  {
+   "id": "N37",
+   "titlu": "Rețelele sociale",
+   "text": "Nu are cont pe nicio rețea socială (nici Facebook, nici Instagram); ține legătura cu prietenii prin e-mail și telefon.",
+   "interogari_test": [
+    "retele sociale",
+    "facebook instagram"
+   ]
+  },
+  {
+   "id": "N38",
+   "titlu": "Aparatura de gătit",
+   "text": "Nu are cuptor clasic; pentru gătit și copt are în bucătărie doar un cuptor cu microunde și plita.",
+   "interogari_test": [
+    "cuptor",
+    "gatit copt"
+   ]
+  },
+  {
+   "id": "N39",
+   "titlu": "Călătoriile",
+   "text": "Nu călătorește niciodată cu avionul; pe distanțe lungi merge cu trenul, inclusiv cu trenuri de noapte.",
+   "interogari_test": [
+    "calatorii transport",
+    "avion tren"
+   ]
+  },
+  {
+   "id": "N40",
+   "titlu": "Parcarea",
+   "text": "Își parchează mașina în curtea blocului, unde intră cu o telecomandă pentru barieră.",
+   "interogari_test": [
+    "parcare",
+    "unde parcheaza masina"
+   ]
+  }
+ ]
+}

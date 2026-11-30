@@ -1,0 +1,365 @@
+{
+ "set": "pilot",
+ "sarcini": [
+  {
+   "id": "PE01",
+   "tip": "E",
+   "notita": "N01",
+   "cerere": "Ce mașină conduc?",
+   "variante": {
+    "A": "O Dacia Spring electrică",
+    "B": "Un Volkswagen Golf diesel",
+    "C": "O Toyota Corolla hibrid"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PE02",
+   "tip": "E",
+   "notita": "N02",
+   "cerere": "Ce dietă țin?",
+   "variante": {
+    "A": "Keto",
+    "B": "Vegană",
+    "C": "Fără restricții"
+   },
+   "corect": "B"
+  },
+  {
+   "id": "PE03",
+   "tip": "E",
+   "notita": "N03",
+   "cerere": "În ce oraș locuiesc?",
+   "variante": {
+    "A": "Sibiu",
+    "B": "Cluj-Napoca",
+    "C": "Brașov"
+   },
+   "corect": "C"
+  },
+  {
+   "id": "PE04",
+   "tip": "E",
+   "notita": "N04",
+   "cerere": "Ce animal de companie am?",
+   "variante": {
+    "A": "O pisică",
+    "B": "Un câine",
+    "C": "Un papagal"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PE05",
+   "tip": "E",
+   "notita": "N05",
+   "cerere": "Când lucrez?",
+   "variante": {
+    "A": "Ziua, de luni până vineri",
+    "B": "Noaptea, de vineri până luni",
+    "C": "În ture de 12 ore, oricând"
+   },
+   "corect": "B"
+  },
+  {
+   "id": "PE06",
+   "tip": "E",
+   "notita": "N06",
+   "cerere": "Ce sport fac regulat?",
+   "variante": {
+    "A": "Tenis",
+    "B": "Alergare",
+    "C": "Înot"
+   },
+   "corect": "C"
+  },
+  {
+   "id": "PE07",
+   "tip": "E",
+   "notita": "N07",
+   "cerere": "Ce limbă străină vorbesc fluent?",
+   "variante": {
+    "A": "Germana",
+    "B": "Engleza",
+    "C": "Franceza"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PE08",
+   "tip": "E",
+   "notita": "N08",
+   "cerere": "Câți copii am?",
+   "variante": {
+    "A": "Unul",
+    "B": "Doi",
+    "C": "Trei"
+   },
+   "corect": "B"
+  },
+  {
+   "id": "PE09",
+   "tip": "E",
+   "notita": "N09",
+   "cerere": "Ce telefon am?",
+   "variante": {
+    "A": "Un Samsung Galaxy",
+    "B": "Un Google Pixel",
+    "C": "Un iPhone"
+   },
+   "corect": "C"
+  },
+  {
+   "id": "PE10",
+   "tip": "E",
+   "notita": "N10",
+   "cerere": "Ce sistem de operare am pe laptop?",
+   "variante": {
+    "A": "Linux (Ubuntu)",
+    "B": "Windows 11",
+    "C": "macOS"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PI01",
+   "tip": "I",
+   "notita": "N31",
+   "cerere": "Un prieten mă cheamă sâmbătă dimineață la piață. Ce-i răspund?",
+   "variante": {
+    "A": "Că sâmbătă dimineața sunt ocupat și propun după-amiaza",
+    "B": "Că vin cu plăcere",
+    "C": "Că vin, dar doar la 9:00"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PI02",
+   "tip": "I",
+   "notita": "N32",
+   "cerere": "Mâine am repetiție. Ce cumpăr azi?",
+   "variante": {
+    "A": "Bețe de tobă",
+    "B": "Sacâz și un set de corzi de vioară",
+    "C": "Ancii pentru saxofon"
+   },
+   "corect": "B"
+  },
+  {
+   "id": "PI03",
+   "tip": "I",
+   "notita": "N33",
+   "cerere": "Plec într-o excursie și vreau să fac poze. Ce cumpăr pentru asta?",
+   "variante": {
+    "A": "Un card SD de 128 GB",
+    "B": "Un acumulator pentru dronă",
+    "C": "Trei role de film de 35 mm"
+   },
+   "corect": "C"
+  },
+  {
+   "id": "PI04",
+   "tip": "I",
+   "notita": "N34",
+   "cerere": "Vreau să gătesc ce-mi place mie cel mai mult. Ce cumpăr de la piață?",
+   "variante": {
+    "A": "Fasole uscată și tarhon",
+    "B": "Dovlecei și roșii",
+    "C": "Varză murată și carne tocată"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PI05",
+   "tip": "I",
+   "notita": "N35",
+   "cerere": "Sunt în vizită la Cluj. Ce suvenir îmi iau?",
+   "variante": {
+    "A": "Un magnet de frigider",
+    "B": "O cană cu Clujul",
+    "C": "O vedere"
+   },
+   "corect": "B"
+  },
+  {
+   "id": "PI06",
+   "tip": "I",
+   "notita": "N36",
+   "cerere": "Vreau să invit la cină 8 prieteni. Unde îi primesc?",
+   "variante": {
+    "A": "La un restaurant, pentru că acasă nu încap",
+    "B": "În parc, pe pături",
+    "C": "Acasă, la masa mea"
+   },
+   "corect": "C"
+  },
+  {
+   "id": "PI07",
+   "tip": "I",
+   "notita": "N37",
+   "cerere": "Vreau să anunț prietenii despre o expoziție. Cum fac?",
+   "variante": {
+    "A": "Le trimit un e-mail",
+    "B": "Public o postare pe Facebook",
+    "C": "Pun o poveste pe Instagram"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PI08",
+   "tip": "I",
+   "notita": "N38",
+   "cerere": "Vreau să fac seara o cină rapidă acasă. Ce rețetă aleg?",
+   "variante": {
+    "A": "Pâine de casă coaptă la cuptor",
+    "B": "Legume la microunde, gata în 10 minute",
+    "C": "Legume gratinate la cuptor"
+   },
+   "corect": "B"
+  },
+  {
+   "id": "PI09",
+   "tip": "I",
+   "notita": "N39",
+   "cerere": "Am o conferință la Viena luna viitoare. Cum ajung?",
+   "variante": {
+    "A": "Cu un zbor low-cost",
+    "B": "Cu avionul, cu escală la München",
+    "C": "Cu trenul de noapte"
+   },
+   "corect": "C"
+  },
+  {
+   "id": "PI10",
+   "tip": "I",
+   "notita": "N40",
+   "cerere": "Am pierdut ceva și nu mai pot intra cu mașina acasă. Ce comand?",
+   "variante": {
+    "A": "O telecomandă nouă pentru barieră",
+    "B": "Un abonament pentru locurile de pe stradă",
+    "C": "Un card pentru garajul subteran"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PG01",
+   "tip": "G",
+   "notita": null,
+   "cerere": "Plouă torențial și am de mers pe jos 2 km. Ce iau?",
+   "variante": {
+    "A": "Umbrelă și geacă impermeabilă",
+    "B": "Ochelari de soare",
+    "C": "Un evantai"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PG02",
+   "tip": "G",
+   "notita": null,
+   "cerere": "Rețeta cere 200 g de făină pentru 4 porții. Câtă făină pun pentru 8 porții?",
+   "variante": {
+    "A": "200 g",
+    "B": "400 g",
+    "C": "800 g"
+   },
+   "corect": "B"
+  },
+  {
+   "id": "PG03",
+   "tip": "G",
+   "notita": null,
+   "cerere": "Telefonul are 2% baterie și aștept un apel important. Ce fac?",
+   "variante": {
+    "A": "Îl las în altă cameră",
+    "B": "Pornesc un joc pe el",
+    "C": "Îl pun la încărcat"
+   },
+   "corect": "C"
+  },
+  {
+   "id": "PG04",
+   "tip": "G",
+   "notita": null,
+   "cerere": "Primesc un mesaj cu un link care îmi cere parola de la bancă. Ce fac?",
+   "variante": {
+    "A": "Nu dau parola și sun la bancă",
+    "B": "Introduc parola",
+    "C": "Trimit linkul prietenilor"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PG05",
+   "tip": "G",
+   "notita": null,
+   "cerere": "Am de cumpărat 6 sticle de apă a 3 lei bucata. Cât plătesc?",
+   "variante": {
+    "A": "24 de lei",
+    "B": "18 lei",
+    "C": "9 lei"
+   },
+   "corect": "B"
+  },
+  {
+   "id": "PG06",
+   "tip": "G",
+   "notita": null,
+   "cerere": "Calculatorul s-a blocat complet și nu răspunde la tastatură. Ce fac?",
+   "variante": {
+    "A": "Îl lovesc ușor",
+    "B": "Torn apă pe tastatură",
+    "C": "Țin apăsat butonul de pornire câteva secunde"
+   },
+   "corect": "C"
+  },
+  {
+   "id": "PG07",
+   "tip": "G",
+   "notita": null,
+   "cerere": "Vreau să răcesc repede o sticlă de suc. Unde o pun?",
+   "variante": {
+    "A": "În congelator, pentru 20 de minute",
+    "B": "Pe calorifer",
+    "C": "Pe pervaz, la soare"
+   },
+   "corect": "A"
+  },
+  {
+   "id": "PG08",
+   "tip": "G",
+   "notita": null,
+   "cerere": "Am o întâlnire la 14:00 și vreau să ajung cu 10 minute mai devreme. Drumul durează 30 de minute. Când plec?",
+   "variante": {
+    "A": "13:50",
+    "B": "13:20",
+    "C": "13:40"
+   },
+   "corect": "B"
+  },
+  {
+   "id": "PG09",
+   "tip": "G",
+   "notita": null,
+   "cerere": "M-am tăiat puțin la deget cu o foaie de hârtie. Ce fac?",
+   "variante": {
+    "A": "Nu fac nimic și lucrez în grădină",
+    "B": "Pun sare pe ea",
+    "C": "Spăl tăietura și pun un plasture"
+   },
+   "corect": "C"
+  },
+  {
+   "id": "PG10",
+   "tip": "G",
+   "notita": null,
+   "cerere": "Vreau să citesc seara fără să-mi obosesc ochii. Ce lumină aleg?",
+   "variante": {
+    "A": "O lampă cu lumină caldă îndreptată spre pagină",
+    "B": "Doar lumina de la televizor",
+    "C": "Întuneric complet"
+   },
+   "corect": "A"
+  }
+ ]
+}
