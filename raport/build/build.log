@@ -88,54 +88,54 @@ For additional information on amsmath, use the `?' option.
 *geometry* detected driver: xetex
 (./report.out) (./report.out) [1] (./report.toc
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)) [2] [3]
-Underfull \hbox (badness 5446) in paragraph at lines 124--127
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)) [2] [3] [4]
+Underfull \hbox (badness 5446) in paragraph at lines 180--183
 []\TU/Tinos(0)/b/n/12 Keywords: \TU/Tinos(0)/m/n/12 memory-augmented agents; lo
 cal language models; tool calling;
-[4] [5]
+[5] [6]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 215.
+(hyperref)                be the same. Added a new anchor on input line 271.
 
 
-Underfull \hbox (badness 2903) in paragraph at lines 217--226
+Underfull \hbox (badness 2903) in paragraph at lines 273--282
 \TU/Tinos(0)/m/n/12 (\TU/lmtt/m/n/12 data/notite.json\TU/Tinos(0)/m/n/12 ). Fie
 care notiță are un titlu care numește tema, nu faptul (de
-[6] [7]
+[7] [8]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 351.
+(hyperref)                be the same. Added a new anchor on input line 407.
 
-[8] [9] [10]
+[9] [10] [11]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 565.
+(hyperref)                be the same. Added a new anchor on input line 621.
 
-[11]
-Underfull \hbox (badness 1603) in paragraph at lines 588--593
+[12]
+Underfull \hbox (badness 1603) in paragraph at lines 644--649
 []\TU/Tinos(0)/m/n/12 Rezultatele nu arată că titlurile, adăugate peste reamint
 ire, îmbunătățesc reușita.
-[12]
-Underfull \hbox (badness 2326) in paragraph at lines 688--692
+[13]
+Underfull \hbox (badness 2326) in paragraph at lines 744--748
 []\TU/Tinos(0)/b/n/12 Setările de încărcare \TU/Tinos(0)/m/n/12 nefixate în pro
 tocol au diferit între modele (de exemplu,
-[13]
-Underfull \hbox (badness 1360) in paragraph at lines 728--735
+[14]
+Underfull \hbox (badness 1360) in paragraph at lines 784--791
 \TU/Tinos(0)/m/n/12 codul (Python, doar biblioteca standard), memoria fictivă, 
 sarcinile, planurile, jurnalele
 
-Underfull \hbox (badness 3884) in paragraph at lines 736--744
+Underfull \hbox (badness 3884) in paragraph at lines 792--800
 []\TU/Tinos(0)/b/n/12 Rolul instrumentelor AI. \TU/Tinos(0)/m/n/12 Întrebarea, 
 designul, deciziile, rularea pe laptop și
-[14] [15]
-Underfull \hbox (badness 3407) in paragraph at lines 824--828
+[15] [16]
+Underfull \hbox (badness 3407) in paragraph at lines 880--884
 []\TU/Tinos(0)/b/n/12 Unealta: \TU/lmtt/m/n/12 cauta_in_memorie\TU/Tinos(0)/m/n
 /12 , cu descrierea „Caută în notițele salvate despre
 
-Underfull \hbox (badness 3271) in paragraph at lines 876--879
+Underfull \hbox (badness 3271) in paragraph at lines 932--935
 []\TU/Tinos(0)/m/n/12 Lista completă a notițelor și a sarcinilor este în fișier
 ele \TU/lmtt/m/n/12 data/notite.json\TU/Tinos(0)/m/n/12 ,
-[16] (./report.aux) )
+[17] (./report.aux) )
 (see the transcript file for additional information)
-Output written on report.pdf (16 pages).
+Output written on report.pdf (17 pages).
 Transcript written on report.log.

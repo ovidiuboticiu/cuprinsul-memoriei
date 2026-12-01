@@ -8,6 +8,22 @@ lang: ro-RO
 
 \Needspace{6\baselineskip}
 
+## Rezumat
+
+**Obiectiv.** Un agent cu memorie externă ajunge la o informație doar dacă decide să o caute. Întrebarea a pornit de la o discuție publică: cum poate un sistem AI să recupereze o informație pe care o are stocată, dacă nu mai „știe” nici măcar că ea există? Studiul testează o soluție simplă: un cuprins format doar din titlurile notițelor, pus în promptul de sistem.
+
+**Metodă.** Un agent local, rulat pe procesor în LM Studio cu modelele Qwen3.5 4B și Qwen3.5 9B, a primit o unealtă de căutare deterministă (BM25) într-o memorie de 40 de notițe fictive despre un utilizator inventat, în limba română. S-au comparat patru condiții, construite prin adăugare: A, doar unealta; D, unealta și o frază generică de reamintire a memoriei; B, D plus cuprinsul cu cele 40 de titluri; C, D plus notița relevantă pusă direct în context (reper de acces direct). Setul final a avut 80 de sarcini cu trei variante de răspuns, dintre care 60 implicite (nevoia de memorie nu este spusă, dar notița decide alegerea corectă). Măsura principală a fost „literă corectă și țintă prezentă” la sarcinile implicite, iar comparația principală, diferența B − D, cu interval de încredere bootstrap pe notițe și prag de relevanță de 15 puncte procentuale. Protocolul a fost auditat o dată, pilotat și înghețat înainte de rularea principală (620 de rulări, toate valide).
+
+**Rezultate.** Comparația principală, B − D, a ieșit **neconcludentă** la ambele modele: +10,0 puncte procentuale la 4B (IC 95%: −3,3 până la +23,3) și +10,0 la 9B (IC 95%: −1,7 până la +21,7). Comparația secundară, B − A (reamintire și cuprins împreună, față de unealta simplă), a arătat un câștig clar la ambele modele: +26,7 puncte la 4B (IC 95%: +10,0 până la +43,3) și +38,3 la 9B (IC 95%: +25,0 până la +53,3). Descriptiv, modelul 4B a lăsat fără nicio căutare 19 din 60 de cereri implicite în condiția A (4 în B), iar modelul 9B a căutat aproape mereu, dar nu a găsit notița la 22 de cereri în A (5 în B). Față de reamintirea singură, cuprinsul nu a crescut căutările inutile la cererile fără nevoie de memorie.
+
+**Concluzie.** Pe aceste modele mici, o unealtă de memorie singură a fost insuficientă: agentul a ajuns la notița potrivită și a răspuns corect la aproximativ jumătate din cererile implicite. Pachetul format din reamintire și cuprins a crescut clar această proporție. Contribuția proprie a titlurilor, peste simpla reamintire, a fost estimată la aproximativ +10 puncte la ambele modele, dar experimentul nu a putut stabili dacă este reală. Rezultatele privesc o memorie mică și curată, o căutare pe cuvinte și sarcini construite ca notița să decidă clar alegerea.
+
+**Cuvinte-cheie:** agenți cu memorie; modele de limbaj locale; apelarea uneltelor; recuperarea informației; inginerie a prompturilor; preînregistrare; bootstrap pe grupuri.
+
+\clearpage
+
+\Needspace{6\baselineskip}
+
 ## Abstract
 
 **Background.** An agent with external memory can only use a stored fact if it decides to look for it. The question came from a public discussion: how can an AI system recover information it has stored but no longer “knows” exists? A simple remedy is a table of contents consisting only of note titles, placed in the system prompt.

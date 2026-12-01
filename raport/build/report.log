@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.19)  1 DEC 2026 22:22
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.19)  1 DEC 2026 22:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -769,23 +769,23 @@ LaTeX Info: Redefining \rmfamily on input line 2.
 LaTeX Info: Redefining \sffamily on input line 2.
 LaTeX Info: Redefining \ttfamily on input line 2.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 12.00128pt on input line 7.
+(Font)              scaled to size 12.00128pt on input line 8.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.40088pt on input line 7.
+(Font)              scaled to size 8.40088pt on input line 8.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.00064pt on input line 7.
+(Font)              scaled to size 6.00064pt on input line 8.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 11.99872pt on input line 7.
+(Font)              scaled to size 11.99872pt on input line 8.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.3991pt on input line 7.
+(Font)              scaled to size 8.3991pt on input line 8.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 7.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 7.
+(Font)              scaled to size 5.99936pt on input line 8.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 8.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 7.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 8.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -797,86 +797,88 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 ] [3
 
+] [4
+
 ]
-Underfull \hbox (badness 5446) in paragraph at lines 124--127
+Underfull \hbox (badness 5446) in paragraph at lines 180--183
 []\TU/Tinos(0)/b/n/12 Keywords: \TU/Tinos(0)/m/n/12 memory-augmented agents; lo
 cal language models; tool calling;
  []
 
-[4] [5
+[5] [6
 
 ]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 215.
+(hyperref)                be the same. Added a new anchor on input line 271.
 
 
-Underfull \hbox (badness 2903) in paragraph at lines 217--226
+Underfull \hbox (badness 2903) in paragraph at lines 273--282
 \TU/Tinos(0)/m/n/12 (\TU/lmtt/m/n/12 data/notite.json\TU/Tinos(0)/m/n/12 ). Fie
 care notiță are un titlu care numește tema, nu faptul (de
  []
 
-[6] [7]
+[7] [8]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 351.
+(hyperref)                be the same. Added a new anchor on input line 407.
 
-[8] [9] [10]
+[9] [10] [11]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 565.
+(hyperref)                be the same. Added a new anchor on input line 621.
 
-[11]
-Underfull \hbox (badness 1603) in paragraph at lines 588--593
+[12]
+Underfull \hbox (badness 1603) in paragraph at lines 644--649
 []\TU/Tinos(0)/m/n/12 Rezultatele nu arată că titlurile, adăugate peste reamint
 ire, îmbunătățesc reușita.
  []
 
-[12]
-Underfull \hbox (badness 2326) in paragraph at lines 688--692
+[13]
+Underfull \hbox (badness 2326) in paragraph at lines 744--748
 []\TU/Tinos(0)/b/n/12 Setările de încărcare \TU/Tinos(0)/m/n/12 nefixate în pro
 tocol au diferit între modele (de exemplu,
  []
 
-[13]
-Underfull \hbox (badness 1360) in paragraph at lines 728--735
+[14]
+Underfull \hbox (badness 1360) in paragraph at lines 784--791
 \TU/Tinos(0)/m/n/12 codul (Python, doar biblioteca standard), memoria fictivă, 
 sarcinile, planurile, jurnalele
  []
 
 
-Underfull \hbox (badness 3884) in paragraph at lines 736--744
+Underfull \hbox (badness 3884) in paragraph at lines 792--800
 []\TU/Tinos(0)/b/n/12 Rolul instrumentelor AI. \TU/Tinos(0)/m/n/12 Întrebarea, 
 designul, deciziile, rularea pe laptop și
  []
 
-[14] [15]
-Underfull \hbox (badness 3407) in paragraph at lines 824--828
+[15] [16]
+Underfull \hbox (badness 3407) in paragraph at lines 880--884
 []\TU/Tinos(0)/b/n/12 Unealta: \TU/lmtt/m/n/12 cauta_in_memorie\TU/Tinos(0)/m/n
 /12 , cu descrierea „Caută în notițele salvate despre
  []
 
 
-Underfull \hbox (badness 3271) in paragraph at lines 876--879
+Underfull \hbox (badness 3271) in paragraph at lines 932--935
 []\TU/Tinos(0)/m/n/12 Lista completă a notițelor și a sarcinilor este în fișier
 ele \TU/lmtt/m/n/12 data/notite.json\TU/Tinos(0)/m/n/12 ,
  []
 
-[16] (./report.aux)
+[17] (./report.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 2E8913A1A4C34A4DDE61A58A2326C48E;5564.
+(rerunfilecheck)             Checksum: 856BD0EEDD870FE5A6CF458099A632C3;5643.
  ) 
 Here is how much of TeX's memory you used:
- 17889 strings out of 476846
- 335257 string characters out of 5803823
+ 17890 strings out of 476846
+ 335266 string characters out of 5803823
  1940627 words of memory out of 5000000
- 39583 multiletter control sequences out of 15000+600000
+ 39584 multiletter control sequences out of 15000+600000
  561666 words of font info for 77 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 79i,7n,114p,378b,454s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,7n,114p,378b,452s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on report.pdf (16 pages).
+Output written on report.pdf (17 pages).
