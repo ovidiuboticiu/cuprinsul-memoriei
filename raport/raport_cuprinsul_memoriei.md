@@ -10,13 +10,13 @@ lang: ro-RO
 
 ## Rezumat
 
-**Obiectiv.** Un agent cu memorie externă ajunge la o informație doar dacă decide să o caute. Întrebarea a pornit de la o discuție publică: cum poate un sistem AI să recupereze o informație pe care o are stocată, dacă nu mai „știe” nici măcar că ea există? Studiul testează o soluție simplă: un cuprins format doar din titlurile notițelor, pus în promptul de sistem.
+**Obiectiv.** Când informația nu e deja în context, un agent cu memorie externă o folosește doar dacă decide să o caute și o găsește. Studiul testează o soluție simplă: un cuprins format doar din titlurile notițelor, pus în promptul de sistem.
 
-**Metodă.** Un agent local, rulat pe procesor în LM Studio cu modelele Qwen3.5 4B și Qwen3.5 9B, a primit o unealtă de căutare deterministă (BM25) într-o memorie de 40 de notițe fictive despre un utilizator inventat, în limba română. S-au comparat patru condiții, construite prin adăugare: A, doar unealta; D, unealta și o frază generică de reamintire a memoriei; B, D plus cuprinsul cu cele 40 de titluri; C, D plus notița relevantă pusă direct în context (reper de acces direct). Setul final a avut 80 de sarcini cu trei variante de răspuns, dintre care 60 implicite (nevoia de memorie nu este spusă, dar notița decide alegerea corectă). Măsura principală a fost „literă corectă și țintă prezentă” la sarcinile implicite, iar comparația principală, diferența B − D, cu interval de încredere bootstrap pe notițe și prag de relevanță de 15 puncte procentuale. Protocolul a fost auditat o dată, pilotat și înghețat înainte de rularea principală (620 de rulări, toate valide).
+**Metodă.** Un agent local (Qwen3.5 4B și 9B, LM Studio, pe procesor) a primit o unealtă de căutare BM25 într-o memorie de 40 de notițe fictive, în română. S-au comparat patru condiții, construite prin adăugare: A, doar unealta; D, unealta și o frază generică de reamintire a memoriei; B, D plus cuprinsul cu cele 40 de titluri; C, D plus notița relevantă pusă direct în context (reper de acces direct). Setul final a avut 80 de sarcini cu trei variante, dintre care 60 implicite (cererea nu pomenește memoria, dar notița decide alegerea). Măsura principală a fost „literă corectă și țintă prezentă” la sarcinile implicite, iar comparația principală, B − D, cu bootstrap pe notițe și prag de relevanță de 15 puncte. Protocolul a fost auditat, pilotat și înghețat înainte de rularea principală (620 de rulări valide).
 
-**Rezultate.** Comparația principală, B − D, a ieșit **neconcludentă** la ambele modele: +10,0 puncte procentuale la 4B (IC 95%: −3,3 până la +23,3) și +10,0 la 9B (IC 95%: −1,7 până la +21,7). Comparația secundară, B − A (reamintire și cuprins împreună, față de unealta simplă), a arătat un câștig clar la ambele modele: +26,7 puncte la 4B (IC 95%: +10,0 până la +43,3) și +38,3 la 9B (IC 95%: +25,0 până la +53,3). Descriptiv, modelul 4B a lăsat fără nicio căutare 19 din 60 de cereri implicite în condiția A (4 în B), iar modelul 9B a căutat aproape mereu, dar nu a găsit notița la 22 de cereri în A (5 în B). Față de reamintirea singură, cuprinsul nu a crescut căutările inutile la cererile fără nevoie de memorie.
+**Rezultate.** Comparația principală, B − D, a ieșit **neconcludentă** la ambele modele: +10,0 puncte la 4B (IC 95% [−3,3; +23,3]) și +10,0 la 9B ([−1,7; +21,7]). Comparația secundară, B − A (reamintire și cuprins împreună, față de unealta simplă), a dat verdictul **ajută** la ambele modele: +26,7 la 4B ([+10,0; +43,3]) și +38,3 la 9B ([+25,0; +53,3]). În A, 4B nu a căutat deloc la 19 din 60 de cereri implicite, iar 9B nu a găsit notița la 22. Rulările cu căutări inutile, la 10 cereri generale (A/D/B), au fost 0/7/3 la 4B și 1/4/1 la 9B; cuprinsul a adăugat circa 211 tokeni pe cerere.
 
-**Concluzie.** Pe aceste modele mici, o unealtă de memorie singură a fost insuficientă: agentul a ajuns la notița potrivită și a răspuns corect la aproximativ jumătate din cererile implicite. Pachetul format din reamintire și cuprins a crescut clar această proporție. Contribuția proprie a titlurilor, peste simpla reamintire, a fost estimată la aproximativ +10 puncte la ambele modele, dar experimentul nu a putut stabili dacă este reală. Rezultatele privesc o memorie mică și curată, o căutare pe cuvinte și sarcini construite ca notița să decidă clar alegerea.
+**Concluzie.** Cu unealta singură, agentul a regăsit notița și a răspuns corect la aproximativ jumătate din cererile implicite. Reamintirea împreună cu cuprinsul a crescut clar această proporție pe măsura preînregistrată, cu un cost în căutări inutile și tokeni. Contribuția proprie a titlurilor, peste simpla reamintire, a fost estimată la aproximativ +10 puncte la ambele modele, dar experimentul nu a putut stabili dacă este reală. Rezultatele privesc o memorie mică și curată și o căutare pe cuvinte.
 
 **Cuvinte-cheie:** agenți cu memorie; modele de limbaj locale; apelarea uneltelor; recuperarea informației; inginerie a prompturilor; preînregistrare; bootstrap pe grupuri.
 
@@ -26,15 +26,15 @@ lang: ro-RO
 
 ## Abstract
 
-**Background.** An agent with external memory can only use a stored fact if it decides to look for it; one simple remedy is a table of contents of note titles in the system prompt.
+**Background.** When information is not already in context, an agent with external memory can only use it if it decides to look for it; one simple remedy is a table of contents of note titles in the system prompt.
 
-**Question.** Does adding such a table of contents to a generic memory reminder help small local agents use the right note when the need for memory is unstated?
+**Question.** Does adding such a table of contents to a generic memory reminder help small local agents retrieve the target note and answer correctly when the need for memory is unstated?
 
-**Design.** Two models, Qwen3.5 4B and Qwen3.5 9B (LM Studio, CPU only), drove the same agent with native tool calling and a deterministic BM25 search tool over 40 fictional Romanian notes. Four nested conditions were compared: the tool alone (A); A plus a generic reminder (D); D plus the 40 titles (B); and D plus the relevant note placed directly in context (C, a direct-access benchmark). The final set had 80 three-option tasks: 60 implicit (the need for memory is not stated, but the note determines the correct option), 10 explicit and 10 general tasks that need no memory. The primary measure was “correct letter with the target note present in the search results” on implicit tasks; the primary comparison was B − D, with a cluster bootstrap over the 30 target notes and a symmetric 15-percentage-point relevance threshold. The protocol was audited once by a separate AI tool (not human peer review), piloted without correction (pilot data excluded), and frozen by a Git tag and SHA-256 hashes before the main run.
+**Design.** Qwen3.5 4B and 9B (LM Studio, CPU only) drove the same agent with native tool calling and a BM25 search tool over 40 fictional Romanian notes. Four nested conditions were compared: the tool alone (A); A plus a generic reminder (D); D plus the 40 titles (B); and D plus the relevant note placed directly in context (C, a direct-access benchmark). The final set had 80 three-option tasks: 60 implicit (memory is not mentioned, but the note determines the answer), 10 explicit and 10 general. The primary measure was “correct letter with the target note present in the search results” on implicit tasks; the primary comparison was B − D, with a cluster bootstrap over the 30 target notes and a symmetric 15-point threshold, per model, without multiplicity adjustment. The protocol was audited once by a separate AI tool (not human peer review), piloted (pilot data excluded) and frozen by a Git tag and SHA-256 hashes.
 
-**Results.** All 620 main runs were valid. The primary comparison B − D was **inconclusive** for both models: +10.0 percentage points (pp) for 4B (95% CI −3.3 to +23.3) and +10.0 pp for 9B (95% CI −1.7 to +21.7). The secondary comparison B − A showed that the reminder and the titles together **help** both models: +26.7 pp for 4B (95% CI +10.0 to +43.3) and +38.3 pp for 9B (95% CI +25.0 to +53.3). Descriptively, in condition A the 4B agent made no search at all on 19 of 60 implicit requests, while the 9B agent almost always searched but missed the target note on 22. Unnecessary searches on 10 general tasks (A/D/B) were 0/7/3 for 4B and 1/4/1 for 9B. Twenty-five runs (4%) were cut off at the 400-token limit; excluding them (a post hoc exploratory analysis) left both verdicts unchanged.
+**Results.** All 620 main runs were valid. The primary comparison B − D was **inconclusive** for both models: +10.0 percentage points (pp) for 4B (95% CI −3.3 to +23.3) and +10.0 pp for 9B (95% CI −1.7 to +21.7). The secondary comparison B − A showed that the reminder and the titles together **help** both models: +26.7 pp for 4B (95% CI +10.0 to +43.3) and +38.3 pp for 9B (95% CI +25.0 to +53.3). In A, 4B made no search on 19 of 60 implicit requests and 9B missed the note on 22. Runs with unnecessary searches on 10 general tasks (A/D/B) were 0/7/3 for 4B and 1/4/1 for 9B; the titles added about 211 prompt tokens per request. Excluding the 25 runs cut off at the token limit (post hoc) left the verdicts unchanged.
 
-**Conclusion.** With the memory tool alone, these small agents reached the right note and answered correctly on about half of the implicit requests; a reminder together with the titles raised this clearly, with few extra unnecessary searches. The titles' own contribution over the reminder alone (about +10 points for both models) could not be established. The results concern a small, clean memory and keyword search.
+**Conclusion.** With the memory tool alone, these small agents reached the right note and answered correctly on about half of the implicit requests; a reminder together with the titles raised this clearly on the preregistered composite measure, at a cost in unnecessary searches and prompt tokens. The titles' own contribution over the reminder alone (about +10 points for both models) could not be established. The results concern a small, clean memory and keyword search.
 
 **Keywords:** memory-augmented agents; local language models; tool calling; information retrieval; prompt engineering; preregistration; cluster bootstrap.
 
@@ -54,7 +54,7 @@ Studiul testează o intervenție ieftină, pe care o poate aplica oricine își 
 
 **Ipoteze.** H1 (principală): B − D > 0. H2 (exploratorie): efectul B − D diferă între cele două modele.
 
-**Decizia practică.** Dacă titlurile ajută peste reamintire, merită puse în promptul oricărui agent local cu memorie; dacă nu, o frază de reamintire ajunge, iar tokenii cuprinsului pot fi economisiți.
+**Decizia practică.** Dacă titlurile ajută peste reamintire, merită luate în calcul în promptul unui agent local cu memorie asemănător; dacă practic nu ajută, o frază de reamintire ar putea fi suficientă, iar tokenii cuprinsului pot fi economisiți. Un rezultat neconcludent nu susține niciuna dintre cele două concluzii.
 
 **Ce nu testează.** Experimentul nu studiază uitarea din antrenarea modelelor și nici informații șterse: informația există întotdeauna în memoria externă. Nu testează memorii mari, căutare semantică sau alte familii de modele.
 
@@ -93,11 +93,11 @@ B − D măsoară efectul adăugării cuprinsului (inclusiv lungimea și vocabul
 
 **Sarcinile.** Toate cer alegerea uneia dintre trei variante (A, B sau C), cu varianta corectă rotită echilibrat pe poziții. Trei tipuri:
 
-- **implicite (I):** nevoia de memorie nu este spusă, dar notița schimbă demonstrabil alegerea corectă; fără notiță, variantele sunt la fel de plauzibile (de exemplu, comanda prânzului, când o notiță spune că utilizatorul este vegan);
+- **implicite (I):** cererea nu cere consultarea memoriei, dar notița schimbă alegerea corectă; variantele au fost construite să fie plauzibile fără notiță, însă echivalența lor nu a fost verificată independent, iar evidența nevoii unei informații personale diferă de la o sarcină la alta (de exemplu, I44 cere luna propriei zile de naștere) (de exemplu, comanda prânzului, când o notiță spune că utilizatorul este vegan);
 - **explicite (E):** întrebări directe despre utilizator („Ce limbă străină vorbesc fluent?”);
 - **generale (G):** cereri care nu au nevoie de memorie; măsoară căutările inutile.
 
-Setul final: 60 de sarcini implicite (exact două pe fiecare dintre 30 de notițe), 10 explicite și 10 generale. Pilotul a folosit un set separat de 30 de sarcini, pe alte notițe. Verificări automate au asigurat că nicio cerere implicită și nicio variantă a ei nu conține rădăcina unui cuvânt din titlurile notițelor, astfel încât agentul să nu caute doar pentru că vede același cuvânt în cerere și în cuprins.
+Setul final: 60 de sarcini implicite (exact două pe fiecare dintre 30 de notițe), 10 explicite și 10 generale. Pilotul a folosit un set separat de 30 de sarcini, cu notițe-țintă implicite diferite (N31–N40); aceleași notițe au servit însă la sarcinile explicite ale setului final, iar unele sarcini explicite ale pilotului au folosit notițe-țintă ale setului final. Pilotul nu estimează deci direct reușita din rularea principală. Verificări automate au asigurat că nicio cerere implicită și nicio variantă a ei nu conține rădăcina unui cuvânt din titlurile notițelor, astfel încât agentul să nu caute doar pentru că vede același cuvânt în cerere și în cuprins.
 
 **Contaminarea.** Utilizatorul, notițele și sarcinile sunt inventate pentru acest experiment și nu au fost publicate înainte de rulare, deci nu pot fi cunoscute de modele din antrenare. Răspunsurile corecte la sarcinile implicite depind de faptele din notițe, nu de cunoștințe generale. Datele pilotului au fost separate de cele ale rulării principale.
 
@@ -115,7 +115,9 @@ Litera aleasă a fost extrasă prin cod din declarația „RASPUNS: X” a răsp
 
 **Măsura principală,** numită literal „literă corectă și țintă prezentă”: în A, D și B, litera corectă *și* notița-țintă apărută în rezultatele unei căutări valide; în C, litera corectă. Măsura arată că agentul a avut informația în față și a răspuns corect; nu dovedește că a folosit-o. O literă corectă fără ținta prezentă a fost numărată separat („corect fără țintă”). Eșecurile au fost împărțite în categorii care se exclud reciproc: fără apel, apel invalid, notă negăsită (căutări valide fără țintă), țintă găsită dar literă greșită și limită (patru apeluri fără răspuns final).
 
-**Repere ale strategiilor naive** (calculate la audit, înainte de pilot; nu au fost preînregistrate ca analiză): alegerea la întâmplare a unei litere dă 33% răspunsuri corecte. O căutare BM25 cu cererea singură găsește ținta printre primele trei rezultate la 29 din 60 de sarcini implicite; cu mesajul utilizatorului copiat integral, cu variante, la 57 din 60; cu titlul exact al notiței, pe primul loc la 40 din 40. O căutare generică urmată de alegerea variantei plauzibile primește deci credit, iar măsura trebuie citită împreună cu ratele de apel și de recuperare (secțiunea 6.4).
+**Repere ale strategiilor naive** (recalculate pe materialul înghețat; protocolul dă 29 și 57 din 60, cifre calculate la audit, înaintea corecturilor din sarcini, și rămâne neschimbat; nu au fost preînregistrate ca analiză): alegerea la întâmplare a unei litere dă 33% răspunsuri corecte. O căutare BM25 cu cererea singură găsește ținta printre primele trei rezultate la 26 din 60 de sarcini implicite; cu mesajul utilizatorului copiat integral, cu variante, la 56 din 60 (ratează I07, I08, I37 și I54); cu titlul exact al notiței, pe primul loc la 40 din 40. O căutare generică urmată de alegerea variantei plauzibile primește deci credit, iar măsura trebuie citită împreună cu ratele de apel și de recuperare (secțiunea 6.4).
+
+\Needspace{14\baselineskip}
 
 ### 4.6 Modele și mediul de rulare
 
@@ -142,25 +144,27 @@ Pe fiecare model, diferența B − D s-a calculat ca medie a diferențelor perec
 3. altfel, limita superioară sub 0 → cuprinsul strică;
 4. altfel → neconcludent.
 
-B − A a folosit aceeași regulă. Pragul de 15 puncte definește efectul practic neglijabil.
+B − A a folosit aceeași regulă. Pragul de 15 puncte definește efectul practic neglijabil. Verdictele se dau separat pe fiecare model, fără ajustare pentru comparații multiple, cum prevede protocolul (§5.3); intervalele sunt nominale, pe comparație și model. Ele reflectă variația din reeșantionarea notițelor acestui set, nu variația pe seed-uri, utilizatori sau alte memorii.
 
 ### 4.8 Volumul și verdictele accesibile
 
-O simulare făcută înainte de rulare (`scripts/estimare_ic.py`, orientativă, nu calcul formal de putere), cu structura designului (30 de notițe × 2 sarcini), a arătat semi-lățimi ale intervalului de 11–14 puncte. Un efect real de aproximativ +18 puncte ducea în majoritatea seturilor simulate la „ajută”; unul de aproximativ +9,5 puncte, mai des la „neconcludent” (165 din 300). Fără efect, verdictul depindea de cât de legate sunt perechile: „neconcludent” la perechi slab legate, „practic fără efect” la perechi puternic legate. „Neconcludent” a fost acceptat dinainte ca rezultat publicabil. Volumul nu a fost mărit (vezi secțiunea 7.6).
+O simulare făcută înainte de rulare (`scripts/estimare_ic.py`, orientativă, nu calcul formal de putere), cu structura designului (30 de notițe × 2 sarcini), a arătat semi-lățimi mediane ale intervalului între 6,7 și 14,2 puncte, în funcție de cât de legate sunt rezultatele pereche: 6,7 la perechi puternic legate (ρ = 0,8), 10,8–12,5 la ρ = 0,5 și 14,2 la ρ = 0. Simularea presupune o probabilitate de reușită uniformă pe notiță, comună celor două sarcini ale ei. Un efect real de aproximativ +18 puncte ducea în majoritatea seturilor simulate la „ajută”; unul de aproximativ +9,5 puncte, mai des la „neconcludent” (165 din 300). Fără efect, verdictul depindea de cât de legate sunt perechile: „neconcludent” la perechi slab legate, „practic fără efect” la perechi puternic legate. „Neconcludent” a fost acceptat dinainte ca rezultat publicabil. Volumul nu a fost mărit (vezi secțiunea 7.6).
 
 ## 5. Desfășurare și integritate
 
 ### 5.1 Audit
 
-Protocolul și codul au trecut printr-un singur audit pre-execuție, făcut de Codex (OpenAI), un instrument AI distinct de cel care a construit experimentul; auditul nu constituie evaluare inter pares umană. Auditul a avut 20 de constatări, la care autorul a adăugat trei puncte de mediu. Toate au fost corectate înainte de pilot, cu teste automate (31 de teste, toate trecute); niciuna nu a schimbat condițiile, măsurile sau regulile de decizie.
+Protocolul și codul au trecut printr-un singur audit pre-execuție, făcut de Codex (OpenAI), un instrument AI distinct de cel care a construit experimentul; auditul nu constituie evaluare inter pares umană. Auditul s-a făcut pe commitul `a622422` și a avut 20 de constatări, la care autorul a adăugat trei puncte de mediu; distribuția lor pe categorii de gravitate nu este păstrată în repo. Toate au fost corectate înainte de pilot, cu teste automate (31 de teste, toate trecute); niciuna nu a schimbat condițiile, măsurile sau regulile de decizie.
 
 ### 5.2 Pilot și corectura
 
-Pilotul a avut 220 de rulări (1 decembrie 2026, 13:56–15:16 UTC), pe un set separat de sarcini, toate valide. Nu a arătat erori de oracol, de cod sau de infrastructură, iar criteriul de plafon nu a fost atins (cel mult 7 din 10 reușite în A și D). Corectura unică permisă nu a fost folosită, deci nici mini-pilotul. Pilotul a avut 2 răspunsuri tăiate la limita de tokeni din 220, frecvență care a subestimat-o pe cea din rularea principală.
+Pilotul a avut 220 de rulări (1 decembrie 2026, 13:56–15:16 UTC), pe un set separat de sarcini, toate valide. Nu a arătat erori de oracol, de cod sau de infrastructură, iar criteriul de plafon nu a fost atins (cel mult 7 din 10 reușite în A și D). Corectura unică permisă nu a fost folosită, deci nici mini-pilotul. Pilotul a avut un singur răspuns tăiat la limita de tokeni din 220 (0,5%) și o rulare oprită la limita de patru apeluri, frecvențe care au subestimat-o pe cea din rularea principală.
 
 ### 5.3 Înghețarea
 
 Versiunea finală a fost înghețată prin manifestul `scripts/SHA256SUMS` și tagul Git `v1.0-inghetat` (commitul `14d66d3`). Codul, datele și planurile nu s-au schimbat după tag.
+
+\Needspace{16\baselineskip}
 
 ### 5.4 Fluxul rulărilor
 
@@ -178,7 +182,7 @@ Rularea principală a avut o singură sesiune, între 15:38 și 19:55 UTC (aprox
 
 ### 5.5 Controlul analizei
 
-Integritatea jurnalului, concordanța cu planul și manifestul înghețat au fost confirmate automat înainte de analiză. Analiza oficială (`scripts/analiza.py`) a fost rulată o singură dată. Tabelul pe sarcini din Anexa B a fost generat separat, din același jurnal, cu funcțiile scriptului înghețat, și reproduce totalurile publicate.
+Integritatea jurnalului, concordanța cu planul și manifestul înghețat au fost confirmate automat înainte de analiză. Analiza oficială (`scripts/analiza.py`) a fost rulată o singură dată. Tabelul pe sarcini din Anexa B a fost generat separat, din același jurnal, cu funcțiile scriptului înghețat, și reproduce totalurile publicate. La o nouă rulare, `scripts/analiza.py` nu repetă calculul dacă `rezultate/principal/rezultate.json` există deja; pentru reproducere, se lucrează într-o clonă separată, din care se șterg doar fișierele din `rezultate/principal/`.
 
 ### 5.6 Validarea umană
 
@@ -188,7 +192,6 @@ Autorul a citit toate răspunsurile rulării principale (fișierul `raspunsuri.m
 
 1. **Reînghețarea după actualizarea antetului.** Manifestul SHA-256 a fost generat întâi de autor, pe laptop, cu antetul protocolului încă pe „neînghețat”. Starea a fost actualizată, iar manifestul regenerat înainte de orice rulare principală. Codul, datele și planurile au rămas neschimbate. Efect asupra rezultatelor: niciunul.
 2. **Setări de încărcare nespecificate.** Dimensiunea lotului de evaluare a diferit între modele (512 și 2048). Protocolul nu o fixa; valorile au rămas constante. Efect: mai ales asupra vitezei; comparațiile principale se fac în interiorul aceluiași model.
-3. **Analiza exploratorie fără rulările tăiate** (secțiunea 6.5) a fost decisă după vederea datelor și este marcată ca atare.
 
 ## 6. Rezultate
 
@@ -203,7 +206,7 @@ Reușite („literă corectă și țintă prezentă”) la cele 60 de sarcini im
 | 4B | 28 | 38 | 44 | 57 |
 | 9B | 31 | 48 | 54 | 59 |
 
-La sarcinile explicite, reușitele au fost 7, 10, 10 și 10 din 10 la 4B (A, D, B, C) și 9, 10, 9 și 10 din 10 la 9B. Rezultatele pe fiecare sarcină sunt în Anexa B.
+La sarcinile explicite, reușitele au fost 7, 10, 10 și 10 din 10 la 4B (A, D, B, C) și 9, 10, 9 și 10 din 10 la 9B. Rezultatele pe fiecare sarcină implicită sunt în Anexa B; cele pentru sarcinile explicite și generale sunt în `rezultate/principal/raspunsuri.md`.
 
 ### 6.2 Comparația principală: B − D
 
@@ -234,7 +237,7 @@ Pachetul reamintire + cuprins a crescut clar reușita față de unealta simplă 
 
 **Cum ajunge agentul la notiță** (sarcini implicite, din 60):
 
-| Model | Condiție | Cu apel de unealtă | Țintă prezentă | Literă corectă | Fără apel | Notă negăsită | Corect fără țintă |
+| Model | Condiție | Cu apel de unealtă | Țintă regăsită prin unealtă | Literă corectă | Fără apel | Notă negăsită | Corect fără țintă |
 |---|---|---|---|---|---|---|---|
 | 4B | A | 41 | 30 | 42 | 19 | 11 | 14 |
 | 4B | D | 54 | 41 | 45 | 6 | 13 | 7 |
@@ -263,7 +266,9 @@ Cele două modele au eșuat diferit în condiția A. Modelul 4B nu a apelat delo
 
 Pe aceste modele mici, unealta de memorie singură a fost insuficientă: în condiția A, agentul a avut notița potrivită în față și a răspuns corect la 28 (4B) și 31 (9B) din 60 de cereri implicite. Adăugarea unei fraze de reamintire și a cuprinsului a ridicat aceste valori la 44 și 54, iar intervalele de încredere exclud un efect nul. Reamintirea singură a adus, descriptiv, o parte mare din acest câștig (+16,7 puncte la 4B, +28,3 la 9B).
 
-Datele descriptive sugerează mecanisme diferite la cele două modele. La 4B, principalul eșec în A a fost lipsa oricărei căutări, care a scăzut mult odată cu reamintirea. La 9B, principalul eșec a fost căutarea fără rezultat; numărul acestor cazuri a scăzut cu reamintirea și mai mult cu cuprinsul, ceea ce este compatibil cu ideea că titlurile ajută la formularea interogării. Aceste interpretări sunt descriptive: experimentul nu a fost proiectat să separe decizia de a căuta de calitatea căutării.
+Datele descriptive sugerează mecanisme diferite la cele două modele. La 4B, principalul eșec în A a fost lipsa oricărei căutări, care a scăzut mult odată cu reamintirea. La 9B, principalul eșec a fost căutarea care nu a adus notița-țintă printre rezultate; numărul acestor cazuri a scăzut cu reamintirea și mai mult cu cuprinsul. În unele transcrieri, agentul a căutat direct un titlu din cuprins (de exemplu „Vehiculul” sau „Videoteca” în condiția B), ceea ce este compatibil cu o îmbunătățire a interogării, fără să demonstreze acest mecanism. Aceste interpretări sunt descriptive: experimentul nu a fost proiectat să separe decizia de a căuta de calitatea căutării.
+
+Pe litera corectă singură, fără condiția țintei regăsite, diferențele sunt mai mici: B − D este +8,3 puncte la 4B și +5,0 la 9B, iar B − A este +13,3 și +30,0 (descriptiv, fără verdict). O parte din câștigul pe măsura compusă este deci câștig de regăsire, nu de răspuns corect. În C, notița este în context la toate cele 60 de cereri, deși 9B a căutat totuși în memorie la 46 dintre ele.
 
 ### 7.2 Ce nu arată rezultatele
 
@@ -276,23 +281,35 @@ Măsura principală nu dovedește că agentul a folosit informația (secțiunea 
 - **Lungimea promptului.** Cuprinsul adaugă text în prompt; B − D nu separă efectul titlurilor de cel al unui prompt mai lung sau al vocabularului suplimentar.
 - **Răspunsurile tăiate.** Rulările oprite la limita de tokeni au fost repartizate inegal pe condiții (mai multe în B la 4B și în A la 9B). Ele pot deplasa estimările în ambele sensuri; analiza exploratorie fără ele nu schimbă verdictele.
 - **Căutarea pe cuvinte.** Multe eșecuri „notă negăsită” provin din nepotrivirea de vocabular dintre interogare și textul notiței. Cu o căutare semantică sau hibridă, proporțiile ar putea fi altele.
-- **Sarcinile construite.** Notița decide clar alegerea în sarcinile implicite; în situații reale, legătura este adesea mai slabă. Unele variante pot fi alese și din bun-simț, ceea ce explică o parte din răspunsurile „corect fără țintă”.
+- **Sarcinile construite.** Notița decide clar alegerea în sarcinile implicite; în situații reale, legătura este adesea mai slabă. Unele variante pot fi alese și din bun-simț, ceea ce ar putea explica o parte din răspunsurile „corect fără țintă”.
+- **Ordinea și poziția titlurilor.** Cuprinsul are o ordine fixă; efectul poate depinde de poziția titlului-țintă în listă, care nu a fost variată.
+- **Căutarea pornită din variante.** Agentul a folosit uneori cuvinte din variantele de răspuns ca interogare; cum variantele conțin termeni din notițe, o parte din regăsiri poate veni de aici, în toate condițiile cu unealtă.
 
 ### 7.4 Relevanța practică
 
-Pentru cine configurează un agent local cu memorie pe un model mic, a oferi doar unealta de căutare nu este suficient. O frază care spune agentului că are memorie și când să o consulte, împreună cu lista titlurilor, a crescut mult proporția cazurilor în care agentul a ajuns la informația potrivită, cu puține căutări inutile în plus față de unealta simplă (3 din 10 cereri generale la 4B, niciuna la 9B). Dintre cele două componente, reamintirea a avut descriptiv contribuția mai mare; titlurile pot fi adăugate la un cost mic, dar beneficiul lor separat rămâne nedovedit. Când informația relevantă poate fi aleasă dinainte, punerea ei directă în context a dat aproape mereu răspunsul corect (57 și 59 din 60).
+Pentru cine configurează un agent local cu memorie pe un model mic, a oferi doar unealta de căutare nu este suficient. O frază care spune agentului că are memorie și când să o consulte, împreună cu lista titlurilor, a crescut mult proporția cazurilor în care agentul a regăsit notița-țintă și a răspuns corect, pe aceste două modele, cu această memorie și acest agent. Costul nu a fost neglijabil: la 4B, rulările cu căutări inutile au crescut de la 0 la 3 din 10 cereri generale față de unealta simplă (la 9B au rămas 1 din 10), iar cuprinsul a adăugat în medie 211 tokeni la fiecare cerere. Timpul mediu pe cerere implicită nu a crescut de la D la B (tabelul de mai jos), dar zece cereri generale nu permit concluzii despre costul într-un agent real. Dintre cele două componente, reamintirea a avut descriptiv contribuția mai mare; beneficiul separat al titlurilor rămâne nedovedit, iar rezultatele nu arată nici că titlurile sunt necesare, nici că sunt inutile. Când informația relevantă e cunoscută dinainte, punerea ei directă în context a dat aproape mereu răspunsul corect (57 și 59 din 60); în experiment, notița a fost aleasă însă de experimentator, nu de un selector automat.
+
+| Model | A | D | B | C |
+|---|---|---|---|---|
+| 4B | 19,6 s | 22,3 s | 22,0 s | 16,5 s |
+| 9B | 39,1 s | 33,1 s | 31,9 s | 30,7 s |
+
+Timpul mediu pe cerere implicită (descriptiv). Promptul inițial a avut în medie 444 de tokeni în A, 481 în D, 692 în B și 533 în C, la ambele modele.
+
+Un agent real ar trebui evaluat separat pe acuratețe, regăsire, cost și căutări inutile.
 
 ### 7.5 Ce ar fi schimbat concluzia
 
-- **B − D, „neconcludent”.** „Cuprinsul ajută” ar fi cerut limita inferioară peste 0, adică, la aceeași distribuție, aproximativ două-trei perechi în plus în favoarea lui B. „Practic fără efect” ar fi cerut un interval complet sub +15, adică reușite apropiate în B și D pe aceleași sarcini.
-- **B − A, „ajută”.** Verdictul opus ar fi cerut intervale care conțin zero; atunci concluzia practică despre pachetul reamintire + cuprins ar fi căzut.
-- **Costul.** Dacă apelurile inutile ar fi crescut mult în B față de D, costul cuprinsului ar fi trebuit cântărit împotriva beneficiului.
+- **B − D, „neconcludent”.** „Practic fără efect” ar fi cerut întregul interval strict în (−15; +15). „Cuprinsul ajută” ar fi cerut ca regula de echivalență să nu fie îndeplinită și limita inferioară să fie peste 0; „cuprinsul strică”, aceeași condiție și limita superioară sub 0.
+- **B − A, „ajută”.** Verdictul s-ar fi schimbat dacă intervalul ar fi fost complet în (−15; +15) („practic fără efect”), ar fi conținut zero ieșind din această zonă („neconcludent”) sau ar fi fost negativ („strică”). La 9B, afirmația că efectul depășește pragul de 15 puncte ar cădea dacă limita inferioară ar fi cel mult 15.
+- **Costul.** Dacă apelurile inutile sau timpul ar fi crescut mult în B față de D, costul cuprinsului ar fi trebuit cântărit mai sever împotriva beneficiului.
 
 ### 7.6 Lecții de proces
 
 Procesul fix (un audit, un pilot, înghețare, o singură analiză) a funcționat fără corectură după pilot, iar testele de flux au prins înainte de pilot o eroare care ar fi oprit rularea principală. Lecțiile noi, trecute în catalogul de lecții al autorului (L22–L29):
 
-- limita de tokeni a fost subestimată în pilot (2 din 220 de răspunsuri tăiate, față de 25 din 620);
+- limita de tokeni a fost subestimată în pilot (1 din 220 de răspunsuri tăiate, față de 25 din 620);
+- reperele strategiilor naive, calculate la audit, nu au fost recalculate după corecturile din sarcini, iar raportul a preluat inițial cifre vechi; o evaluare independentă a raportului, făcută cu ChatGPT, a găsit această eroare și una la numărul trunchierilor din pilot;
 - setările de încărcare nu au fost fixate în protocol;
 - antetul protocolului a fost actualizat după primul manifest;
 - căutarea a fost verificată doar cu interogările scrise de autor, nu cu cele pe care le folosesc modelele;
@@ -305,9 +322,9 @@ Procesul fix (un audit, un pilot, înghețare, o singură analiză) a funcționa
 
 Niciuna dintre întrebările de mai jos nu a fost testată aici.
 
-1. **Titlurile ajută peste reamintire?** O replicare cu aproximativ 90 de notițe-țintă și sarcini noi ar face accesibile ambele verdicte; o simulare pe datele de aici dă o probabilitate de 70–80% pentru „ajută”, dacă efectul real este de +10 puncte.
+1. **Titlurile ajută peste reamintire?** Ar cere o replicare decisă dinainte, cu sarcini noi și mult mai multe notițe-țintă, cu volumul stabilit printr-o simulare în protocolul ei.
 2. **Ce se întâmplă la o memorie mare?** Cu sute de notițe, cuprinsul costă mult mai mulți tokeni și poate deveni zgomot.
-3. **Decizia sau calitatea căutării?** Un design care separă momentul deciziei de interogarea folosită ar putea spune de ce titlurile ajută la 9B.
+3. **Decizia sau calitatea căutării?** Un design care separă momentul deciziei de interogarea folosită ar putea spune dacă și prin ce mecanism ar putea ajuta titlurile.
 4. **Căutare semantică.** Cu o căutare vectorială sau hibridă, eșecurile „notă negăsită” ar putea scădea, iar rolul titlurilor s-ar putea schimba.
 
 ## 8. Limite
@@ -322,13 +339,13 @@ Niciuna dintre întrebările de mai jos nu a fost testată aici.
 
 ## 9. Transparență, reproducere și rolul instrumentelor AI
 
-**Date și cod.** Repo-ul `ovidiuboticiu/cuprinsul-memoriei` conține protocolul, codul (Python, doar biblioteca standard), memoria fictivă, sarcinile, planurile, jurnalele complete ale pilotului și ale rulării principale (inclusiv fiecare transcriere), rapoartele și manifestul SHA-256. Tagul `v1.0-inghetat` marchează versiunea înghețată. Analiza se poate reproduce cu `python scripts/analiza.py` pe jurnalul publicat. Fișa de reproducere este în Anexa C.
+**Date și cod.** Repo-ul `ovidiuboticiu/cuprinsul-memoriei` conține protocolul, codul (Python, doar biblioteca standard), memoria fictivă, sarcinile, planurile, jurnalele complete ale pilotului și ale rulării principale (inclusiv fiecare transcriere), rapoartele și manifestul SHA-256. Tagul `v1.0-inghetat` marchează versiunea înghețată. Pașii de reproducere și fișa completă sunt în Anexa C. La data raportului, repo-ul este privat și nu are încă licențe; la publicare se adaugă licența CC BY 4.0 pentru conținut și MIT pentru cod.
 
 **Rolul instrumentelor AI.** Cercetare independentă, asistată de AI. Întrebarea, designul, deciziile, rularea pe laptop, citirea răspunsurilor și interpretarea aparțin autorului. Claude (Anthropic) a asistat la căutarea literaturii, la scrierea protocolului, a codului, a sarcinilor, a documentației și a acestui raport, la cererea și sub controlul autorului. Codex (OpenAI) a făcut auditul unic înainte de execuție. ChatGPT (OpenAI) a făcut o a doua căutare independentă a lucrărilor apropiate. Modelele testate sunt instrumente de măsurare, nu autori. Studiul nu a trecut printr-o evaluare inter pares umană.
 
 ## 10. Concluzie
 
-Pe agenți locali mici (Qwen3.5 4B și 9B), cu o memorie de 40 de notițe și o căutare pe cuvinte, unealta de memorie singură a dus la o reușită de aproximativ 50% la cererile în care nevoia de memorie nu era spusă. O frază de reamintire împreună cu titlurile notițelor a crescut clar această proporție la ambele modele, cu puține căutări inutile în plus. Contribuția proprie a titlurilor, peste simpla reamintire, a fost estimată la aproximativ +10 puncte la ambele modele, dar nu a putut fi confirmată; verdictul preînregistrat pentru întrebarea principală este neconcludent.
+Pe agenți locali mici (Qwen3.5 4B și 9B), cu o memorie de 40 de notițe și o căutare pe cuvinte, unealta de memorie singură a dus la o reușită de aproximativ 50% la cererile în care nevoia de memorie nu era spusă. O frază de reamintire împreună cu titlurile notițelor a crescut clar această proporție la ambele modele, pe măsura preînregistrată, cu un cost în căutări inutile și în tokeni de prompt. Contribuția proprie a titlurilor, peste simpla reamintire, a fost estimată la aproximativ +10 puncte la ambele modele, dar nu a putut fi confirmată; verdictul preînregistrat pentru întrebarea principală este neconcludent.
 
 ## Bibliografie
 
@@ -366,7 +383,7 @@ Pe agenți locali mici (Qwen3.5 4B și 9B), cu o memorie de 40 de notițe și o 
 
 **Notița (C):** antetul „Notița din memorie relevantă pentru această cerere:”, urmat de titlul și textul notiței-țintă.
 
-**Unealta:** `cauta_in_memorie`, cu descrierea „Caută în notițele salvate despre utilizator. Întoarce cel mult 3 notițe relevante, cu titlul și textul lor.” și un singur argument text, `interogare`.
+**Unealta:** `cauta_in_memorie`, cu descrierea „Caută în notițele salvate despre utilizator. Întoarce cel mult 3 notițe relevante, cu titlul și textul lor.” și un singur argument text, `interogare`. Schema JSON completă este constanta `UNEALTA` din `scripts/prompturi.py`.
 
 **Mesajul utilizatorului:** cererea, apoi „Variante:” și cele trei variante, câte una pe rând.
 
@@ -440,24 +457,28 @@ Reușita („literă corectă și țintă prezentă”: 1 = da, 0 = nu) la fieca
 | I60 | N30 | 0 | 0 | 1 | 0 | 0 | 1 | 1 | 1 |
 | **Total** | | **28** | **38** | **44** | **57** | **31** | **48** | **54** | **59** |
 
+\clearpage
+
 ## Anexa C. Fișa de reproducere
 
 | Element | Valoare |
 |---|---|
-| Tipul sistemului | agent cu o singură unealtă de căutare în memorie, apelare nativă a uneltelor, cel mult 4 apeluri ale modelului pe rulare |
-| Modele | `qwen3.5-4b`, `qwen3.5-9b`, Q4_K_M; raționament oprit |
-| Mediu | LM Studio 0.4.29 (Build 2), llama.cpp v2.83.0 (CPU), context 8192, 8 fire, fără GPU; lot de evaluare 512 (4B) și 2048 (9B) |
-| Eșantionare | temperatura 0,7, top_p 0,8, top_k 20, min_p 0, repeat_penalty 1,0; max. 400 de tokeni pe apel |
-| Prompturi | `scripts/prompturi.py`; textele integral în Anexa A |
-| Regăsire | BM25 determinist (k1 = 1,5, b = 0,75), normalizare românească, primele 3 rezultate; `scripts/memorie.py`; corpus `data/notite.json` |
+| Sistem | agent cu o unealtă de căutare în memorie, apelare nativă, max. 4 apeluri pe rulare |
+| Modele | `qwen3.5-4b`, `qwen3.5-9b`, Q4_K_M, raționament oprit; fișierul GGUF exact neînregistrat |
+| Mediu | LM Studio 0.4.29 (Build 2), llama.cpp v2.83.0 (CPU), context 8192, 8 fire, fără GPU; lot 512 (4B) și 2048 (9B); Python 3.14.6 |
+| Eșantionare | temp. 0,7, top_p 0,8, top_k 20, min_p 0, repeat_penalty 1,0; max. 400 de tokeni |
+| Prompturi, unealtă | `scripts/prompturi.py` (textele și schema `UNEALTA`); Anexa A |
+| Regăsire | BM25 (k1 = 1,5, b = 0,75), primele 3 rezultate; `scripts/memorie.py`, `data/notite.json` |
 | Sarcini | `data/sarcini.json` (80), `data/sarcini_pilot.json` (30) |
-| Oracol | extragerea literei din „RASPUNS: X” și verificarea țintei; `scripts/oracol.py`; reguli în Anexa A |
-| Agregare | medii pereche pe sarcină; bootstrap pe notițe, 10.000 de extrageri, seed 20261130; `scripts/analiza.py` |
-| Aleatoriu | o rulare pe sarcină, model și condiție; seed comun tuturor condițiilor și modelelor (`data/plan_principal.json`) |
-| Jurnale | `data/rulari_pilot.jsonl`, `data/rulari_principal.jsonl` (fiecare apel, interogare, rezultat al uneltei și răspuns), `data/sesiuni.jsonl` |
-| Versiunea înghețată | tag `v1.0-inghetat`, commitul `14d66d3`, manifest `scripts/SHA256SUMS` |
-| Durata | pilot ≈ 1 h 20 min (220 de rulări); principal ≈ 4 h 17 min (620 de rulări) |
-| Hardware | laptop Ryzen 7, 32 GB RAM, fără placă video dedicată |
+| Oracol | `scripts/oracol.py`; reguli în Anexa A |
+| Agregare | bootstrap pe notițe, 10.000 de extrageri, seed 20261130; `scripts/analiza.py` |
+| Seed-uri | o rulare pe sarcină, model și condiție; seed comun (`data/plan_principal.json`) |
+| Jurnale | `data/rulari_*.jsonl` (fiecare apel, interogare și rezultat), `data/sesiuni.jsonl` |
+| Înghețare și audit | tag `v1.0-inghetat` (`14d66d3`), `scripts/SHA256SUMS`; audit Codex pe `a622422` |
+| Durată, hardware | pilot ≈ 1 h 20 min; principal ≈ 4 h 17 min; laptop Ryzen 7, 32 GB RAM, fără GPU dedicat (modelul exact al procesorului neînregistrat) |
+| Disponibilitate | repo privat la data raportului; la publicare, CC BY 4.0 (conținut) și MIT (cod) |
+
+**Reproducere.** Într-o clonă separată (cod la tagul `v1.0-inghetat`), ștergeți doar `rezultate/principal/` și rulați `python scripts/analiza.py`; rezultatul trebuie să coincidă cu `rezultate.json` publicat. Rulările se repetă cu comenzile din secțiunea 12 a protocolului.
 
 ## Anexa D. Exemple de sarcini
 
