@@ -65,90 +65,65 @@ Cercetare asistată de AI\par
 \clearpage
 \Needspace{6\baselineskip}
 
-\hypertarget{rezumat}{%
-\section{Rezumat}\label{rezumat}}
+\hypertarget{abstract}{%
+\section{Abstract}\label{abstract}}
 
-\textbf{Obiectiv.} Un agent cu memorie externă ajunge la o informație
-doar dacă decide să o caute. Întrebarea a pornit de la o discuție
-publică: cum poate un sistem AI să recupereze o informație pe care o are
-stocată, dacă nu mai „știe'' nici măcar că ea există? Studiul testează o
-soluție simplă: un cuprins format doar din titlurile notițelor, pus în
-promptul de sistem.
+\textbf{Background.} An agent with external memory can only use a stored
+fact if it decides to look for it. The question came from a public
+discussion: how can an AI system recover information it has stored but
+no longer ``knows'' exists? A simple remedy is a table of contents
+consisting only of note titles, placed in the system prompt.
 
-\textbf{Metodă.} Un agent local, rulat pe procesor în LM Studio cu
-modelele Qwen3.5 4B și Qwen3.5 9B, a primit o unealtă de căutare
-deterministă (BM25) într-o memorie de 40 de notițe fictive despre un
-utilizator inventat, în limba română. S-au comparat patru condiții,
-construite prin adăugare: A, doar unealta; D, unealta și o frază
-generică de reamintire a memoriei; B, D plus cuprinsul cu cele 40 de
-titluri; C, D plus notița relevantă pusă direct în context (reper de
-acces direct). Setul final a avut 80 de sarcini cu trei variante de
-răspuns, dintre care 60 implicite (nevoia de memorie nu este spusă, dar
-notița decide alegerea corectă). Măsura principală a fost „literă
-corectă și țintă prezentă'' la sarcinile implicite, iar comparația
-principală, diferența B − D, cu interval de încredere bootstrap pe
-notițe și prag de relevanță de 15 puncte procentuale. Protocolul a fost
-auditat o dată, pilotat și înghețat înainte de rularea principală (620
-de rulări, toate valide).
+\textbf{Question.} Does such a table of contents, added on top of a
+generic reminder that memory exists, help small local agents retrieve
+and use the right note when the request does not say that memory is
+needed?
 
-\textbf{Rezultate.} Comparația principală, B − D, a ieșit
-\textbf{neconcludentă} la ambele modele: +10,0 puncte procentuale la 4B
-(IC 95\%: −3,3 până la +23,3) și +10,0 la 9B (IC 95\%: −1,7 până la
-+21,7). Comparația secundară, B − A (reamintire și cuprins împreună,
-față de unealta simplă), a arătat un câștig clar la ambele modele: +26,7
-puncte la 4B (IC 95\%: +10,0 până la +43,3) și +38,3 la 9B (IC 95\%:
-+25,0 până la +53,3). Descriptiv, modelul 4B a lăsat fără nicio căutare
-19 din 60 de cereri implicite în condiția A (4 în B), iar modelul 9B a
-căutat aproape mereu, dar nu a găsit notița la 22 de cereri în A (5 în
-B). Față de reamintirea singură, cuprinsul nu a crescut căutările
-inutile la cererile fără nevoie de memorie.
+\textbf{Design.} Two models, Qwen3.5 4B and Qwen3.5 9B (Q4\_K\_M, LM
+Studio, CPU only, thinking disabled), drove the same agent with native
+tool calling and a deterministic BM25 search tool (top three results)
+over 40 fictional Romanian notes about an invented user. Four nested
+conditions were compared: the tool alone (A); A plus a generic reminder
+(D); D plus the 40 titles (B); and D plus the relevant note placed
+directly in context (C, a direct-access benchmark). The final set had 80
+three-option tasks: 60 implicit (the need for memory is not stated, but
+the note determines the correct option), 10 explicit and 10 general
+tasks that need no memory. Sampling followed Qwen's recommendation, with
+one run per task and seeds shared across conditions. The primary measure
+was ``correct letter with the target note present in the search
+results'' on implicit tasks; the primary comparison was B − D, with a
+cluster bootstrap over the 30 target notes and a symmetric
+15-percentage-point relevance threshold. The protocol was audited once
+by a separate AI tool (not human peer review), piloted without
+correction, and frozen by a Git tag and SHA-256 hashes before the main
+run. Pilot data were excluded from the main analysis.
 
-\textbf{Concluzie.} Pe aceste modele mici, o unealtă de memorie singură
-a fost insuficientă: agentul a ajuns la notița potrivită și a răspuns
-corect la aproximativ jumătate din cererile implicite. Pachetul format
-din reamintire și cuprins a crescut clar această proporție. Contribuția
-proprie a titlurilor, peste simpla reamintire, a fost estimată la
-aproximativ +10 puncte la ambele modele, dar experimentul nu a putut
-stabili dacă este reală. Rezultatele privesc o memorie mică și curată, o
-căutare pe cuvinte și sarcini construite ca notița să decidă clar
-alegerea.
+\textbf{Results.} All 620 main runs were valid. The primary comparison B
+− D was \textbf{inconclusive} for both models: +10.0 percentage points
+(pp) for 4B (95\% CI −3.3 to +23.3) and +10.0 pp for 9B (95\% CI −1.7 to
++21.7). The secondary comparison B − A showed that the reminder and the
+titles together \textbf{help} both models: +26.7 pp for 4B (95\% CI
++10.0 to +43.3) and +38.3 pp for 9B (95\% CI +25.0 to +53.3).
+Descriptively, in condition A the 4B agent made no search at all on 19
+of 60 implicit requests, while the 9B agent almost always searched but
+missed the target note on 22. On the 10 general tasks, unnecessary
+searches were 0, 7 and 3 for 4B and 1, 4 and 1 for 9B in A, D and B.
+Twenty-five runs (4\%) were cut off at the 400-token limit; an
+exploratory analysis excluding them, decided after seeing the data, left
+both verdicts unchanged.
 
-\textbf{Cuvinte-cheie:} agenți cu memorie; modele de limbaj locale;
-apelarea uneltelor; recuperarea informației; inginerie a prompturilor;
-preînregistrare; bootstrap pe grupuri.
+\textbf{Conclusion.} With the memory tool alone, these small agents
+reached the right note and answered correctly on roughly half of the
+implicit requests. A reminder together with the list of titles raised
+this clearly, with few extra unnecessary searches. The specific
+contribution of the titles over the reminder alone, estimated at about
++10 points for both models, could not be established. The results
+concern a small, clean memory, keyword search and tasks built so that
+the note clearly decides the answer.
 
-\clearpage
-
-\textbf{Abstract (English).} An agent with external memory can only use
-a stored fact if it decides to look for it. This preregistered
-experiment tested whether a table of contents consisting only of note
-titles, placed in the system prompt, helps small local agents retrieve
-and use the right note. A Qwen3.5 4B and a Qwen3.5 9B agent (LM Studio,
-CPU only) were given a deterministic BM25 search tool over 40 fictional
-notes about an invented user, in Romanian. Four nested conditions were
-compared: the tool alone (A); the tool plus a generic reminder that
-memory exists (D); D plus the 40 titles (B); and D plus the relevant
-note placed directly in context (C, a direct-access benchmark). The
-final set had 80 three-option tasks, 60 of them implicit (the need for
-memory is not stated, but the note determines the correct choice). The
-primary measure was ``correct letter with the target note present in the
-search results'' on implicit tasks; the primary comparison was B − D,
-with a cluster bootstrap over notes and a 15-percentage-point relevance
-threshold. The protocol received one external audit, a pilot and a
-freeze before the main run (620 runs, all valid). The primary comparison
-was inconclusive for both models: +10.0 points for 4B (95\% CI −3.3 to
-+23.3) and +10.0 for 9B (95\% CI −1.7 to +21.7). The secondary
-comparison B − A showed a clear gain for both models: +26.7 points for
-4B (95\% CI +10.0 to +43.3) and +38.3 for 9B (95\% CI +25.0 to +53.3).
-Descriptively, the 4B agent made no search at all on 19 of 60 implicit
-requests in condition A, while the 9B agent almost always searched but
-missed the target note on 22 requests. Compared with the reminder alone,
-the titles did not increase unnecessary searches. With the tool alone,
-these small agents reached the right note and answered correctly on
-roughly half of the implicit requests; a reminder plus the titles raised
-this clearly, while the specific contribution of the titles over the
-reminder (about +10 points) could not be established. Independent
-research, done with AI rather than by AI.
+\textbf{Keywords:} memory-augmented agents; local language models; tool
+calling; information retrieval; prompt engineering; preregistration;
+cluster bootstrap.
 
 \clearpage
 
