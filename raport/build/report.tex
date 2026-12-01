@@ -125,34 +125,28 @@ preînregistrare; bootstrap pe grupuri.
 \section{Abstract}\label{abstract}}
 
 \textbf{Background.} An agent with external memory can only use a stored
-fact if it decides to look for it. The question came from a public
-discussion: how can an AI system recover information it has stored but
-no longer ``knows'' exists? A simple remedy is a table of contents
-consisting only of note titles, placed in the system prompt.
+fact if it decides to look for it; one simple remedy is a table of
+contents of note titles in the system prompt.
 
-\textbf{Question.} Does such a table of contents, added on top of a
-generic reminder that memory exists, help small local agents retrieve
-and use the right note when the request does not say that memory is
-needed?
+\textbf{Question.} Does adding such a table of contents to a generic
+memory reminder help small local agents use the right note when the need
+for memory is unstated?
 
-\textbf{Design.} Two models, Qwen3.5 4B and Qwen3.5 9B (Q4\_K\_M, LM
-Studio, CPU only, thinking disabled), drove the same agent with native
-tool calling and a deterministic BM25 search tool (top three results)
-over 40 fictional Romanian notes about an invented user. Four nested
+\textbf{Design.} Two models, Qwen3.5 4B and Qwen3.5 9B (LM Studio, CPU
+only), drove the same agent with native tool calling and a deterministic
+BM25 search tool over 40 fictional Romanian notes. Four nested
 conditions were compared: the tool alone (A); A plus a generic reminder
 (D); D plus the 40 titles (B); and D plus the relevant note placed
 directly in context (C, a direct-access benchmark). The final set had 80
 three-option tasks: 60 implicit (the need for memory is not stated, but
 the note determines the correct option), 10 explicit and 10 general
-tasks that need no memory. Sampling followed Qwen's recommendation, with
-one run per task and seeds shared across conditions. The primary measure
-was ``correct letter with the target note present in the search
-results'' on implicit tasks; the primary comparison was B − D, with a
-cluster bootstrap over the 30 target notes and a symmetric
-15-percentage-point relevance threshold. The protocol was audited once
-by a separate AI tool (not human peer review), piloted without
-correction, and frozen by a Git tag and SHA-256 hashes before the main
-run. Pilot data were excluded from the main analysis.
+tasks that need no memory. The primary measure was ``correct letter with
+the target note present in the search results'' on implicit tasks; the
+primary comparison was B − D, with a cluster bootstrap over the 30
+target notes and a symmetric 15-percentage-point relevance threshold.
+The protocol was audited once by a separate AI tool (not human peer
+review), piloted without correction (pilot data excluded), and frozen by
+a Git tag and SHA-256 hashes before the main run.
 
 \textbf{Results.} All 620 main runs were valid. The primary comparison B
 − D was \textbf{inconclusive} for both models: +10.0 percentage points
@@ -162,20 +156,18 @@ titles together \textbf{help} both models: +26.7 pp for 4B (95\% CI
 +10.0 to +43.3) and +38.3 pp for 9B (95\% CI +25.0 to +53.3).
 Descriptively, in condition A the 4B agent made no search at all on 19
 of 60 implicit requests, while the 9B agent almost always searched but
-missed the target note on 22. On the 10 general tasks, unnecessary
-searches were 0, 7 and 3 for 4B and 1, 4 and 1 for 9B in A, D and B.
-Twenty-five runs (4\%) were cut off at the 400-token limit; an
-exploratory analysis excluding them, decided after seeing the data, left
-both verdicts unchanged.
+missed the target note on 22. Unnecessary searches on 10 general tasks
+(A/D/B) were 0/7/3 for 4B and 1/4/1 for 9B. Twenty-five runs (4\%) were
+cut off at the 400-token limit; excluding them (a post hoc exploratory
+analysis) left both verdicts unchanged.
 
 \textbf{Conclusion.} With the memory tool alone, these small agents
-reached the right note and answered correctly on roughly half of the
-implicit requests. A reminder together with the list of titles raised
-this clearly, with few extra unnecessary searches. The specific
-contribution of the titles over the reminder alone, estimated at about
-+10 points for both models, could not be established. The results
-concern a small, clean memory, keyword search and tasks built so that
-the note clearly decides the answer.
+reached the right note and answered correctly on about half of the
+implicit requests; a reminder together with the titles raised this
+clearly, with few extra unnecessary searches. The titles' own
+contribution over the reminder alone (about +10 points for both models)
+could not be established. The results concern a small, clean memory and
+keyword search.
 
 \textbf{Keywords:} memory-augmented agents; local language models; tool
 calling; information retrieval; prompt engineering; preregistration;
