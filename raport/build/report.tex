@@ -181,9 +181,8 @@ cluster bootstrap.
 Asistenții bazați pe modele de limbaj sunt tot mai des echipați cu o
 memorie externă: notițe despre utilizator, documente, conversații
 anterioare. Modelul nu are aceste informații în contextul curent; le
-poate aduce doar printr-o unealtă de căutare. De aici apare o problemă
-practică simplă: o informație stocată ajută doar dacă agentul decide să
-o caute și reușește să o găsească.
+poate aduce doar printr-o unealtă de căutare. O informație stocată ajută
+deci doar dacă agentul decide să o caute și reușește să o găsească.
 
 Întrebarea a fost pusă public într-o discuție despre memoria sistemelor
 AI: cum poate un astfel de sistem să recupereze o informație uitată,
@@ -197,11 +196,13 @@ atunci când cererea nu pomenește memoria?
 Studiul testează o intervenție ieftină, pe care o poate aplica oricine
 își configurează un agent local: un \textbf{cuprins} al memoriei, format
 doar din titlurile notițelor, pus în promptul de sistem. Cuprinsul nu
-dezvăluie faptele, ci doar temele despre care există informații. Ipoteza
-de lucru a fost că un astfel de indiciu ajută agentul să recunoască
-momentele în care memoria contează. Pentru a separa efectul titlurilor
-de efectul unei simple reamintiri că memoria există, designul a inclus o
-condiție intermediară, cu aceeași reamintire, dar fără titluri.
+dezvăluie faptele, ci doar temele despre care există informații. Pentru
+a separa efectul titlurilor de efectul unei simple reamintiri că memoria
+există, designul a inclus o condiție intermediară, cu aceeași
+reamintire, dar fără titluri.
+
+\hypertarget{uxeentrebarea}{%
+\section{2. Întrebarea}\label{uxeentrebarea}}
 
 \textbf{Întrebarea preînregistrată:} la un agent local cu memorie
 (Qwen3.5 4B și Qwen3.5 9B), un cuprins format doar din titlurile
@@ -210,12 +211,20 @@ notițelor, pus în promptul de sistem, crește proporția răspunsurilor cu
 memorie nu este spusă explicit, față de o simplă reamintire că memoria
 există?
 
-Experimentul nu studiază uitarea din antrenarea modelelor și nici
-informații șterse. Informația există întotdeauna în memoria externă;
-întrebarea este dacă agentul ajunge la ea.
+\textbf{Ipoteze.} H1 (principală): B − D \textgreater{} 0. H2
+(exploratorie): efectul B − D diferă între cele două modele.
+
+\textbf{Decizia practică.} Dacă titlurile ajută peste reamintire, merită
+puse în promptul oricărui agent local cu memorie; dacă nu, o frază de
+reamintire ajunge, iar tokenii cuprinsului pot fi economisiți.
+
+\textbf{Ce nu testează.} Experimentul nu studiază uitarea din antrenarea
+modelelor și nici informații șterse: informația există întotdeauna în
+memoria externă. Nu testează memorii mari, căutare semantică sau alte
+familii de modele.
 
 \hypertarget{context-ux219i-literaturux103}{%
-\section{2. Context și literatură}\label{context-ux219i-literaturux103}}
+\section{3. Context și literatură}\label{context-ux219i-literaturux103}}
 
 Înainte de design s-a făcut o căutare a lucrărilor apropiate (etapa
 numită de autor \emph{NoveltyGate}), repetată independent cu un al
@@ -250,32 +259,19 @@ un index care conține și informație.
 
 \textbf{Golul.} Nu a fost găsită o comparație controlată între aceeași
 unealtă de căutare fără și cu un cuprins format doar din titluri, pe
-modele locale mici. Contribuția studiului este deci incrementală:
-izolarea și măsurarea efectului unui mecanism deja folosit în practică.
+modele locale mici. Contribuția studiului este incrementală: izolarea și
+măsurarea efectului unui mecanism deja folosit în practică.
 
 \hypertarget{metodux103}{%
-\section{3. Metodă}\label{metodux103}}
+\section{4. Metodă}\label{metodux103}}
 
 Toate detaliile sunt în protocolul înghețat (\texttt{PROTOCOL.md}, tag
 Git \texttt{v1.0-inghetat}). Secțiunile de mai jos le rezumă.
 
-\hypertarget{memoria-ux219i-unealta}{%
-\subsection{3.1 Memoria și unealta}\label{memoria-ux219i-unealta}}
+\hypertarget{design}{%
+\subsection{4.1 Design}\label{design}}
 
-Memoria a conținut 40 de notițe fictive despre un utilizator inventat,
-în română (\texttt{data/notite.json}). Fiecare notiță are un titlu care
-numește tema, nu faptul (de exemplu „Alimentația'', nu „Vegan''), și un
-text de una-două propoziții. Unealta
-\texttt{cauta\_in\_memorie(interogare)} a făcut o căutare BM25
-deterministă peste titlu și text (k1 = 1,5, b = 0,75), cu litere mici,
-fără diacritice, fără cuvinte de legătură, cu terminațiile frecvente
-tăiate și rădăcina limitată la cinci litere. A întors cel mult trei
-notițe (titlu și text, fără identificator).
-
-\hypertarget{condiux21bii}{%
-\subsection{3.2 Condiții}\label{condiux21bii}}
-
-Condițiile au fost construite prin adăugare, astfel încât fiecare
+Patru condiții, construite prin adăugare, astfel încât fiecare
 comparație directă să difere printr-un singur bloc de text:
 
 \begin{longtable}[]{@{}lll@{}}
@@ -292,17 +288,24 @@ C & D + notița relevantă, pusă direct în context & da \\
 \end{longtable}
 
 B − D măsoară efectul adăugării cuprinsului (inclusiv lungimea și
-vocabularul pe care le aduce) peste o simplă reamintire și a fost
+vocabularul pe care le aduce) peste o simplă reamintire și este
 comparația principală. B − A măsoară efectul pachetului reamintire +
-cuprins și a fost comparația secundară confirmatorie. D − A, C − D și C
-− B sunt descriptive. C este un reper de acces direct: notița este dată,
-deci nu e nevoie de căutare. Textele exacte sunt în Anexa A.
+cuprins și este comparația secundară confirmatorie. D − A, C − D și C −
+B sunt descriptive. C este un reper de acces direct: notița este dată,
+deci nu e nevoie de căutare. Unitatea de analiză este sarcina;
+comparațiile sunt pereche, pe aceeași sarcină, cu același seed în toate
+condițiile și la ambele modele.
 
-\hypertarget{sarcini}{%
-\subsection{3.3 Sarcini}\label{sarcini}}
+\hypertarget{material}{%
+\subsection{4.2 Material}\label{material}}
 
-Toate sarcinile cer alegerea uneia dintre trei variante (A, B sau C), cu
-varianta corectă rotită echilibrat pe poziții. Au existat trei tipuri:
+\textbf{Memoria.} 40 de notițe fictive despre un utilizator inventat, în
+română, în fișierul \texttt{data/notite.json}. Fiecare notiță are un
+titlu care numește tema, nu faptul (de exemplu „Alimentația'', nu
+„Vegan''), și un text de una-două propoziții.
+
+\textbf{Sarcinile.} Toate cer alegerea uneia dintre trei variante (A, B
+sau C), cu varianta corectă rotită echilibrat pe poziții. Trei tipuri:
 
 \begin{itemize}
 \tightlist
@@ -319,96 +322,269 @@ varianta corectă rotită echilibrat pe poziții. Au existat trei tipuri:
   căutările inutile.
 \end{itemize}
 
-Setul final a avut 60 de sarcini implicite (exact două pe fiecare dintre
-30 de notițe), 10 explicite și 10 generale. Pilotul a folosit un set
-separat de 30 de sarcini. Verificări automate au asigurat că nicio
-cerere implicită și nicio variantă a ei nu conține rădăcina unui cuvânt
-din titlurile notițelor, astfel încât agentul să nu caute doar pentru că
-vede același cuvânt în cerere și în cuprins.
+Setul final: 60 de sarcini implicite (exact două pe fiecare dintre 30 de
+notițe), 10 explicite și 10 generale. Pilotul a folosit un set separat
+de 30 de sarcini, pe alte notițe. Verificări automate au asigurat că
+nicio cerere implicită și nicio variantă a ei nu conține rădăcina unui
+cuvânt din titlurile notițelor, astfel încât agentul să nu caute doar
+pentru că vede același cuvânt în cerere și în cuprins.
 
-\hypertarget{modele-ux219i-setux103ri}{%
-\subsection{3.4 Modele și setări}\label{modele-ux219i-setux103ri}}
+\textbf{Contaminarea.} Utilizatorul, notițele și sarcinile sunt
+inventate pentru acest experiment și nu au fost publicate înainte de
+rulare, deci nu pot fi cunoscute de modele din antrenare. Răspunsurile
+corecte la sarcinile implicite depind de faptele din notițe, nu de
+cunoștințe generale. Datele pilotului au fost separate de cele ale
+rulării principale.
 
-Au fost folosite \texttt{qwen3.5-4b} și \texttt{qwen3.5-9b}, ambele
-cuantizate Q4\_K\_M, în LM Studio 0.4.29 (Build 2), cu runtime-ul CPU
-llama.cpp v2.83.0, 8 fire de execuție, fără placă video, context 8192 și
-un singur model în memorie odată. Raționamentul („thinking'') a fost
-oprit la ambele modele. Eșantionarea a urmat recomandarea Qwen pentru
-modul fără raționament: temperatura 0,7, top\_p 0,8, top\_k 20, min\_p
-0, repeat\_penalty 1,0, cel mult 400 de tokeni pe răspuns. Fiecare
-sarcină a avut o singură rulare pe model și condiție, cu un seed comun
-tuturor condițiilor și ambelor modele (comparație pereche).
+\hypertarget{agentul-ux219i-uneltele}{%
+\subsection{4.3 Agentul și uneltele}\label{agentul-ux219i-uneltele}}
 
-Agentul a folosit apelarea nativă a uneltelor din LM Studio, cu cel mult
-patru apeluri ale modelului pe rulare. Înainte de fiecare bloc,
-programul a verificat prin API că modelul cerut era singurul încărcat,
-cu cuantizarea și contextul corecte; fiecare răspuns a fost verificat
-pentru semne de raționament și pentru modelul care l-a produs.
+Agentul a folosit apelarea nativă a uneltelor din LM Studio (format
+OpenAI: \texttt{tools}, \texttt{tool\_calls}, mesaje cu rolul
+\texttt{tool}), cu cel mult patru apeluri ale modelului pe rulare.
+Singura unealtă, \texttt{cauta\_in\_memorie(interogare)}, a făcut o
+căutare BM25 deterministă {[}10{]} peste titlu și text (k1 = 1,5, b =
+0,75), cu litere mici, fără diacritice, fără cuvinte de legătură, cu
+terminațiile frecvente tăiate și rădăcina limitată la cinci litere. A
+întors cel mult trei notițe (titlu și text, fără identificator). Un apel
+de unealtă scris ca text, în loc de apel nativ, a fost înregistrat
+separat.
+
+\hypertarget{textele-vux103zute-de-model}{%
+\subsection{4.4 Textele văzute de
+model}\label{textele-vux103zute-de-model}}
+
+Textul de bază (comun tuturor condițiilor), reamintirea (D, B, C),
+antetul cuprinsului (B), antetul notiței (C), descrierea uneltei și
+forma mesajului utilizatorului sunt redate integral în Anexa A. Mesajele
+buclei agentului sunt rezultatele uneltei, în aceeași formă în toate
+condițiile.
 
 \hypertarget{mux103suri-ux219i-oracol}{%
-\subsection{3.5 Măsuri și oracol}\label{mux103suri-ux219i-oracol}}
+\subsection{4.5 Măsuri și oracol}\label{mux103suri-ux219i-oracol}}
 
 Litera aleasă a fost extrasă prin cod din declarația „RASPUNS: X'' a
 răspunsului final, după reguli fixate dinainte (Anexa A); o declarație
-cu alternative sau mai multe litere diferite au fost considerate
-ambigue, iar lipsa declarației un răspuns greșit.
+cu alternative sau cu mai multe litere diferite a fost considerată
+ambiguă, iar lipsa declarației un răspuns greșit.
 
 \textbf{Măsura principală,} numită literal „literă corectă și țintă
 prezentă'': în A, D și B, litera corectă \emph{și} notița-țintă apărută
 în rezultatele unei căutări valide; în C, litera corectă. Măsura arată
 că agentul a avut informația în față și a răspuns corect; nu dovedește
 că a folosit-o. O literă corectă fără ținta prezentă a fost numărată
-separat („corect fără țintă'').
+separat („corect fără țintă''). Eșecurile au fost împărțite în categorii
+care se exclud reciproc: fără apel, apel invalid, notă negăsită (căutări
+valide fără țintă), țintă găsită dar literă greșită și limită (patru
+apeluri fără răspuns final).
 
-Eșecurile au fost împărțite în categorii care se exclud reciproc: fără
-apel, apel invalid, notă negăsită (căutări valide fără țintă), țintă
-găsită dar literă greșită și limită (patru apeluri fără răspuns final).
+\textbf{Repere ale strategiilor naive} (calculate la audit, înainte de
+pilot; nu au fost preînregistrate ca analiză): alegerea la întâmplare a
+unei litere dă 33\% răspunsuri corecte. O căutare BM25 cu cererea
+singură găsește ținta printre primele trei rezultate la 29 din 60 de
+sarcini implicite; cu mesajul utilizatorului copiat integral, cu
+variante, la 57 din 60; cu titlul exact al notiței, pe primul loc la 40
+din 40. O căutare generică urmată de alegerea variantei plauzibile
+primește deci credit, iar măsura trebuie citită împreună cu ratele de
+apel și de recuperare (secțiunea 6.4).
 
-\hypertarget{analiza-statisticux103-ux219i-regulile-de-decizie}{%
-\subsection{3.6 Analiza statistică și regulile de
-decizie}\label{analiza-statisticux103-ux219i-regulile-de-decizie}}
+\hypertarget{modele-ux219i-mediul-de-rulare}{%
+\subsection{4.6 Modele și mediul de
+rulare}\label{modele-ux219i-mediul-de-rulare}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Element
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valoare
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Modele & \texttt{qwen3.5-4b} și \texttt{qwen3.5-9b}, cuantizare
+Q4\_K\_M \\
+Aplicația & LM Studio 0.4.29 (Build 2), runtime CPU llama.cpp v2.83.0 \\
+Încărcare & context 8192, 8 fire de execuție, fără placă video, un
+singur model încărcat odată; dimensiunea lotului de evaluare 512 (4B) și
+2048 (9B), nefixată în protocol \\
+Raționament („thinking'') & oprit la ambele modele \\
+Eșantionare & temperatura 0,7, top\_p 0,8, top\_k 20, min\_p 0,
+repeat\_penalty 1,0 (recomandarea Qwen pentru modul fără raționament) \\
+Limita de răspuns & 400 de tokeni pe apel \\
+Rulări & o rulare pe sarcină, model și condiție; seed comun tuturor
+condițiilor și ambelor modele \\
+Hardware & laptop cu procesor Ryzen 7 și 32 GB RAM, fără placă video
+dedicată \\
+Data rulării & 1 decembrie 2026 \\
+\end{longtable}
+
+Înainte de fiecare bloc, programul a verificat prin API că modelul cerut
+era singurul încărcat, cu cuantizarea și contextul corecte; fiecare
+răspuns a fost verificat pentru semne de raționament și pentru modelul
+care l-a produs.
+
+\hypertarget{analiza-ux219i-regulile-de-decizie}{%
+\subsection{4.7 Analiza și regulile de
+decizie}\label{analiza-ux219i-regulile-de-decizie}}
 
 Pe fiecare model, diferența B − D s-a calculat ca medie a diferențelor
 pereche pe sarcină, în puncte procentuale. Intervalul de încredere 95\%
 a fost obținut prin bootstrap pe notițe (cele 30 de notițe-țintă,
-fiecare cu cele două sarcini ale ei; 10.000 de extrageri, intervale
-percentilice). Verdictele au fost fixate dinainte, în această ordine:
-interval complet în (−15; +15) → practic fără efect; altfel, limita
-inferioară peste 0 → cuprinsul ajută; altfel, limita superioară sub 0 →
-cuprinsul strică; altfel → neconcludent. B − A a folosit aceeași regulă.
-O simulare făcută înainte de rulare a arătat că, la această mărime a
-setului, un efect real de aproximativ +18 puncte duce de regulă la
-verdictul „ajută'', iar unul de aproximativ +10 puncte mai des la
-„neconcludent''.
+fiecare cu cele două sarcini ale ei; 10.000 de extrageri, seed 20261130,
+intervale percentilice). Verdictele au fost fixate dinainte, în această
+ordine:
 
-\hypertarget{preuxeenregistrare-audit-ux219i-pilot}{%
-\subsection{3.7 Preînregistrare, audit și
-pilot}\label{preuxeenregistrare-audit-ux219i-pilot}}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  interval complet în (−15; +15) → practic fără efect;
+\item
+  altfel, limita inferioară peste 0 → cuprinsul ajută;
+\item
+  altfel, limita superioară sub 0 → cuprinsul strică;
+\item
+  altfel → neconcludent.
+\end{enumerate}
 
-Protocolul și codul au trecut printr-un singur audit extern (Codex), cu
-20 de constatări, toate corectate înainte de pilot. Pilotul (220 de
-rulări, set separat de sarcini) nu a arătat erori de oracol, de cod sau
-de infrastructură, deci nu a fost nevoie de corectură și nici de
-mini-pilot. Experimentul a fost apoi înghețat (manifest SHA-256 și tag
-Git), iar analiza a fost rulată o singură dată.
+B − A a folosit aceeași regulă. Pragul de 15 puncte definește efectul
+practic neglijabil.
+
+\hypertarget{volumul-ux219i-verdictele-accesibile}{%
+\subsection{4.8 Volumul și verdictele
+accesibile}\label{volumul-ux219i-verdictele-accesibile}}
+
+O simulare făcută înainte de rulare (\texttt{scripts/estimare\_ic.py},
+orientativă, nu calcul formal de putere), cu structura designului (30 de
+notițe × 2 sarcini), a arătat semi-lățimi ale intervalului de 11--14
+puncte. Un efect real de aproximativ +18 puncte ducea în majoritatea
+seturilor simulate la „ajută''; unul de aproximativ +9,5 puncte, mai des
+la „neconcludent'' (165 din 300). Fără efect, verdictul depindea de cât
+de legate sunt perechile: „neconcludent'' la perechi slab legate,
+„practic fără efect'' la perechi puternic legate. „Neconcludent'' a fost
+acceptat dinainte ca rezultat publicabil. Volumul nu a fost mărit (vezi
+secțiunea 7.6).
+
+\hypertarget{desfux103ux219urare-ux219i-integritate}{%
+\section{5. Desfășurare și
+integritate}\label{desfux103ux219urare-ux219i-integritate}}
+
+\hypertarget{audit}{%
+\subsection{5.1 Audit}\label{audit}}
+
+Protocolul și codul au trecut printr-un singur audit pre-execuție, făcut
+de Codex (OpenAI), un instrument AI distinct de cel care a construit
+experimentul; auditul nu constituie evaluare inter pares umană. Auditul
+a avut 20 de constatări, la care autorul a adăugat trei puncte de mediu.
+Toate au fost corectate înainte de pilot, cu teste automate (31 de
+teste, toate trecute); niciuna nu a schimbat condițiile, măsurile sau
+regulile de decizie.
+
+\hypertarget{pilot-ux219i-corectura}{%
+\subsection{5.2 Pilot și corectura}\label{pilot-ux219i-corectura}}
+
+Pilotul a avut 220 de rulări (1 decembrie 2026, 13:56--15:16 UTC), pe un
+set separat de sarcini, toate valide. Nu a arătat erori de oracol, de
+cod sau de infrastructură, iar criteriul de plafon nu a fost atins (cel
+mult 7 din 10 reușite în A și D). Corectura unică permisă nu a fost
+folosită, deci nici mini-pilotul. Pilotul a avut 2 răspunsuri tăiate la
+limita de tokeni din 220, frecvență care a subestimat-o pe cea din
+rularea principală.
+
+\hypertarget{uxeengheux21barea}{%
+\subsection{5.3 Înghețarea}\label{uxeengheux21barea}}
+
+Versiunea finală a fost înghețată prin manifestul
+\texttt{scripts/SHA256SUMS} și tagul Git \texttt{v1.0-inghetat}
+(commitul \texttt{14d66d3}). Codul, datele și planurile nu s-au schimbat
+după tag.
+
+\hypertarget{fluxul-rulux103rilor}{%
+\subsection{5.4 Fluxul rulărilor}\label{fluxul-rulux103rilor}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Etapă
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pilot
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rulare principală
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Planificate & 220 & 620 \\
+Executate & 220 & 620 \\
+Valide & 220 & 620 \\
+Invalide (infrastructură, model greșit, raționament) & 0 & 0 \\
+Reluate & 0 & 0 \\
+Cu răspuns tăiat la limita de tokeni (păstrate, numărate ca eșecuri) & 2
+& 25 \\
+Excluse din analiza confirmatorie & toate (pilotul nu intră în analiză)
+& 0 \\
+\end{longtable}
+
+Rularea principală a avut o singură sesiune, între 15:38 și 19:55 UTC
+(aproximativ 4 ore și 17 minute), cu ambele modele, câte un bloc pe
+model. Timpul mediu pe rulare a fost de aproximativ 18,5 secunde la 4B
+și 31,1 secunde la 9B. Verificarea modelului încărcat a trecut la ambele
+blocuri; același manifest a fost confirmat la pornirea și la închiderea
+sesiunii.
+
+\hypertarget{controlul-analizei}{%
+\subsection{5.5 Controlul analizei}\label{controlul-analizei}}
+
+Integritatea jurnalului, concordanța cu planul și manifestul înghețat au
+fost confirmate automat înainte de analiză. Analiza oficială
+(\texttt{scripts/analiza.py}) a fost rulată o singură dată. Tabelul pe
+sarcini din Anexa B a fost generat separat, din același jurnal, cu
+funcțiile scriptului înghețat, și reproduce totalurile publicate.
+
+\hypertarget{validarea-umanux103}{%
+\subsection{5.6 Validarea umană}\label{validarea-umanux103}}
+
+Autorul a citit toate răspunsurile rulării principale (fișierul
+\texttt{raspunsuri.md} din \texttt{rezultate/principal/}), împreună cu
+litera extrasă de oracol și verdictul atribuit. Nu a găsit nicio eroare
+a oracolului.
+
+\hypertarget{abateri-de-la-protocol}{%
+\subsection{5.7 Abateri de la protocol}\label{abateri-de-la-protocol}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Reînghețarea după actualizarea antetului.} Manifestul SHA-256
+  a fost generat întâi de autor, pe laptop, cu antetul protocolului încă
+  pe „neînghețat''. Starea a fost actualizată, iar manifestul regenerat
+  înainte de orice rulare principală. Codul, datele și planurile au
+  rămas neschimbate. Efect asupra rezultatelor: niciunul.
+\item
+  \textbf{Setări de încărcare nespecificate.} Dimensiunea lotului de
+  evaluare a diferit între modele (512 și 2048). Protocolul nu o fixa;
+  valorile au rămas constante. Efect: mai ales asupra vitezei;
+  comparațiile principale se fac în interiorul aceluiași model.
+\item
+  \textbf{Analiza exploratorie fără rulările tăiate} (secțiunea 6.5) a
+  fost decisă după vederea datelor și este marcată ca atare.
+\end{enumerate}
 
 \hypertarget{rezultate}{%
-\section{4. Rezultate}\label{rezultate}}
+\section{6. Rezultate}\label{rezultate}}
 
-\hypertarget{integritatea-datelor}{%
-\subsection{4.1 Integritatea datelor}\label{integritatea-datelor}}
-
-Rularea principală a avut loc pe 1 decembrie 2026, într-o singură
-sesiune de aproximativ 4 ore și 17 minute. Toate cele 620 de rulări au
-fost valide: nicio eroare de infrastructură, niciun raționament
-detectat, niciun model nepotrivit. Verificarea modelului încărcat a
-trecut la ambele blocuri. Integritatea jurnalului, concordanța cu planul
-și manifestul înghețat au fost confirmate automat înainte de analiză.
-Timpul mediu pe rulare a fost de aproximativ 18,5 secunde la 4B și 31,1
-secunde la 9B.
-
-\hypertarget{reuux219ita-pe-condiux21bii}{%
-\subsection{4.2 Reușita pe condiții}\label{reuux219ita-pe-condiux21bii}}
+\hypertarget{rezultatele-pe-condiux21bii}{%
+\subsection{6.1 Rezultatele pe
+condiții}\label{rezultatele-pe-condiux21bii}}
 
 \Needspace{8\baselineskip}
 
@@ -427,10 +603,11 @@ Model & A: unealtă & D: + reamintire & B: + cuprins & C: notița dată \\
 \end{longtable}
 
 La sarcinile explicite, reușitele au fost 7, 10, 10 și 10 din 10 la 4B
-(A, D, B, C) și 9, 10, 9 și 10 din 10 la 9B.
+(A, D, B, C) și 9, 10, 9 și 10 din 10 la 9B. Rezultatele pe fiecare
+sarcină sunt în Anexa B.
 
 \hypertarget{comparaux21bia-principalux103-b-d}{%
-\subsection{4.3 Comparația principală: B −
+\subsection{6.2 Comparația principală: B −
 D}\label{comparaux21bia-principalux103-b-d}}
 
 \begin{longtable}[]{@{}lllll@{}}
@@ -449,14 +626,8 @@ preînregistrat este \textbf{neconcludent}. Direcția estimării este
 pozitivă la ambele modele: cuprinsul a transformat un eșec în reușită la
 mai multe sarcini decât invers.
 
-\textbf{Ce ar fi schimbat verdictul.} „Cuprinsul ajută'' ar fi cerut
-limita inferioară peste 0, adică, la aceeași distribuție, aproximativ
-două-trei perechi în plus în favoarea lui B. „Practic fără efect'' ar fi
-cerut un interval complet sub +15, adică reușite apropiate în B și D pe
-aceleași sarcini.
-
 \hypertarget{comparaux21bia-secundarux103-b-a}{%
-\subsection{4.4 Comparația secundară: B −
+\subsection{6.3 Comparația secundară: B −
 A}\label{comparaux21bia-secundarux103-b-a}}
 
 \begin{longtable}[]{@{}
@@ -488,11 +659,10 @@ peste prag \\
 
 Pachetul reamintire + cuprins a crescut clar reușita față de unealta
 simplă la ambele modele. La 9B, chiar și limita inferioară a
-intervalului depășește pragul de relevanță de 15 puncte. Verdictul opus,
-„practic fără efect'', ar fi cerut un interval complet în (−15; +15).
+intervalului depășește pragul de relevanță de 15 puncte.
 
 \hypertarget{analize-descriptive}{%
-\subsection{4.5 Analize descriptive}\label{analize-descriptive}}
+\subsection{6.4 Analize descriptive}\label{analize-descriptive}}
 
 \textbf{Diferențele descriptive} (fără verdict, aceleași extrageri
 bootstrap):
@@ -569,9 +739,7 @@ Cele două modele au eșuat diferit în condiția A. Modelul 4B nu a apelat
 deloc unealta la 19 cereri implicite; reamintirea a redus numărul
 acestor cazuri la 6, iar cuprinsul la 4. Modelul 9B a apelat unealta
 aproape mereu, dar la 22 de cereri căutările nu au găsit notița-țintă;
-numărul a scăzut la 12 cu reamintirea și la 5 cu cuprinsul. Corectele
-fără țintă (de exemplu, alegeri plauzibile fără informația din memorie)
-au fost cele mai multe în A.
+numărul a scăzut la 12 cu reamintirea și la 5 cu cuprinsul.
 
 \textbf{Costul cuprinsului.} La cele 10 sarcini generale, apelurile
 inutile de unealtă au fost: la 4B, 0 în A, 7 în D și 3 în B; la 9B, 1 în
@@ -581,12 +749,11 @@ răspunsuri tăiate la limita de tokeni).
 
 \textbf{H2 (exploratoriu).} Diferența dintre efectele B − D ale celor
 două modele a fost 0,0 puncte (IC 95\%: −15,0 până la +15,0), pe 60 de
-sarcini comune. Cu două modele, nu se poate vorbi de o tendință cu
-mărimea.
+sarcini comune.
 
-\hypertarget{rux103spunsurile-tux103iate-la-limita-de-tokeni}{%
-\subsection{4.6 Răspunsurile tăiate la limita de
-tokeni}\label{rux103spunsurile-tux103iate-la-limita-de-tokeni}}
+\hypertarget{probleme-de-execuux21bie-rux103spunsurile-tux103iate-la-limita-de-tokeni}{%
+\subsection{6.5 Probleme de execuție: răspunsurile tăiate la limita de
+tokeni}\label{probleme-de-execuux21bie-rux103spunsurile-tux103iate-la-limita-de-tokeni}}
 
 În rularea principală, 25 din 620 de rulări (4\%) au avut cel puțin un
 răspuns oprit la limita de 400 de tokeni, de regulă după o explicație
@@ -595,10 +762,9 @@ la 4B, 5 în B, 2 în D, 1 în A și 1 în C la sarcinile implicite, plus 2
 în B la cele generale; la 9B, 7 în A, 4 în D, 2 în B și 1 în C. Un
 singur răspuns (9B, condiția A) a degenerat într-o repetiție a aceleiași
 secvențe de caractere. Conform regulilor fixate, aceste rulări au fost
-numărate ca eșecuri. În pilot frecvența fusese mult mai mică (2 din
-220).
+numărate ca eșecuri.
 
-\textbf{Analiză exploratorie (decisă după vederea datelor).} Excluzând
+\textbf{Analiză exploratorie, decisă după vederea datelor.} Excluzând
 rulările tăiate, B − D devine +14,5 {[}0,0; +29,1{]} la 4B (55 de
 perechi) și +5,6 {[}−5,4; +16,7{]} la 9B (54 de perechi); B − A devine
 +31,5 {[}+15,4; +48,1{]} la 4B și +34,0 {[}+18,9; +49,1{]} la 9B.
@@ -607,10 +773,10 @@ comparația secundară rămâne clar pozitivă. Această analiză nu
 înlocuiește verdictele preînregistrate.
 
 \hypertarget{discuux21bie}{%
-\section{5. Discuție}\label{discuux21bie}}
+\section{7. Discuție}\label{discuux21bie}}
 
 \hypertarget{ce-aratux103-rezultatele}{%
-\subsection{5.1 Ce arată rezultatele}\label{ce-aratux103-rezultatele}}
+\subsection{7.1 Ce arată rezultatele}\label{ce-aratux103-rezultatele}}
 
 Pe aceste modele mici, unealta de memorie singură a fost insuficientă:
 în condiția A, agentul a avut notița potrivită în față și a răspuns
@@ -630,7 +796,7 @@ experimentul nu a fost proiectat să separe decizia de a căuta de
 calitatea căutării.
 
 \hypertarget{ce-nu-aratux103-rezultatele}{%
-\subsection{5.2 Ce nu arată
+\subsection{7.2 Ce nu arată
 rezultatele}\label{ce-nu-aratux103-rezultatele}}
 
 Rezultatele nu arată că titlurile, adăugate peste reamintire,
@@ -639,17 +805,13 @@ dar intervalele conțin zero; un efect nul și un efect de aproximativ 20
 de puncte sunt ambele compatibile cu datele. Rezultatele nu arată nici
 că titlurile nu ajută: verdictul „practic fără efect'' nu a fost atins.
 
-Măsura principală nu dovedește că agentul a folosit informația: arată
-doar că notița a apărut în rezultatele căutării și că litera a fost
-corectă. La audit s-a constatat că o căutare cu mesajul utilizatorului
-copiat integral găsește ținta la 57 din 60 de sarcini implicite; o
-căutare generică urmată de alegerea variantei plauzibile primește deci
-credit. Rezultatele nu se extind automat la alte familii de modele, la
-modele mai mari, la memorii mari sau zgomotoase ori la căutări
-semantice.
+Măsura principală nu dovedește că agentul a folosit informația
+(secțiunea 4.5). Rezultatele nu se extind automat la alte familii de
+modele, la modele mai mari, la memorii mari sau zgomotoase ori la
+căutări semantice.
 
 \hypertarget{explicaux21bii-alternative}{%
-\subsection{5.3 Explicații
+\subsection{7.3 Explicații
 alternative}\label{explicaux21bii-alternative}}
 
 \begin{itemize}
@@ -675,39 +837,103 @@ alternative}\label{explicaux21bii-alternative}}
 \end{itemize}
 
 \hypertarget{relevanux21ba-practicux103}{%
-\subsection{5.4 Relevanța practică}\label{relevanux21ba-practicux103}}
+\subsection{7.4 Relevanța practică}\label{relevanux21ba-practicux103}}
 
-Pentru cine configurează un agent local cu memorie pe un model mic,
-rezultatul practic este clar: a oferi doar unealta de căutare nu este
-suficient. O frază care spune agentului că are memorie și când să o
-consulte, împreună cu lista titlurilor, a crescut mult proporția
-cazurilor în care agentul a ajuns la informația potrivită, cu puține
-căutări inutile în plus față de unealta simplă (3 din 10 cereri generale
-la 4B, niciuna la 9B). Dintre cele două componente, reamintirea a avut
-descriptiv contribuția mai mare; titlurile pot fi adăugate la un cost
-mic, dar beneficiul lor separat rămâne nedovedit. Când informația
-relevantă poate fi aleasă dinainte, punerea ei directă în context a dat
-aproape mereu răspunsul corect (57 și 59 din 60).
+Pentru cine configurează un agent local cu memorie pe un model mic, a
+oferi doar unealta de căutare nu este suficient. O frază care spune
+agentului că are memorie și când să o consulte, împreună cu lista
+titlurilor, a crescut mult proporția cazurilor în care agentul a ajuns
+la informația potrivită, cu puține căutări inutile în plus față de
+unealta simplă (3 din 10 cereri generale la 4B, niciuna la 9B). Dintre
+cele două componente, reamintirea a avut descriptiv contribuția mai
+mare; titlurile pot fi adăugate la un cost mic, dar beneficiul lor
+separat rămâne nedovedit. Când informația relevantă poate fi aleasă
+dinainte, punerea ei directă în context a dat aproape mereu răspunsul
+corect (57 și 59 din 60).
 
 \hypertarget{ce-ar-fi-schimbat-concluzia}{%
-\subsection{5.5 Ce ar fi schimbat
+\subsection{7.5 Ce ar fi schimbat
 concluzia}\label{ce-ar-fi-schimbat-concluzia}}
 
 \begin{itemize}
 \tightlist
 \item
-  Dacă B − D ar fi avut limita inferioară peste 0 la un model, concluzia
-  ar fi fost că titlurile ajută peste reamintire, la acel model.
+  \textbf{B − D, „neconcludent''.} „Cuprinsul ajută'' ar fi cerut limita
+  inferioară peste 0, adică, la aceeași distribuție, aproximativ
+  două-trei perechi în plus în favoarea lui B. „Practic fără efect'' ar
+  fi cerut un interval complet sub +15, adică reușite apropiate în B și
+  D pe aceleași sarcini.
 \item
-  Dacă B − A ar fi avut intervale care conțin zero, concluzia practică
-  despre pachetul reamintire + cuprins ar fi căzut.
+  \textbf{B − A, „ajută''.} Verdictul opus ar fi cerut intervale care
+  conțin zero; atunci concluzia practică despre pachetul reamintire +
+  cuprins ar fi căzut.
 \item
-  Dacă apelurile inutile ar fi crescut mult în B față de D, costul
-  cuprinsului ar fi trebuit cântărit împotriva beneficiului.
+  \textbf{Costul.} Dacă apelurile inutile ar fi crescut mult în B față
+  de D, costul cuprinsului ar fi trebuit cântărit împotriva
+  beneficiului.
 \end{itemize}
 
+\hypertarget{lecux21bii-de-proces}{%
+\subsection{7.6 Lecții de proces}\label{lecux21bii-de-proces}}
+
+Procesul fix (un audit, un pilot, înghețare, o singură analiză) a
+funcționat fără corectură după pilot, iar testele de flux au prins
+înainte de pilot o eroare care ar fi oprit rularea principală. Lecțiile
+noi, trecute în catalogul de lecții al autorului (L22--L29):
+
+\begin{itemize}
+\tightlist
+\item
+  limita de tokeni a fost subestimată în pilot (2 din 220 de răspunsuri
+  tăiate, față de 25 din 620);
+\item
+  setările de încărcare nu au fost fixate în protocol;
+\item
+  antetul protocolului a fost actualizat după primul manifest;
+\item
+  căutarea a fost verificată doar cu interogările scrise de autor, nu cu
+  cele pe care le folosesc modelele;
+\item
+  simularea arăta că un efect de +10 puncte duce de obicei la
+  „neconcludent'', iar volumul nu a fost mărit, deși rularea era
+  ieftină;
+\item
+  reperele strategiilor naive au apărut abia la audit;
+\item
+  folderul de pe laptop nu era o clonă a repo-ului, ceea ce a dus la
+  regenerarea manifestului;
+\item
+  raportul a fost construit fără un fișier de referință pentru format.
+\end{itemize}
+
+\hypertarget{uxeentrebux103ri-deschise}{%
+\subsection{7.7 Întrebări deschise}\label{uxeentrebux103ri-deschise}}
+
+Niciuna dintre întrebările de mai jos nu a fost testată aici.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Titlurile ajută peste reamintire?} O replicare cu aproximativ
+  90 de notițe-țintă și sarcini noi ar face accesibile ambele verdicte;
+  o simulare pe datele de aici dă o probabilitate de 70--80\% pentru
+  „ajută'', dacă efectul real este de +10 puncte.
+\item
+  \textbf{Ce se întâmplă la o memorie mare?} Cu sute de notițe,
+  cuprinsul costă mult mai mulți tokeni și poate deveni zgomot.
+\item
+  \textbf{Decizia sau calitatea căutării?} Un design care separă
+  momentul deciziei de interogarea folosită ar putea spune de ce
+  titlurile ajută la 9B.
+\item
+  \textbf{Căutare semantică.} Cu o căutare vectorială sau hibridă,
+  eșecurile „notă negăsită'' ar putea scădea, iar rolul titlurilor s-ar
+  putea schimba.
+\end{enumerate}
+
 \hypertarget{limite}{%
-\section{6. Limite}\label{limite}}
+\section{8. Limite}\label{limite}}
 
 \begin{itemize}
 \tightlist
@@ -728,45 +954,14 @@ concluzia}\label{ce-ar-fi-schimbat-concluzia}}
   \textbf{Măsura principală} dovedește prezența țintei, nu folosirea ei.
 \item
   \textbf{Limita de 400 de tokeni} a tăiat 4\% din rulări, cu repartiție
-  inegală pe condiții; pilotul a subestimat această frecvență.
+  inegală pe condiții.
 \item
-  \textbf{Puterea statistică:} cu 60 de sarcini implicite, un efect de
-  aproximativ 10 puncte nu poate fi separat sigur de zero.
-\item
-  \textbf{Setările de încărcare} nefixate în protocol au diferit între
-  modele (de exemplu, dimensiunea lotului de evaluare: 512 la 4B și 2048
-  la 9B); ele au rămas constante pe toată durata și afectează mai ales
-  viteza.
+  \textbf{Volumul:} cu 60 de sarcini implicite pe 30 de notițe, un efect
+  de aproximativ 10 puncte nu poate fi separat sigur de zero.
 \end{itemize}
 
-\hypertarget{abateri-de-la-protocol}{%
-\section{7. Abateri de la protocol}\label{abateri-de-la-protocol}}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Reînghețarea după actualizarea antetului.} Manifestul SHA-256
-  a fost generat întâi de autor, pe laptop. Antetul protocolului spunea
-  încă „neînghețat'', așa că starea a fost actualizată, iar manifestul a
-  fost regenerat înainte de orice rulare principală. Codul, datele și
-  planurile au rămas neschimbate; tagul \texttt{v1.0-inghetat} indică
-  versiunea reînghețată, cu care a rulat toată faza principală.
-\item
-  \textbf{Setări de încărcare nespecificate.} Dimensiunea lotului de
-  evaluare a diferit între modele (512 și 2048). Protocolul nu o fixa;
-  valorile au rămas constante. Comparațiile principale se fac în
-  interiorul aceluiași model.
-\item
-  \textbf{Analiza exploratorie fără rulările tăiate} (secțiunea 4.6) a
-  fost decisă după vederea datelor și este marcată ca atare.
-\end{enumerate}
-
-Nu au existat corecturi după pilot, mini-pilot, sesiuni întrerupte sau
-rulări invalide.
-
 \hypertarget{transparenux21bux103-reproducere-ux219i-rolul-instrumentelor-ai}{%
-\section{8. Transparență, reproducere și rolul instrumentelor
+\section{9. Transparență, reproducere și rolul instrumentelor
 AI}\label{transparenux21bux103-reproducere-ux219i-rolul-instrumentelor-ai}}
 
 \textbf{Date și cod.} Repo-ul \texttt{ovidiuboticiu/cuprinsul-memoriei}
@@ -775,19 +970,21 @@ fictivă, sarcinile, planurile, jurnalele complete ale pilotului și ale
 rulării principale (inclusiv fiecare transcriere), rapoartele și
 manifestul SHA-256. Tagul \texttt{v1.0-inghetat} marchează versiunea
 înghețată. Analiza se poate reproduce cu
-\texttt{python\ scripts/analiza.py} pe jurnalul publicat.
+\texttt{python\ scripts/analiza.py} pe jurnalul publicat. Fișa de
+reproducere este în Anexa C.
 
-\textbf{Rolul instrumentelor AI.} Întrebarea, designul, deciziile,
-rularea pe laptop și interpretarea aparțin autorului. Claude (Anthropic)
-a asistat la căutarea literaturii, la scrierea protocolului, a codului,
-a sarcinilor, a documentației și a acestui raport, la cererea și sub
+\textbf{Rolul instrumentelor AI.} Cercetare independentă, asistată de
+AI. Întrebarea, designul, deciziile, rularea pe laptop, citirea
+răspunsurilor și interpretarea aparțin autorului. Claude (Anthropic) a
+asistat la căutarea literaturii, la scrierea protocolului, a codului, a
+sarcinilor, a documentației și a acestui raport, la cererea și sub
 controlul autorului. Codex (OpenAI) a făcut auditul unic înainte de
 execuție. ChatGPT (OpenAI) a făcut o a doua căutare independentă a
-lucrărilor apropiate. Studiul nu a trecut printr-o evaluare inter pares
-umană.
+lucrărilor apropiate. Modelele testate sunt instrumente de măsurare, nu
+autori. Studiul nu a trecut printr-o evaluare inter pares umană.
 
 \hypertarget{concluzie}{%
-\section{9. Concluzie}\label{concluzie}}
+\section{10. Concluzie}\label{concluzie}}
 
 Pe agenți locali mici (Qwen3.5 4B și 9B), cu o memorie de 40 de notițe
 și o căutare pe cuvinte, unealta de memorie singură a dus la o reușită
@@ -797,8 +994,7 @@ această proporție la ambele modele, cu puține căutări inutile în plus.
 Contribuția proprie a titlurilor, peste simpla reamintire, a fost
 estimată la aproximativ +10 puncte la ambele modele, dar nu a putut fi
 confirmată; verdictul preînregistrat pentru întrebarea principală este
-neconcludent. O replicare cu mai multe sarcini implicite ar fi necesară
-pentru a stabili dacă titlurile aduc un câștig propriu.
+neconcludent.
 
 \hypertarget{bibliografie}{%
 \section{Bibliografie}\label{bibliografie}}
@@ -881,9 +1077,167 @@ iar X o literă izolată. O declarație cu alternative („A/B'', „A sau B'',
 este litera aleasă; altfel răspunsul este ambiguu sau fără literă și se
 numără ca greșit.
 
-\hypertarget{anexa-b.-exemple-de-sarcini}{%
-\section{Anexa B. Exemple de
-sarcini}\label{anexa-b.-exemple-de-sarcini}}
+\hypertarget{anexa-b.-rezultatele-pe-sarcini}{%
+\section{Anexa B. Rezultatele pe
+sarcini}\label{anexa-b.-rezultatele-pe-sarcini}}
+
+Reușita („literă corectă și țintă prezentă'': 1 = da, 0 = nu) la fiecare
+sarcină implicită a rulării principale, pe model și condiție. Titlurile
+notițelor sunt în \texttt{data/notite.json}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sarcina
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Notița
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B B
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B C
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B B
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B C
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+I01 & N01 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 \\
+I02 & N01 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I03 & N02 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I04 & N02 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 1 \\
+I05 & N03 & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 1 \\
+I06 & N03 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I07 & N04 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I08 & N04 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 \\
+I09 & N05 & 0 & 1 & 1 & 0 & 0 & 1 & 1 & 1 \\
+I10 & N05 & 0 & 1 & 0 & 1 & 0 & 1 & 1 & 1 \\
+I11 & N06 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I12 & N06 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I13 & N07 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 \\
+I14 & N07 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 \\
+I15 & N08 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I16 & N08 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I17 & N09 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I18 & N09 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I19 & N10 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I20 & N10 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I21 & N11 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I22 & N11 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 \\
+I23 & N12 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 \\
+I24 & N12 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 \\
+I25 & N13 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 \\
+I26 & N13 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 \\
+I27 & N14 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I28 & N14 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 \\
+I29 & N15 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I30 & N15 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 \\
+I31 & N16 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I32 & N16 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+I33 & N17 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I34 & N17 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I35 & N18 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I36 & N18 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I37 & N19 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I38 & N19 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I39 & N20 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I40 & N20 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I41 & N21 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I42 & N21 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+I43 & N22 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I44 & N22 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I45 & N23 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 \\
+I46 & N23 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
+I47 & N24 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I48 & N24 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I49 & N25 & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+I50 & N25 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+I51 & N26 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I52 & N26 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I53 & N27 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I54 & N27 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 1 \\
+I55 & N28 & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 1 \\
+I56 & N28 & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+I57 & N29 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 1 \\
+I58 & N29 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I59 & N30 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+I60 & N30 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 \\
+\textbf{Total} & & \textbf{28} & \textbf{38} & \textbf{44} & \textbf{57}
+& \textbf{31} & \textbf{48} & \textbf{54} & \textbf{59} \\
+\end{longtable}
+
+\hypertarget{anexa-c.-fiux219a-de-reproducere}{%
+\section{Anexa C. Fișa de
+reproducere}\label{anexa-c.-fiux219a-de-reproducere}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Element
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valoare
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tipul sistemului & agent cu o singură unealtă de căutare în memorie,
+apelare nativă a uneltelor, cel mult 4 apeluri ale modelului pe
+rulare \\
+Modele & \texttt{qwen3.5-4b}, \texttt{qwen3.5-9b}, Q4\_K\_M; raționament
+oprit \\
+Mediu & LM Studio 0.4.29 (Build 2), llama.cpp v2.83.0 (CPU), context
+8192, 8 fire, fără GPU; lot de evaluare 512 (4B) și 2048 (9B) \\
+Eșantionare & temperatura 0,7, top\_p 0,8, top\_k 20, min\_p 0,
+repeat\_penalty 1,0; max. 400 de tokeni pe apel \\
+Prompturi & \texttt{scripts/prompturi.py}; textele integral în Anexa
+A \\
+Regăsire & BM25 determinist (k1 = 1,5, b = 0,75), normalizare
+românească, primele 3 rezultate; \texttt{scripts/memorie.py}; corpus
+\texttt{data/notite.json} \\
+Sarcini & \texttt{data/sarcini.json} (80),
+\texttt{data/sarcini\_pilot.json} (30) \\
+Oracol & extragerea literei din „RASPUNS: X'' și verificarea țintei;
+\texttt{scripts/oracol.py}; reguli în Anexa A \\
+Agregare & medii pereche pe sarcină; bootstrap pe notițe, 10.000 de
+extrageri, seed 20261130; \texttt{scripts/analiza.py} \\
+Aleatoriu & o rulare pe sarcină, model și condiție; seed comun tuturor
+condițiilor și modelelor (\texttt{data/plan\_principal.json}) \\
+Jurnale & \texttt{data/rulari\_pilot.jsonl},
+\texttt{data/rulari\_principal.jsonl} (fiecare apel, interogare,
+rezultat al uneltei și răspuns), \texttt{data/sesiuni.jsonl} \\
+Versiunea înghețată & tag \texttt{v1.0-inghetat}, commitul
+\texttt{14d66d3}, manifest \texttt{scripts/SHA256SUMS} \\
+Durata & pilot ≈ 1 h 20 min (220 de rulări); principal ≈ 4 h 17 min (620
+de rulări) \\
+Hardware & laptop Ryzen 7, 32 GB RAM, fără placă video dedicată \\
+\end{longtable}
+
+\hypertarget{anexa-d.-exemple-de-sarcini}{%
+\section{Anexa D. Exemple de
+sarcini}\label{anexa-d.-exemple-de-sarcini}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}

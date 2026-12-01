@@ -1,35 +1,47 @@
 \xpginauxfiletrue 
 \selectlanguage *{romanian}
-\contentsline {section}{Rezumat}{3}{Doc-Start}%
-\contentsline {section}{Abstract}{4}{Doc-Start}%
-\contentsline {section}{1. Introducere}{5}{Doc-Start}%
-\contentsline {section}{2. Context și literatură}{5}{Doc-Start}%
-\contentsline {section}{3. Metodă}{6}{Doc-Start}%
-\contentsline {subsection}{3.1 Memoria și unealta}{6}{section*.1}%
-\contentsline {subsection}{3.2 Condiții}{6}{section*.1}%
-\contentsline {subsection}{3.3 Sarcini}{7}{table.1}%
-\contentsline {subsection}{3.4 Modele și setări}{7}{table.1}%
-\contentsline {subsection}{3.5 Măsuri și oracol}{8}{table.1}%
-\contentsline {subsection}{3.6 Analiza statistică și regulile de decizie}{8}{table.1}%
-\contentsline {subsection}{3.7 Preînregistrare, audit și pilot}{8}{table.1}%
-\contentsline {section}{4. Rezultate}{9}{table.1}%
-\contentsline {subsection}{4.1 Integritatea datelor}{9}{section*.2}%
-\contentsline {subsection}{4.2 Reușita pe condiții}{9}{section*.2}%
-\contentsline {subsection}{4.3 Comparația principală: B − D}{9}{table.2}%
-\contentsline {subsection}{4.4 Comparația secundară: B − A}{10}{table.3}%
-\contentsline {subsection}{4.5 Analize descriptive}{10}{table.4}%
-\contentsline {subsection}{4.6 Răspunsurile tăiate la limita de tokeni}{11}{table.6}%
-\contentsline {section}{5. Discuție}{11}{table.6}%
-\contentsline {subsection}{5.1 Ce arată rezultatele}{11}{section*.3}%
-\contentsline {subsection}{5.2 Ce nu arată rezultatele}{12}{section*.3}%
-\contentsline {subsection}{5.3 Explicații alternative}{12}{section*.3}%
-\contentsline {subsection}{5.4 Relevanța practică}{12}{section*.3}%
-\contentsline {subsection}{5.5 Ce ar fi schimbat concluzia}{13}{section*.3}%
-\contentsline {section}{6. Limite}{13}{section*.3}%
-\contentsline {section}{7. Abateri de la protocol}{13}{section*.3}%
-\contentsline {section}{8. Transparență, reproducere și rolul instrumentelor AI}{14}{Item.3}%
-\contentsline {section}{9. Concluzie}{14}{Item.3}%
-\contentsline {section}{Bibliografie}{15}{Item.3}%
-\contentsline {section}{Anexa A. Textele văzute de model și regulile oracolului}{15}{Item.3}%
-\contentsline {section}{Anexa B. Exemple de sarcini}{16}{Item.3}%
+\contentsline {section}{Rezumat}{4}{Doc-Start}%
+\contentsline {section}{Abstract}{5}{Doc-Start}%
+\contentsline {section}{1. Introducere}{6}{Doc-Start}%
+\contentsline {section}{2. Întrebarea}{6}{Doc-Start}%
+\contentsline {section}{3. Context și literatură}{7}{Doc-Start}%
+\contentsline {section}{4. Metodă}{7}{Doc-Start}%
+\contentsline {subsection}{4.1 Design}{7}{section*.1}%
+\contentsline {subsection}{4.2 Material}{8}{table.1}%
+\contentsline {subsection}{4.3 Agentul și uneltele}{9}{table.1}%
+\contentsline {subsection}{4.4 Textele văzute de model}{9}{table.1}%
+\contentsline {subsection}{4.5 Măsuri și oracol}{9}{table.1}%
+\contentsline {subsection}{4.6 Modele și mediul de rulare}{9}{table.1}%
+\contentsline {subsection}{4.7 Analiza și regulile de decizie}{10}{table.2}%
+\contentsline {subsection}{4.8 Volumul și verdictele accesibile}{11}{Item.4}%
+\contentsline {section}{5. Desfășurare și integritate}{11}{Item.4}%
+\contentsline {subsection}{5.1 Audit}{11}{section*.2}%
+\contentsline {subsection}{5.2 Pilot și corectura}{11}{section*.2}%
+\contentsline {subsection}{5.3 Înghețarea}{11}{section*.2}%
+\contentsline {subsection}{5.4 Fluxul rulărilor}{11}{section*.2}%
+\contentsline {subsection}{5.5 Controlul analizei}{12}{table.3}%
+\contentsline {subsection}{5.6 Validarea umană}{12}{table.3}%
+\contentsline {subsection}{5.7 Abateri de la protocol}{12}{table.3}%
+\contentsline {section}{6. Rezultate}{13}{Item.7}%
+\contentsline {subsection}{6.1 Rezultatele pe condiții}{13}{section*.3}%
+\contentsline {subsection}{6.2 Comparația principală: B − D}{13}{table.4}%
+\contentsline {subsection}{6.3 Comparația secundară: B − A}{13}{table.5}%
+\contentsline {subsection}{6.4 Analize descriptive}{14}{table.6}%
+\contentsline {subsection}{6.5 Probleme de execuție: răspunsurile tăiate la limita de tokeni}{15}{table.8}%
+\contentsline {section}{7. Discuție}{15}{table.8}%
+\contentsline {subsection}{7.1 Ce arată rezultatele}{15}{section*.4}%
+\contentsline {subsection}{7.2 Ce nu arată rezultatele}{15}{section*.4}%
+\contentsline {subsection}{7.3 Explicații alternative}{16}{section*.4}%
+\contentsline {subsection}{7.4 Relevanța practică}{16}{section*.4}%
+\contentsline {subsection}{7.5 Ce ar fi schimbat concluzia}{16}{section*.4}%
+\contentsline {subsection}{7.6 Lecții de proces}{17}{section*.4}%
+\contentsline {subsection}{7.7 Întrebări deschise}{17}{section*.4}%
+\contentsline {section}{8. Limite}{17}{Item.11}%
+\contentsline {section}{9. Transparență, reproducere și rolul instrumentelor AI}{18}{Item.11}%
+\contentsline {section}{10. Concluzie}{18}{Item.11}%
+\contentsline {section}{Bibliografie}{19}{Item.11}%
+\contentsline {section}{Anexa A. Textele văzute de model și regulile oracolului}{19}{Item.11}%
+\contentsline {section}{Anexa B. Rezultatele pe sarcini}{20}{Item.11}%
+\contentsline {section}{Anexa C. Fișa de reproducere}{22}{table.9}%
+\contentsline {section}{Anexa D. Exemple de sarcini}{23}{table.10}%
 \xpginauxfilefalse 
