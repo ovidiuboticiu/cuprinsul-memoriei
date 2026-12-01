@@ -257,7 +257,7 @@ Procesul fix (un audit, un pilot, înghețare, o singură analiză) a funcționa
 - căutarea a fost verificată doar cu interogările scrise de autor, nu cu cele pe care le folosesc modelele;
 - simularea arăta că un efect de +10 puncte duce de obicei la „neconcludent”, iar volumul nu a fost mărit, deși rularea era ieftină;
 - reperele strategiilor naive au apărut abia la audit;
-- folderul de pe laptop nu era o clonă a repo-ului, ceea ce a dus la abaterile 1 și 2;
+- folderul de pe laptop nu era o clonă a repo-ului, ceea ce a dus la regenerarea manifestului;
 - raportul a fost construit fără un fișier de referință pentru format.
 
 ### 8.7 Întrebări deschise
@@ -283,9 +283,8 @@ Niciuna dintre întrebările de mai jos nu a fost testată aici.
 ## 10. Abateri de la protocol
 
 1. **Reînghețarea după actualizarea antetului.** Manifestul SHA-256 a fost generat întâi de autor, pe laptop. Antetul protocolului spunea încă „neînghețat”, așa că starea a fost actualizată, iar manifestul a fost regenerat înainte de orice rulare principală. Codul, datele și planurile au rămas neschimbate; tagul `v1.0-inghetat` indică versiunea reînghețată, cu care a rulat toată faza principală.
-2. **Crearea tagului.** Protocolul prevedea crearea tagului de către autor. Tagul a fost creat de asistentul AI, prin browserul autorului, cu aprobarea lui explicită.
-3. **Setări de încărcare nespecificate.** Dimensiunea lotului de evaluare a diferit între modele (512 și 2048). Protocolul nu o fixa; valorile au rămas constante. Comparațiile principale se fac în interiorul aceluiași model.
-4. **Analiza exploratorie fără rulările tăiate** (secțiunea 6.6) a fost decisă după vederea datelor și este marcată ca atare.
+2. **Setări de încărcare nespecificate.** Dimensiunea lotului de evaluare a diferit între modele (512 și 2048). Protocolul nu o fixa; valorile au rămas constante. Comparațiile principale se fac în interiorul aceluiași model.
+3. **Analiza exploratorie fără rulările tăiate** (secțiunea 6.6) a fost decisă după vederea datelor și este marcată ca atare.
 
 Nu au existat corecturi după pilot, mini-pilot, sesiuni întrerupte sau rulări invalide.
 

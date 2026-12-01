@@ -27,9 +27,9 @@
 \contentsline {subsection}{5.5 Ce ar fi schimbat concluzia}{13}{section*.3}%
 \contentsline {section}{6. Limite}{13}{section*.3}%
 \contentsline {section}{7. Abateri de la protocol}{13}{section*.3}%
-\contentsline {section}{8. Transparență, reproducere și rolul instrumentelor AI}{14}{Item.4}%
-\contentsline {section}{9. Concluzie}{14}{Item.4}%
-\contentsline {section}{Bibliografie}{15}{Item.4}%
-\contentsline {section}{Anexa A. Textele văzute de model și regulile oracolului}{15}{Item.4}%
-\contentsline {section}{Anexa B. Exemple de sarcini}{16}{Item.4}%
+\contentsline {section}{8. Transparență, reproducere și rolul instrumentelor AI}{14}{Item.3}%
+\contentsline {section}{9. Concluzie}{14}{Item.3}%
+\contentsline {section}{Bibliografie}{15}{Item.3}%
+\contentsline {section}{Anexa A. Textele văzute de model și regulile oracolului}{15}{Item.3}%
+\contentsline {section}{Anexa B. Exemple de sarcini}{16}{Item.3}%
 \xpginauxfilefalse 

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.19)  1 DEC 2026 23:05
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.19)  1 DEC 2026 23:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -842,19 +842,19 @@ tocol au diferit între modele (de exemplu,
  []
 
 
-Underfull \hbox (badness 1360) in paragraph at lines 916--923
+Underfull \hbox (badness 1360) in paragraph at lines 912--919
 \TU/Tinos(0)/m/n/12 codul (Python, doar biblioteca standard), memoria fictivă, 
 sarcinile, planurile, jurnalele
  []
 
 [17] [18]
-Underfull \hbox (badness 3407) in paragraph at lines 1013--1017
+Underfull \hbox (badness 3407) in paragraph at lines 1009--1013
 []\TU/Tinos(0)/b/n/12 Unealta: \TU/lmtt/m/n/12 cauta_in_memorie\TU/Tinos(0)/m/n
 /12 , cu descrierea „Caută în notițele salvate despre
  []
 
 [19] [20] [21]
-Underfull \hbox (badness 3271) in paragraph at lines 1174--1177
+Underfull \hbox (badness 3271) in paragraph at lines 1170--1173
 []\TU/Tinos(0)/m/n/12 Lista completă a notițelor și a sarcinilor este în fișier
 ele \TU/lmtt/m/n/12 data/notite.json\TU/Tinos(0)/m/n/12 ,
  []
@@ -864,8 +864,12 @@ ele \TU/lmtt/m/n/12 data/notite.json\TU/Tinos(0)/m/n/12 ,
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `raport_v2_mix.out' has not changed.
-(rerunfilecheck)             Checksum: BA356FA8C1020FEC1815476D835EDE07;7159.
+(rerunfilecheck)             Checksum: E1631E7790009734FEB4E75BD373AF05;7159.
  ) 
 Here is how much of TeX's memory you used:
  17900 strings out of 476846

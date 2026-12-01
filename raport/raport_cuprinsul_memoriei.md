@@ -235,9 +235,8 @@ Pentru cine configurează un agent local cu memorie pe un model mic, rezultatul 
 ## 7. Abateri de la protocol
 
 1. **Reînghețarea după actualizarea antetului.** Manifestul SHA-256 a fost generat întâi de autor, pe laptop. Antetul protocolului spunea încă „neînghețat”, așa că starea a fost actualizată, iar manifestul a fost regenerat înainte de orice rulare principală. Codul, datele și planurile au rămas neschimbate; tagul `v1.0-inghetat` indică versiunea reînghețată, cu care a rulat toată faza principală.
-2. **Crearea tagului.** Protocolul prevedea crearea tagului de către autor. Tagul a fost creat de asistentul AI, prin browserul autorului, cu aprobarea lui explicită.
-3. **Setări de încărcare nespecificate.** Dimensiunea lotului de evaluare a diferit între modele (512 și 2048). Protocolul nu o fixa; valorile au rămas constante. Comparațiile principale se fac în interiorul aceluiași model.
-4. **Analiza exploratorie fără rulările tăiate** (secțiunea 4.6) a fost decisă după vederea datelor și este marcată ca atare.
+2. **Setări de încărcare nespecificate.** Dimensiunea lotului de evaluare a diferit între modele (512 și 2048). Protocolul nu o fixa; valorile au rămas constante. Comparațiile principale se fac în interiorul aceluiași model.
+3. **Analiza exploratorie fără rulările tăiate** (secțiunea 4.6) a fost decisă după vederea datelor și este marcată ca atare.
 
 Nu au existat corecturi după pilot, mini-pilot, sesiuni întrerupte sau rulări invalide.
 

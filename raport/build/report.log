@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.19)  1 DEC 2026 22:28
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.19)  1 DEC 2026 23:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -841,25 +841,25 @@ tocol au diferit între modele (de exemplu,
  []
 
 [13]
-Underfull \hbox (badness 1360) in paragraph at lines 776--783
+Underfull \hbox (badness 1360) in paragraph at lines 772--779
 \TU/Tinos(0)/m/n/12 codul (Python, doar biblioteca standard), memoria fictivă, 
 sarcinile, planurile, jurnalele
  []
 
 
-Underfull \hbox (badness 3884) in paragraph at lines 784--792
+Underfull \hbox (badness 3884) in paragraph at lines 780--788
 []\TU/Tinos(0)/b/n/12 Rolul instrumentelor AI. \TU/Tinos(0)/m/n/12 Întrebarea, 
 designul, deciziile, rularea pe laptop și
  []
 
 [14] [15]
-Underfull \hbox (badness 3407) in paragraph at lines 872--876
+Underfull \hbox (badness 3407) in paragraph at lines 868--872
 []\TU/Tinos(0)/b/n/12 Unealta: \TU/lmtt/m/n/12 cauta_in_memorie\TU/Tinos(0)/m/n
 /12 , cu descrierea „Caută în notițele salvate despre
  []
 
 
-Underfull \hbox (badness 3271) in paragraph at lines 924--927
+Underfull \hbox (badness 3271) in paragraph at lines 920--923
 []\TU/Tinos(0)/m/n/12 Lista completă a notițelor și a sarcinilor este în fișier
 ele \TU/lmtt/m/n/12 data/notite.json\TU/Tinos(0)/m/n/12 ,
  []
@@ -870,7 +870,7 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 856BD0EEDD870FE5A6CF458099A632C3;5643.
+(rerunfilecheck)             Checksum: 94B96B4025C4BBE2A194A7EE17B65D4B;5643.
  ) 
 Here is how much of TeX's memory you used:
  17890 strings out of 476846
