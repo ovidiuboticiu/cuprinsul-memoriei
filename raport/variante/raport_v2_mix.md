@@ -292,7 +292,7 @@ Nu au existat corecturi după pilot, mini-pilot, sesiuni întrerupte sau rulări
 
 **Date și cod.** Repo-ul `ovidiuboticiu/cuprinsul-memoriei` conține protocolul, codul (Python, doar biblioteca standard), memoria fictivă, sarcinile, planurile, jurnalele complete ale pilotului și ale rulării principale (inclusiv fiecare transcriere), rapoartele și manifestul SHA-256. Tagul `v1.0-inghetat` marchează versiunea înghețată. Analiza se poate reproduce cu `python scripts/analiza.py` pe jurnalul publicat.
 
-**Rolul instrumentelor AI.** Cercetarea a fost realizată cu AI, nu de AI. Întrebarea, designul, deciziile, rularea pe laptop, citirea răspunsurilor și interpretarea aparțin autorului. Claude (Anthropic) a asistat la căutarea literaturii, la scrierea protocolului, a codului, a sarcinilor, a documentației și a acestui raport, la cererea și sub controlul autorului. Codex (OpenAI) a făcut auditul unic înainte de execuție. ChatGPT (OpenAI) a făcut o a doua căutare independentă a lucrărilor apropiate. Modelele testate sunt instrumente de măsurare, nu autori. Studiul nu a trecut printr-o evaluare inter pares umană.
+**Rolul instrumentelor AI.** Cercetare independentă, asistată de AI. Întrebarea, designul, deciziile, rularea pe laptop, citirea răspunsurilor și interpretarea aparțin autorului. Claude (Anthropic) a asistat la căutarea literaturii, la scrierea protocolului, a codului, a sarcinilor, a documentației și a acestui raport, la cererea și sub controlul autorului. Codex (OpenAI) a făcut auditul unic înainte de execuție. ChatGPT (OpenAI) a făcut o a doua căutare independentă a lucrărilor apropiate. Modelele testate sunt instrumente de măsurare, nu autori. Studiul nu a trecut printr-o evaluare inter pares umană.
 
 ## 12. Concluzie
 

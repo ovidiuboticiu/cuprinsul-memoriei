@@ -19,7 +19,7 @@ Comenzile sunt în secțiunea 12 a protocolului.
 
 ## Despre realizare
 
-Cercetare independentă, realizată cu AI, nu de AI: întrebarea, deciziile și rularea aparțin autorului; Claude a construit protocolul și codul, iar Codex face auditul unic. Rezultatele nu au trecut printr-o evaluare inter pares umană.
+Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului; Claude a construit protocolul și codul, iar Codex face auditul unic. Rezultatele nu au trecut printr-o evaluare inter pares umană.
 
 ## Summary
 

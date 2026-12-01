@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.19)  1 DEC 2026 23:12
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.19)  1 DEC 2026 23:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -864,10 +864,6 @@ ele \TU/lmtt/m/n/12 data/notite.json\TU/Tinos(0)/m/n/12 ,
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `raport_v2_mix.out' has not changed.
 (rerunfilecheck)             Checksum: E1631E7790009734FEB4E75BD373AF05;7159.
  ) 
