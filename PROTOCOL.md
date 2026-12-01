@@ -1,6 +1,6 @@
 # Protocol
 
-Stare: **schiță corectată după auditul unic** (Codex, 1 decembrie 2026: toate cele 20 de constatări, aprobate de autor, plus trei puncte de mediu găsite de Claude); urmează pilotul. Încă neînghețat. Se îngheață prin `scripts/SHA256SUMS` și tagul Git `v1.0-inghetat`, după pilot și corectura unică. Istoricul modificărilor se vede în Git.
+Stare: **înghețat** (`scripts/SHA256SUMS`, tag Git `v1.0-inghetat`), după auditul unic (Codex, 1 decembrie 2026; toate cele 20 de constatări corectate, plus trei puncte de mediu) și pilotul (1 decembrie 2026: 220 de rulări valide, fără corectură, deci fără mini-pilot). Urmează rularea principală.
 Repo: `ovidiuboticiu/cuprinsul-memoriei` (privat până la final, apoi public).
 Cercetare independentă, realizată cu AI, nu de AI: autorul pune întrebarea, ia deciziile și rulează experimentul; Claude construiește protocolul, codul, analiza și raportul; Codex face auditul unic.
 
