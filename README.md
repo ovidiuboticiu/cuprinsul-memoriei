@@ -1,5 +1,7 @@
 # Cuprinsul memoriei
 
+**Summary (English, AI-assisted translation; the Romanian text is authoritative).** *Does a small local AI agent search its memory more if its prompt lists the stored notes?* This preregistered experiment compared four conditions on Qwen3.5 4B and 9B (LM Studio, CPU only), with a BM25 memory-search tool over 40 fictional Romanian notes: the tool alone (A); plus a generic memory reminder (D); plus a table of contents of the 40 note titles (B); and the relevant note given directly (C). On 60 requests whose need for memory was implicit, the primary comparison B − D was +10.0 percentage points for both models and **inconclusive** (95% CI −3.3 to +23.3 and −1.7 to +21.7). The secondary comparison B − A was +26.7 and +38.3 points, **clearly positive** for both models, at a cost in unnecessary searches and about 211 extra prompt tokens per request. All materials are in Romanian. Independent research assisted by AI; without human peer review. Report: [raport/raport_cuprinsul_memoriei.pdf](raport/raport_cuprinsul_memoriei.pdf).
+
 **Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?**
 
 Când informația nu e deja în context, un agent cu memorie externă o folosește doar dacă decide s-o caute și o găsește. Experimentul a testat, pe modele locale mici (Qwen3.5 4B și 9B, rulate pe procesor în LM Studio), dacă un cuprins scurt (doar titlurile celor 40 de notițe din memorie), pus în promptul de sistem, îl ajută pe agent să ajungă la informația potrivită când cererea nu pomenește memoria.
@@ -84,7 +86,3 @@ Raportul, protocolul, documentația, memoria fictivă, sarcinile și datele sunt
 ## Autor și mod de lucru
 
 Ovidiu Boticiu, România. Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului. Claude (Anthropic) a construit protocolul, codul, analizele și raportul, la cererea și sub controlul autorului. Auditul de dinaintea rulării a fost făcut de Codex (OpenAI), iar evaluarea independentă a raportului de ChatGPT (OpenAI), instrumente AI distincte; acestea nu sunt o evaluare inter pares umană.
-
-## Summary
-
-*Does a small local AI agent search its memory more if its prompt lists the stored notes?* This preregistered experiment compared four conditions on Qwen3.5 4B and 9B (LM Studio, CPU only), with a BM25 memory-search tool over 40 fictional Romanian notes: the tool alone (A); plus a generic memory reminder (D); plus a table of contents of the 40 note titles (B); and the relevant note given directly (C). On 60 requests whose need for memory was implicit, the primary comparison B − D was +10.0 percentage points for both models and **inconclusive** (95% CI −3.3 to +23.3 and −1.7 to +21.7). The secondary comparison B − A was +26.7 and +38.3 points, **clearly positive** for both models, at a cost in unnecessary searches and about 211 extra prompt tokens per request. All materials are in Romanian. Independent research assisted by AI; without human peer review. Report: [raport/raport_cuprinsul_memoriei.pdf](raport/raport_cuprinsul_memoriei.pdf).
