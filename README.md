@@ -29,7 +29,7 @@ Rezultatele privesc două modele din aceeași familie, o memorie mică și curat
 - `scripts/` – codul (Python, doar biblioteca standard), testele automate și manifestul `SHA256SUMS`;
 - `data/` – memoria fictivă, sarcinile, planurile și jurnalele complete ale pilotului și ale rulării principale (fiecare apel, interogare, rezultat al uneltei și răspuns);
 - `rezultate/` – raportul pilotului și analiza principală (`rezultate.json`, `rezumat.md`, `raspunsuri.md` cu toate răspunsurile);
-- `raport/` – raportul final (PDF), sursa lui Markdown și fișierele de construire; `raport/variante/` păstrează două variante de structură folosite la alegerea formatului raportului.
+- `raport/` – raportul final (PDF), sursa lui Markdown, fișierele de construire și auditul pre-execuție integral (`audit_preexecutie.md`); `raport/variante/` păstrează două variante de structură folosite la alegerea formatului raportului.
 
 ## Reproducere
 
@@ -39,7 +39,7 @@ Rezultatele privesc două modele din aceeași familie, o memorie mică și curat
 
 ## Procesul
 
-Protocol și cod → audit pre-execuție unic (Codex, pe commitul `a622422`) → corecturi → pilot (220 de rulări, fără corectură) → înghețare → rulare principală (620 de rulări valide, 1 decembrie 2026) → analiză rulată o singură dată → citirea manuală a tuturor răspunsurilor de către autor → raport → evaluare independentă a experimentului și a raportului (ChatGPT, cu acces la repo) → o singură revizie a raportului.
+Protocol și cod → audit pre-execuție unic (Codex, pe commitul `a622422`; textul integral în `raport/audit_preexecutie.md`) → corecturi → pilot (220 de rulări, fără corectură) → înghețare → rulare principală (620 de rulări valide, 1 decembrie 2026) → analiză rulată o singură dată → citirea manuală a tuturor răspunsurilor de către autor → raport → evaluare independentă a experimentului și a raportului (ChatGPT, cu acces la repo) → o singură revizie a raportului.
 
 ## Licențe
 

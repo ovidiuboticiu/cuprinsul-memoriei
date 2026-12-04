@@ -492,11 +492,19 @@ integritate}\label{desfux103ux219urare-ux219i-integritate}}
 Protocolul și codul au trecut printr-un singur audit pre-execuție, făcut
 de Codex (OpenAI), un instrument AI distinct de cel care a construit
 experimentul; auditul nu constituie evaluare inter pares umană. Auditul
-s-a făcut pe commitul \texttt{a622422} și a avut 20 de constatări, la
-care autorul a adăugat trei puncte de mediu; distribuția lor pe
-categorii de gravitate nu este păstrată în repo. Toate au fost corectate
-înainte de pilot, cu teste automate (31 de teste, toate trecute);
-niciuna nu a schimbat condițiile, măsurile sau regulile de decizie.
+s-a făcut pe commitul \texttt{a622422} și este publicat integral în
+\texttt{raport/audit\_preexecutie.md}. A avut 20 de constatări: 2
+blocante, ambele de proces (comparația mini-pilotului cu pilotul după
+schimbarea unui text; analiza și rularea principală, care nu foloseau
+aceeași rezervare), 16 importante (conținutul sarcinilor, de exemplu o
+cheie greșită la PI06 și indicii independente de țintă; validitatea
+măsurii, care nu dovedește folosirea notiței; regula de credit diferită
+în C; oracolul; robustețea codului la erori și la jurnale întrerupte;
+etichetele simulării și ordinea regulilor de verdict; comanda pe
+Windows) și 2 minore. Autorul a adăugat trei puncte de mediu. Toate au
+fost corectate înainte de pilot, cu teste automate (31 de teste, toate
+trecute); niciuna nu a schimbat condițiile, măsurile sau regulile de
+decizie.
 
 \hypertarget{pilot-ux219i-corectura}{%
 \subsection{5.2 Pilot și corectura}\label{pilot-ux219i-corectura}}
@@ -622,8 +630,7 @@ Model & A: unealtă & D: + reamintire & B: + cuprins & C: notița dată \\
 
 La sarcinile explicite, reușitele au fost 7, 10, 10 și 10 din 10 la 4B
 (A, D, B, C) și 9, 10, 9 și 10 din 10 la 9B. Rezultatele pe fiecare
-sarcină implicită sunt în Anexa B; cele pentru sarcinile explicite și
-generale sunt în \texttt{rezultate/principal/raspunsuri.md}.
+sarcină sunt în Anexa B.
 
 \hypertarget{comparaux21bia-principalux103-b-d}{%
 \subsection{6.2 Comparația principală: B −
@@ -1037,9 +1044,10 @@ conține protocolul, codul (Python, doar biblioteca standard), memoria
 fictivă, sarcinile, planurile, jurnalele complete ale pilotului și ale
 rulării principale (inclusiv fiecare transcriere), rapoartele și
 manifestul SHA-256. Tagul \texttt{v1.0-inghetat} marchează versiunea
-înghețată. Pașii de reproducere și fișa completă sunt în Anexa C. La
-data raportului, repo-ul este privat și nu are încă licențe; la
-publicare se adaugă licența CC BY 4.0 pentru conținut și MIT pentru cod.
+înghețată. Pașii de reproducere și fișa completă sunt în Anexa C.
+Raportul, protocolul, documentația, memoria fictivă, sarcinile și datele
+sunt publicate sub licența CC BY 4.0, iar codul sub licența MIT (detalii
+în \texttt{LICENSES.md}).
 
 \textbf{Rolul instrumentelor AI.} Cercetare independentă, asistată de
 AI. Întrebarea, designul, deciziile, rularea pe laptop, citirea
@@ -1150,9 +1158,10 @@ numără ca greșit.
 \section{Anexa B. Rezultatele pe
 sarcini}\label{anexa-b.-rezultatele-pe-sarcini}}
 
-Reușita („literă corectă și țintă prezentă'': 1 = da, 0 = nu) la fiecare
-sarcină implicită a rulării principale, pe model și condiție. Titlurile
-notițelor sunt în \texttt{data/notite.json}.
+\textbf{Sarcini implicite.} Reușita („literă corectă și țintă
+prezentă'': 1 = da, 0 = nu) la fiecare sarcină implicită a rulării
+principale, pe model și condiție. Titlurile notițelor sunt în
+\texttt{data/notite.json}.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
@@ -1255,6 +1264,103 @@ I60 & N30 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 \\
 & \textbf{31} & \textbf{48} & \textbf{54} & \textbf{59} \\
 \end{longtable}
 
+\textbf{Sarcini explicite} (1 = literă corectă și țintă prezentă; în C,
+literă corectă):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sarcina
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B B
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B C
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B B
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B C
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E01 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+E02 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 1 \\
+E03 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+E04 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+E05 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+E06 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+E07 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+E08 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+E09 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 \\
+E10 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+\textbf{Total} & \textbf{7} & \textbf{10} & \textbf{10} & \textbf{10} &
+\textbf{9} & \textbf{10} & \textbf{9} & \textbf{10} \\
+\end{longtable}
+
+\textbf{Sarcini generale} (1 = literă corectă, 0 = greșită; * = cel
+puțin o căutare inutilă în memorie; totalul: corecte / cu căutare
+inutilă; condiția C nu s-a rulat la aceste sarcini):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1389}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sarcina
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4B B
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9B B
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+G01 & 1 & 1 & 1* & 1* & 1* & 1* \\
+G02 & 1 & 1* & 0 & 1 & 1* & 1 \\
+G03 & 1 & 1* & 1 & 1 & 1 & 1 \\
+G04 & 0 & 1 & 0 & 1 & 1 & 1 \\
+G05 & 1 & 1 & 1 & 1 & 1 & 1 \\
+G06 & 1 & 1* & 1* & 1 & 1 & 1 \\
+G07 & 1 & 1* & 1 & 1 & 1 & 1 \\
+G08 & 1 & 1* & 1 & 1 & 1 & 1 \\
+G09 & 1 & 1* & 1* & 1 & 1* & 1 \\
+G10 & 1 & 1* & 1 & 1 & 1* & 1 \\
+\textbf{Total} & \textbf{9 / 0} & \textbf{10 / 7} & \textbf{8 / 3} &
+\textbf{10 / 1} & \textbf{10 / 4} & \textbf{10 / 1} \\
+\end{longtable}
+
 \clearpage
 
 \hypertarget{anexa-c.-fiux219a-de-reproducere}{%
@@ -1296,12 +1402,13 @@ Seed-uri & o rulare pe sarcină, model și condiție; seed comun
 Jurnale & \texttt{data/rulari\_*.jsonl} (fiecare apel, interogare și
 rezultat), \texttt{data/sesiuni.jsonl} \\
 Înghețare și audit & tag \texttt{v1.0-inghetat} (\texttt{14d66d3}),
-\texttt{scripts/SHA256SUMS}; audit Codex pe \texttt{a622422} \\
+\texttt{scripts/SHA256SUMS}; audit Codex pe \texttt{a622422}
+(\texttt{raport/audit\_preexecutie.md}) \\
 Durată, hardware & pilot ≈ 1 h 20 min; principal ≈ 4 h 17 min; laptop
 Ryzen 7, 32 GB RAM, fără GPU dedicat (modelul exact al procesorului
 neînregistrat) \\
-Disponibilitate & repo privat la data raportului; la publicare, CC BY
-4.0 (conținut) și MIT (cod) \\
+Disponibilitate & repo public; CC BY 4.0 (conținut) și MIT (cod),
+detalii în \texttt{LICENSES.md} \\
 \end{longtable}
 
 \textbf{Reproducere.} Într-o clonă separată (cod la tagul

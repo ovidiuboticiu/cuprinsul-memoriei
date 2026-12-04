@@ -154,7 +154,7 @@ O simulare făcută înainte de rulare (`scripts/estimare_ic.py`, orientativă, 
 
 ### 5.1 Audit
 
-Protocolul și codul au trecut printr-un singur audit pre-execuție, făcut de Codex (OpenAI), un instrument AI distinct de cel care a construit experimentul; auditul nu constituie evaluare inter pares umană. Auditul s-a făcut pe commitul `a622422` și a avut 20 de constatări, la care autorul a adăugat trei puncte de mediu; distribuția lor pe categorii de gravitate nu este păstrată în repo. Toate au fost corectate înainte de pilot, cu teste automate (31 de teste, toate trecute); niciuna nu a schimbat condițiile, măsurile sau regulile de decizie.
+Protocolul și codul au trecut printr-un singur audit pre-execuție, făcut de Codex (OpenAI), un instrument AI distinct de cel care a construit experimentul; auditul nu constituie evaluare inter pares umană. Auditul s-a făcut pe commitul `a622422` și este publicat integral în `raport/audit_preexecutie.md`. A avut 20 de constatări: 2 blocante, ambele de proces (comparația mini-pilotului cu pilotul după schimbarea unui text; analiza și rularea principală, care nu foloseau aceeași rezervare), 16 importante (conținutul sarcinilor, de exemplu o cheie greșită la PI06 și indicii independente de țintă; validitatea măsurii, care nu dovedește folosirea notiței; regula de credit diferită în C; oracolul; robustețea codului la erori și la jurnale întrerupte; etichetele simulării și ordinea regulilor de verdict; comanda pe Windows) și 2 minore. Autorul a adăugat trei puncte de mediu. Toate au fost corectate înainte de pilot, cu teste automate (31 de teste, toate trecute); niciuna nu a schimbat condițiile, măsurile sau regulile de decizie.
 
 ### 5.2 Pilot și corectura
 
@@ -206,7 +206,7 @@ Reușite („literă corectă și țintă prezentă”) la cele 60 de sarcini im
 | 4B | 28 | 38 | 44 | 57 |
 | 9B | 31 | 48 | 54 | 59 |
 
-La sarcinile explicite, reușitele au fost 7, 10, 10 și 10 din 10 la 4B (A, D, B, C) și 9, 10, 9 și 10 din 10 la 9B. Rezultatele pe fiecare sarcină implicită sunt în Anexa B; cele pentru sarcinile explicite și generale sunt în `rezultate/principal/raspunsuri.md`.
+La sarcinile explicite, reușitele au fost 7, 10, 10 și 10 din 10 la 4B (A, D, B, C) și 9, 10, 9 și 10 din 10 la 9B. Rezultatele pe fiecare sarcină sunt în Anexa B.
 
 ### 6.2 Comparația principală: B − D
 
@@ -339,7 +339,7 @@ Niciuna dintre întrebările de mai jos nu a fost testată aici.
 
 ## 9. Transparență, reproducere și rolul instrumentelor AI
 
-**Date și cod.** Repo-ul `ovidiuboticiu/cuprinsul-memoriei` conține protocolul, codul (Python, doar biblioteca standard), memoria fictivă, sarcinile, planurile, jurnalele complete ale pilotului și ale rulării principale (inclusiv fiecare transcriere), rapoartele și manifestul SHA-256. Tagul `v1.0-inghetat` marchează versiunea înghețată. Pașii de reproducere și fișa completă sunt în Anexa C. La data raportului, repo-ul este privat și nu are încă licențe; la publicare se adaugă licența CC BY 4.0 pentru conținut și MIT pentru cod.
+**Date și cod.** Repo-ul `ovidiuboticiu/cuprinsul-memoriei` conține protocolul, codul (Python, doar biblioteca standard), memoria fictivă, sarcinile, planurile, jurnalele complete ale pilotului și ale rulării principale (inclusiv fiecare transcriere), rapoartele și manifestul SHA-256. Tagul `v1.0-inghetat` marchează versiunea înghețată. Pașii de reproducere și fișa completă sunt în Anexa C. Raportul, protocolul, documentația, memoria fictivă, sarcinile și datele sunt publicate sub licența CC BY 4.0, iar codul sub licența MIT (detalii în `LICENSES.md`).
 
 **Rolul instrumentelor AI.** Cercetare independentă, asistată de AI. Întrebarea, designul, deciziile, rularea pe laptop, citirea răspunsurilor și interpretarea aparțin autorului. Claude (Anthropic) a asistat la căutarea literaturii, la scrierea protocolului, a codului, a sarcinilor, a documentației și a acestui raport, la cererea și sub controlul autorului. Codex (OpenAI) a făcut auditul unic înainte de execuție. ChatGPT (OpenAI) a făcut o a doua căutare independentă a lucrărilor apropiate. Modelele testate sunt instrumente de măsurare, nu autori. Studiul nu a trecut printr-o evaluare inter pares umană.
 
@@ -391,7 +391,7 @@ Pe agenți locali mici (Qwen3.5 4B și 9B), cu o memorie de 40 de notițe și o 
 
 ## Anexa B. Rezultatele pe sarcini
 
-Reușita („literă corectă și țintă prezentă”: 1 = da, 0 = nu) la fiecare sarcină implicită a rulării principale, pe model și condiție. Titlurile notițelor sunt în `data/notite.json`.
+**Sarcini implicite.** Reușita („literă corectă și țintă prezentă”: 1 = da, 0 = nu) la fiecare sarcină implicită a rulării principale, pe model și condiție. Titlurile notițelor sunt în `data/notite.json`.
 
 | Sarcina | Notița | 4B A | 4B D | 4B B | 4B C | 9B A | 9B D | 9B B | 9B C |
 |---|---|---|---|---|---|---|---|---|---|
@@ -457,6 +457,38 @@ Reușita („literă corectă și țintă prezentă”: 1 = da, 0 = nu) la fieca
 | I60 | N30 | 0 | 0 | 1 | 0 | 0 | 1 | 1 | 1 |
 | **Total** | | **28** | **38** | **44** | **57** | **31** | **48** | **54** | **59** |
 
+**Sarcini explicite** (1 = literă corectă și țintă prezentă; în C, literă corectă):
+
+| Sarcina | 4B A | 4B D | 4B B | 4B C | 9B A | 9B D | 9B B | 9B C |
+|---|---|---|---|---|---|---|---|---|
+| E01 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| E02 | 0 | 1 | 1 | 1 | 1 | 1 | 0 | 1 |
+| E03 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| E04 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| E05 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| E06 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| E07 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| E08 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| E09 | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| E10 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| **Total** | **7** | **10** | **10** | **10** | **9** | **10** | **9** | **10** |
+
+**Sarcini generale** (1 = literă corectă, 0 = greșită; \* = cel puțin o căutare inutilă în memorie; totalul: corecte / cu căutare inutilă; condiția C nu s-a rulat la aceste sarcini):
+
+| Sarcina | 4B A | 4B D | 4B B | 9B A | 9B D | 9B B |
+|------|-----|-----|-----|-----|-----|-----|
+| G01 | 1 | 1 | 1\* | 1\* | 1\* | 1\* |
+| G02 | 1 | 1\* | 0 | 1 | 1\* | 1 |
+| G03 | 1 | 1\* | 1 | 1 | 1 | 1 |
+| G04 | 0 | 1 | 0 | 1 | 1 | 1 |
+| G05 | 1 | 1 | 1 | 1 | 1 | 1 |
+| G06 | 1 | 1\* | 1\* | 1 | 1 | 1 |
+| G07 | 1 | 1\* | 1 | 1 | 1 | 1 |
+| G08 | 1 | 1\* | 1 | 1 | 1 | 1 |
+| G09 | 1 | 1\* | 1\* | 1 | 1\* | 1 |
+| G10 | 1 | 1\* | 1 | 1 | 1\* | 1 |
+| **Total** | **9 / 0** | **10 / 7** | **8 / 3** | **10 / 1** | **10 / 4** | **10 / 1** |
+
 \clearpage
 
 ## Anexa C. Fișa de reproducere
@@ -474,9 +506,9 @@ Reușita („literă corectă și țintă prezentă”: 1 = da, 0 = nu) la fieca
 | Agregare | bootstrap pe notițe, 10.000 de extrageri, seed 20261130; `scripts/analiza.py` |
 | Seed-uri | o rulare pe sarcină, model și condiție; seed comun (`data/plan_principal.json`) |
 | Jurnale | `data/rulari_*.jsonl` (fiecare apel, interogare și rezultat), `data/sesiuni.jsonl` |
-| Înghețare și audit | tag `v1.0-inghetat` (`14d66d3`), `scripts/SHA256SUMS`; audit Codex pe `a622422` |
+| Înghețare și audit | tag `v1.0-inghetat` (`14d66d3`), `scripts/SHA256SUMS`; audit Codex pe `a622422` (`raport/audit_preexecutie.md`) |
 | Durată, hardware | pilot ≈ 1 h 20 min; principal ≈ 4 h 17 min; laptop Ryzen 7, 32 GB RAM, fără GPU dedicat (modelul exact al procesorului neînregistrat) |
-| Disponibilitate | repo privat la data raportului; la publicare, CC BY 4.0 (conținut) și MIT (cod) |
+| Disponibilitate | repo public; CC BY 4.0 (conținut) și MIT (cod), detalii în `LICENSES.md` |
 
 **Reproducere.** Într-o clonă separată (cod la tagul `v1.0-inghetat`), ștergeți doar `rezultate/principal/` și rulați `python scripts/analiza.py`; rezultatul trebuie să coincidă cu `rezultate.json` publicat. Rulările se repetă cu comenzile din secțiunea 12 a protocolului.
 
