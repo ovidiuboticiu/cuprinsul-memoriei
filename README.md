@@ -31,11 +31,47 @@ Rezultatele privesc două modele din aceeași familie, o memorie mică și curat
 - `rezultate/` – raportul pilotului și analiza principală (`rezultate.json`, `rezumat.md`, `raspunsuri.md` cu toate răspunsurile);
 - `raport/` – raportul final (PDF), sursa lui Markdown, fișierele de construire și auditul pre-execuție integral (`audit_preexecutie.md`); `raport/variante/` păstrează două variante de structură folosite la alegerea formatului raportului.
 
-## Reproducere
+## Cum se rulează
 
-- **Analiza:** într-o clonă separată, cu codul de la tagul `v1.0-inghetat`, ștergeți doar fișierele din `rezultate/principal/` și rulați `python scripts/analiza.py`; rezultatul trebuie să coincidă cu `rezultate.json` publicat. Scriptul nu repetă un calcul dacă rezultatele există deja.
-- **Rulările:** cu LM Studio și aceleași modele și setări, după comenzile din secțiunea 12 a protocolului. Rezultatele pot varia în funcție de configurația hardware, software și parametrii de inferență.
-- **Testele automate:** `python -m unittest discover -s scripts -p "test_*.py"` (fără LM Studio).
+### Windows (PowerShell)
+
+Ai nevoie de Python 3.10+ și, pentru rulările cu modelul, de LM Studio cu serverul local pornit (port 1234). Nu sunt necesare biblioteci externe. Toate comenzile se dau din rădăcina repo-ului. Comenzile complete, cu ordinea pașilor, sunt în secțiunea 12 a [protocolului](PROTOCOL.md).
+
+```powershell
+# Testele automate (fără LM Studio)
+python -m unittest discover -s scripts -p "test_*.py"
+
+# Simularea făcută înainte de rulare (lățimea intervalelor)
+python scripts\estimare_ic.py
+
+# Rulările cu modelul și analiza (vezi protocolul, secțiunea 12)
+python scripts\ruleaza.py --faza principal
+python scripts\analiza.py
+```
+
+Atenție la PowerShell: un click în fereastră (QuickEdit) pune rularea pe pauză până apeși o tastă. O sesiune se oprește în siguranță cu Ctrl+C; rularea în curs se reface la sesiunea următoare, cu același seed.
+
+### Linux și macOS
+
+Scripturile folosesc doar biblioteca standard Python, deci merg la fel, cu `python3` și căi cu `/`. Testele, verificarea versiunii înghețate și refacerea analizei au fost verificate pe Linux; pe macOS nu au fost încercate.
+
+```bash
+# Testele automate (fără LM Studio)
+python3 -m unittest discover -s scripts -p "test_*.py"
+
+# Verificarea versiunii înghețate (Linux; pe macOS: shasum -a 256 -c scripts/SHA256SUMS)
+sha256sum -c scripts/SHA256SUMS
+
+# Simularea făcută înainte de rulare
+python3 scripts/estimare_ic.py
+```
+
+Rularea cu modelul folosește aceleași comenzi ca în protocol, cu `python3` și `/` (de exemplu `python3 scripts/ruleaza.py --faza pilot`). LM Studio există și pentru Linux și macOS. La pornirea fiecărei sesiuni, scriptul cere versiunea LM Studio, runtime-ul, numărul de fire, GPU offload, contextul și starea opțiunii „Enable Thinking”, iar valorile se consemnează în jurnalul sesiunilor. Mediul fixat în protocol este cel al rulării originale (Windows, runtime CPU llama.cpp v2.83.0, 8 fire, fără GPU): pilotul pornește și cu alt mediu, cu un avertisment, dar faza principală se oprește dacă mediul declarat diferă. O replicare pe alt sistem se face deci într-o copie a repo-ului, cu lista `MEDIU_PROTOCOL` din `scripts/ruleaza.py` adaptată, cu un protocol și un manifest noi și cu diferențele de mediu raportate. Rularea principală și analiza verifică singure manifestul SHA-256 și refuză să pornească dacă vreun fișier înghețat s-a schimbat.
+
+### Reproducere și replicare
+
+- **Analiza se reproduce exact.** Din datele brute publicate, analiza dă aceleași cifre și aceleași intervale (bootstrap cu seed fix), pe orice sistem. Ea refuză să ruleze a doua oară peste rezultatele publicate; pentru o verificare independentă, într-o copie a repo-ului se șterg `rezultate.json`, `rezumat.md` și `raspunsuri.md` din `rezultate/principal/`, apoi se rulează `python3 scripts/analiza.py`. Pe Linux, analiza a refăcut cele trei fișiere identice octet cu octet.
+- **Rulările cu modelul nu se reproduc identic.** Pe alt sistem de operare, alt runtime llama.cpp sau alt procesor, mici diferențe numerice pot schimba textul generat, chiar cu aceleași seed-uri. O rulare nouă este deci o **replicare** a experimentului într-un mediu diferit, nu o reproducere identică, iar diferențele de mediu se raportează.
 
 ## Procesul
 
