@@ -1,6 +1,6 @@
 ---
-title: "Ajută un agent AI local să-și consulte memoria dacă vede doar titlurile notițelor?"
-subtitle: "Un experiment preînregistrat cu agenți Qwen3.5 (4B și 9B), memorie externă și un cuprins în promptul de sistem"
+title: "Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?"
+subtitle: "Un experiment preînregistrat cu Qwen3.5 4B și 9B, pe un laptop fără placă video"
 author: "Ovidiu Boticiu"
 date: "1 decembrie 2026"
 lang: ro-RO

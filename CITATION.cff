@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Dacă folosești acest experiment, te rog să-l citezi ca mai jos."
 type: dataset
-title: "Ajută un agent AI local să-și consulte memoria dacă vede doar titlurile notițelor?"
+title: "Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?"
 authors:
   - family-names: "Boticiu"
     given-names: "Ovidiu"
@@ -26,6 +26,6 @@ preferred-citation:
   authors:
     - family-names: "Boticiu"
       given-names: "Ovidiu"
-  title: "Ajută un agent AI local să-și consulte memoria dacă vede doar titlurile notițelor?"
+  title: "Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?"
   year: 2026
   url: "https://github.com/ovidiuboticiu/cuprinsul-memoriei/blob/main/raport/raport_cuprinsul_memoriei.pdf"

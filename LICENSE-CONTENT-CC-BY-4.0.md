@@ -4,5 +4,5 @@
 
 - License: https://creativecommons.org/licenses/by/4.0/
 - Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
-- Attribution: Ovidiu Boticiu, *Ajută un agent AI local să-și consulte memoria dacă vede doar titlurile notițelor?* (2026), https://github.com/ovidiuboticiu/cuprinsul-memoriei
+- Attribution: Ovidiu Boticiu, *Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?* (2026), https://github.com/ovidiuboticiu/cuprinsul-memoriei
 - Modifications: indicate if you changed or adapted the licensed work.
