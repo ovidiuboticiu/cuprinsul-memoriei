@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Dacă folosești acest experiment, te rog să-l citezi ca mai jos."
+type: dataset
+title: "Ajută un agent AI local să-și consulte memoria dacă vede doar titlurile notițelor?"
+authors:
+  - family-names: "Boticiu"
+    given-names: "Ovidiu"
+version: "1.0"
+date-released: 2026-12-04
+url: "https://github.com/ovidiuboticiu/cuprinsul-memoriei"
+repository-code: "https://github.com/ovidiuboticiu/cuprinsul-memoriei"
+abstract: "A preregistered experiment with a local memory-search agent on a CPU-only laptop (LM Studio), Qwen3.5 4B and 9B, 40 fictional Romanian notes and 80 three-option tasks with deterministic scoring. Conditions: the search tool alone (A), plus a generic memory reminder (D), plus a table of contents of the 40 note titles (B), and the target note given directly (C). Primary comparison B - D (titles over the reminder): +10.0 percentage points for both models, inconclusive (95% CI -3.3 to +23.3 and -1.7 to +21.7). Secondary comparison B - A (reminder plus titles over the tool alone): +26.7 and +38.3 points, both clearly positive. Independent research assisted by AI; without human peer review."
+keywords:
+  - language models
+  - local LLM agents
+  - agent memory
+  - tool use
+  - preregistration
+  - cluster bootstrap
+  - Qwen
+license:
+  - CC-BY-4.0
+  - MIT
+preferred-citation:
+  type: report
+  authors:
+    - family-names: "Boticiu"
+      given-names: "Ovidiu"
+  title: "Ajută un agent AI local să-și consulte memoria dacă vede doar titlurile notițelor?"
+  year: 2026
+  url: "https://github.com/ovidiuboticiu/cuprinsul-memoriei/blob/main/raport/raport_cuprinsul_memoriei.pdf"

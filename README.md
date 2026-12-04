@@ -2,25 +2,53 @@
 
 **Ajută un agent AI local să-și consulte memoria dacă vede în prompt doar titlurile notițelor?**
 
-Un agent cu memorie externă găsește o informație doar dacă decide s-o caute. Experimentul testează, pe modele locale mici (Qwen3.5 4B și 9B, rulate pe procesor în LM Studio), dacă un cuprins scurt (doar titlurile celor 40 de notițe) ajută agentul să caute și să găsească informația potrivită, mai ales când nevoia de memorie nu e spusă explicit. Cuprinsul se compară cu o simplă reamintire că memoria există, cu unealta de căutare singură și cu un reper în care notița relevantă e dată direct.
+Când informația nu e deja în context, un agent cu memorie externă o folosește doar dacă decide s-o caute și o găsește. Experimentul a testat, pe modele locale mici (Qwen3.5 4B și 9B, rulate pe procesor în LM Studio), dacă un cuprins scurt (doar titlurile celor 40 de notițe din memorie), pus în promptul de sistem, îl ajută pe agent să ajungă la informația potrivită când cererea nu pomenește memoria.
 
 Experimentul nu studiază uitarea din antrenare: informația există mereu în memoria externă, iar întrebarea este dacă agentul ajunge la ea.
 
-**Stare:** protocol și cod corectate după auditul unic; urmează pilotul. Până la înghețare, protocolul este un proiect de preînregistrare. Detaliile sunt în [PROTOCOL.md](PROTOCOL.md).
+**Stare:** experiment încheiat (decembrie 2026). Protocolul a fost înghețat înainte de rularea principală, prin tagul Git `v1.0-inghetat` și manifestul `scripts/SHA256SUMS`; antetul lui a rămas cel din momentul înghețării. Raportul final: [raport/raport_cuprinsul_memoriei.pdf](raport/raport_cuprinsul_memoriei.pdf).
+
+## Rezultatele pe scurt
+
+Patru condiții, construite prin adăugare: **A** — doar unealta de căutare; **D** — A plus o frază care amintește de memorie și de când trebuie consultată; **B** — D plus lista celor 40 de titluri; **C** — D plus notița relevantă, dată direct (reper). Măsura preînregistrată: „literă corectă și notița-țintă prezentă în rezultatele căutării”, la 60 de cereri implicite.
+
+| Model | A | D | B | C |
+|---|---|---|---|---|
+| Qwen3.5 4B | 28/60 (47%) | 38/60 (63%) | 44/60 (73%) | 57/60 (95%) |
+| Qwen3.5 9B | 31/60 (52%) | 48/60 (80%) | 54/60 (90%) | 59/60 (98%) |
+
+- **Comparația principală, B − D** (titlurile peste reamintire): +10,0 puncte procentuale la ambele modele, IC 95% [−3,3; +23,3] la 4B și [−1,7; +21,7] la 9B. Verdict preînregistrat: **neconcludent**.
+- **Comparația secundară, B − A** (reamintirea și titlurile peste unealta singură): +26,7 puncte la 4B, IC 95% [+10,0; +43,3], și +38,3 la 9B, IC 95% [+25,0; +53,3]. Verdict: **ajută**, la ambele modele.
+- **Costul:** la 10 cereri care nu aveau nevoie de memorie, rulările cu căutări inutile au fost, în A, D și B, 0, 7 și 3 la 4B și 1, 4 și 1 la 9B. Lista titlurilor a adăugat în medie circa 211 tokeni la fiecare cerere.
+
+Rezultatele privesc două modele din aceeași familie, o memorie mică și curată, o căutare pe cuvinte (BM25) și sarcini construite. Limitele și explicațiile alternative sunt în raport.
 
 ## Structura
 
-- `PROTOCOL.md` – întrebarea, designul, regulile de decizie, procesul și limitele;
-- `scripts/` – codul (Python, doar biblioteca standard) și testele automate;
-- `data/` – memoria fictivă, sarcinile, planurile și, după rulare, jurnalele;
-- `rezultate/` – rapoartele pilotului și analiza (după rulare).
+- `PROTOCOL.md` – întrebarea, designul, regulile de decizie, procesul și limitele, în forma înghețată;
+- `scripts/` – codul (Python, doar biblioteca standard), testele automate și manifestul `SHA256SUMS`;
+- `data/` – memoria fictivă, sarcinile, planurile și jurnalele complete ale pilotului și ale rulării principale (fiecare apel, interogare, rezultat al uneltei și răspuns);
+- `rezultate/` – raportul pilotului și analiza principală (`rezultate.json`, `rezumat.md`, `raspunsuri.md` cu toate răspunsurile);
+- `raport/` – raportul final (PDF), sursa lui Markdown și fișierele de construire; `raport/variante/` păstrează două variante de structură folosite la alegerea formatului raportului.
 
-Comenzile sunt în secțiunea 12 a protocolului.
+## Reproducere
 
-## Despre realizare
+- **Analiza:** într-o clonă separată, cu codul de la tagul `v1.0-inghetat`, ștergeți doar fișierele din `rezultate/principal/` și rulați `python scripts/analiza.py`; rezultatul trebuie să coincidă cu `rezultate.json` publicat. Scriptul nu repetă un calcul dacă rezultatele există deja.
+- **Rulările:** cu LM Studio și aceleași modele și setări, după comenzile din secțiunea 12 a protocolului. Rezultatele pot varia în funcție de configurația hardware, software și parametrii de inferență.
+- **Testele automate:** `python -m unittest discover -s scripts -p "test_*.py"` (fără LM Studio).
 
-Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului; Claude a construit protocolul și codul, iar Codex face auditul unic. Rezultatele nu au trecut printr-o evaluare inter pares umană.
+## Procesul
+
+Protocol și cod → audit pre-execuție unic (Codex, pe commitul `a622422`) → corecturi → pilot (220 de rulări, fără corectură) → înghețare → rulare principală (620 de rulări valide, 1 decembrie 2026) → analiză rulată o singură dată → citirea manuală a tuturor răspunsurilor de către autor → raport → evaluare independentă a experimentului și a raportului (ChatGPT, cu acces la repo) → o singură revizie a raportului.
+
+## Licențe
+
+Raportul, protocolul, documentația, memoria fictivă, sarcinile și datele sunt publicate sub **CC BY 4.0**, iar codul Python din `scripts/` sub **MIT**. Detaliile sunt în [LICENSES.md](LICENSES.md). Pentru citare: [CITATION.cff](CITATION.cff).
+
+## Autor și mod de lucru
+
+Ovidiu Boticiu, România. Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului. Claude (Anthropic) a construit protocolul, codul, analizele și raportul, la cererea și sub controlul autorului. Auditul de dinaintea rulării a fost făcut de Codex (OpenAI), iar evaluarea independentă a raportului de ChatGPT (OpenAI), instrumente AI distincte; acestea nu sunt o evaluare inter pares umană.
 
 ## Summary
 
-*Does a small local AI agent consult its memory more often if its system prompt shows only the titles of the stored notes?* This experiment (a preregistration draft until the protocol is frozen) compares four conditions on Qwen3.5 4B and 9B (LM Studio, CPU only): a memory-search tool alone; the tool plus a generic reminder; the reminder plus a table of contents of the 40 note titles; and the reminder plus the relevant note given directly. The primary measure is “correct letter with the target note present in the search results”, on 60 requests whose need for memory is implicit. All materials are in Romanian. Independent research, done with AI rather than by AI.
+*Does a small local AI agent consult its memory better if its system prompt shows only the titles of the stored notes?* This preregistered experiment compared four conditions on Qwen3.5 4B and 9B (LM Studio, CPU only), with a BM25 memory-search tool over 40 fictional Romanian notes: the tool alone (A); plus a generic memory reminder (D); plus a table of contents of the 40 note titles (B); and the relevant note given directly (C). On 60 requests whose need for memory was implicit, the primary comparison B − D was +10.0 percentage points for both models and **inconclusive** (95% CI −3.3 to +23.3 and −1.7 to +21.7). The secondary comparison B − A was +26.7 and +38.3 points, **clearly positive** for both models, at a cost in unnecessary searches and about 211 extra prompt tokens per request. All materials are in Romanian. Independent research assisted by AI; without human peer review. Report: [raport/raport_cuprinsul_memoriei.pdf](raport/raport_cuprinsul_memoriei.pdf).

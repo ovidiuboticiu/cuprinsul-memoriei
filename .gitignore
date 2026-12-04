@@ -1,0 +1,10 @@
+# Fișiere temporare de compilare LaTeX
+*.aux
+*.log
+*.out
+*.toc
+# Python
+__pycache__/
+*.pyc
+# Rezervarea rulării (fișier de blocare local)
+data/.rezervare.lock
