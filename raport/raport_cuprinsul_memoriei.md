@@ -10,13 +10,13 @@ lang: ro-RO
 
 ## Rezumat
 
-**Obiectiv.** Când informația nu e deja în context, un agent cu memorie externă o folosește doar dacă decide să o caute și o găsește. Studiul testează o soluție simplă: un cuprins format doar din titlurile notițelor, pus în promptul de sistem.
+**Obiectiv.** Mulți asistenți AI au o memorie separată, cu notițe despre utilizator, pe care o pot consulta printr-o căutare. O notiță ajută însă doar dacă asistentul se gândește s-o caute și o găsește. Studiul a verificat dacă un asistent local mic ajunge mai des la informația potrivită atunci când în instrucțiunile lui inițiale apare lista titlurilor notițelor.
 
-**Metodă.** Un agent local (Qwen3.5 4B și 9B, LM Studio, pe procesor) a primit o unealtă de căutare BM25 într-o memorie de 40 de notițe fictive, în română. S-au comparat patru condiții, construite prin adăugare: A, doar unealta; D, unealta și o frază generică de reamintire a memoriei; B, D plus cuprinsul cu cele 40 de titluri; C, D plus notița relevantă pusă direct în context (reper de acces direct). Setul final a avut 80 de sarcini cu trei variante, dintre care 60 implicite (cererea nu pomenește memoria, dar notița decide alegerea). Măsura principală a fost „literă corectă și țintă prezentă” la sarcinile implicite, iar comparația principală, B − D, cu bootstrap pe notițe și prag de relevanță de 15 puncte. Protocolul a fost auditat, pilotat și înghețat înainte de rularea principală (620 de rulări valide).
+**Metodă.** Două modele locale, Qwen3.5 de 4 și de 9 miliarde de parametri, rulate pe un laptop fără placă video, au avut o memorie de 40 de notițe fictive în română și o unealtă de căutare pe cuvinte. Au primit 60 de cereri în care memoria nu era pomenită, dar o notiță decidea răspunsul corect, în patru variante de instrucțiuni: doar unealta; unealta și o frază care amintește de memorie; aceeași frază plus lista titlurilor; notița potrivită dată direct. Reușita a însemnat că agentul a găsit notița și a răspuns corect. Regulile de interpretare au fost fixate înainte de rulare.
 
-**Rezultate.** Comparația principală, B − D, a ieșit **neconcludentă** la ambele modele: +10,0 puncte la 4B (IC 95% [−3,3; +23,3]) și +10,0 la 9B ([−1,7; +21,7]). Comparația secundară, B − A (reamintire și cuprins împreună, față de unealta simplă), a dat verdictul **ajută** la ambele modele: +26,7 la 4B ([+10,0; +43,3]) și +38,3 la 9B ([+25,0; +53,3]). În A, 4B nu a căutat deloc la 19 din 60 de cereri implicite, iar 9B nu a găsit notița la 22. Rulările cu căutări inutile, la 10 cereri generale (A/D/B), au fost 0/7/3 la 4B și 1/4/1 la 9B; cuprinsul a adăugat circa 211 tokeni pe cerere.
+**Rezultate.** Doar cu unealta, agentul a reușit la 47% (modelul mic) și 52% (modelul mare) din cereri; cu fraza de reamintire, la 63% și 80%; cu reamintirea și lista titlurilor, la 73% și 90%; cu notița dată direct, la 95% și 98%. Reamintirea și lista, împreună, au adus față de unealta singură +26,7 puncte procentuale la modelul mic (IC 95% [+10,0; +43,3]) și +38,3 la cel mare ([+25,0; +53,3]): verdict **ajută**. Lista peste simpla reamintire a adus +10,0 puncte la ambele modele, dar intervalele au cuprins și zero ([−3,3; +23,3] și [−1,7; +21,7]): verdict **neconcludent**. Modelul mic adesea nu căuta deloc, iar cel mare căuta, dar nu găsea mereu notița. Lista a costat circa 211 tokeni pe cerere și, la modelul mic, căutări inutile în 3 din 10 cereri fără legătură cu memoria.
 
-**Concluzie.** Cu unealta singură, agentul a regăsit notița și a răspuns corect la aproximativ jumătate din cererile implicite. Reamintirea împreună cu cuprinsul a crescut clar această proporție pe măsura preînregistrată, cu un cost în căutări inutile și tokeni. Contribuția proprie a titlurilor, peste simpla reamintire, a fost estimată la aproximativ +10 puncte la ambele modele, dar experimentul nu a putut stabili dacă este reală. Rezultatele privesc o memorie mică și curată și o căutare pe cuvinte.
+**Concluzie.** Într-o situație asemănătoare (model local mic, memorie mică, căutare pe cuvinte), merită adăugate în instrucțiuni o frază care îi spune agentului că are memorie și când s-o consulte, împreună cu lista titlurilor notițelor, urmărind căutările inutile. Experimentul nu permite o recomandare despre lista titlurilor separat de reamintire: nu se poate spune nici că e necesară, nici că poate lipsi. Rezultatele nu se extind la memorii mari, la căutare semantică sau la alte familii de modele.
 
 **Cuvinte-cheie:** agenți cu memorie; modele de limbaj locale; apelarea uneltelor; recuperarea informației; inginerie a prompturilor; preînregistrare; bootstrap pe grupuri.
 
@@ -26,15 +26,15 @@ lang: ro-RO
 
 ## Abstract
 
-**Background.** When information is not already in context, an agent with external memory can only use it if it decides to look for it; one simple remedy is a table of contents of note titles in the system prompt.
+**Background.** Many AI assistants keep a separate memory of notes about the user, which they can consult through a search tool. A note only helps if the assistant decides to look for it and finds it.
 
-**Question.** Does adding such a table of contents to a generic memory reminder help small local agents retrieve the target note and answer correctly when the need for memory is unstated?
+**Question.** Does a small local assistant reach the right information more often when its initial instructions list the titles of its notes?
 
-**Design.** Qwen3.5 4B and 9B (LM Studio, CPU only) drove the same agent with native tool calling and a BM25 search tool over 40 fictional Romanian notes. Four nested conditions were compared: the tool alone (A); A plus a generic reminder (D); D plus the 40 titles (B); and D plus the relevant note placed directly in context (C, a direct-access benchmark). The final set had 80 three-option tasks: 60 implicit (memory is not mentioned, but the note determines the answer), 10 explicit and 10 general. The primary measure was “correct letter with the target note present in the search results” on implicit tasks; the primary comparison was B − D, with a cluster bootstrap over the 30 target notes and a symmetric 15-point threshold, per model, without multiplicity adjustment. The protocol was audited once by a separate AI tool (not human peer review), piloted (pilot data excluded) and frozen by a Git tag and SHA-256 hashes.
+**Design.** Two local models, Qwen3.5 with 4 and 9 billion parameters, ran on a laptop without a dedicated graphics card, with a memory of 40 fictional Romanian notes and a keyword search tool. They received 60 requests that did not mention memory, although one note determined the correct answer, under four instruction variants: the tool alone; the tool plus a sentence reminding the agent of its memory; the same sentence plus the list of titles; and the relevant note given directly. Success meant finding the note and answering correctly. The protocol was audited once by a separate AI tool (not human peer review), piloted, and frozen by a Git tag and SHA-256 hashes before the main run; pilot data were excluded.
 
-**Results.** All 620 main runs were valid. The primary comparison B − D was **inconclusive** for both models: +10.0 percentage points (pp) for 4B (95% CI −3.3 to +23.3) and +10.0 pp for 9B (95% CI −1.7 to +21.7). The secondary comparison B − A showed that the reminder and the titles together **help** both models: +26.7 pp for 4B (95% CI +10.0 to +43.3) and +38.3 pp for 9B (95% CI +25.0 to +53.3). In A, 4B made no search on 19 of 60 implicit requests and 9B missed the note on 22. Runs with unnecessary searches on 10 general tasks (A/D/B) were 0/7/3 for 4B and 1/4/1 for 9B; the titles added about 211 prompt tokens per request. Excluding the 25 runs cut off at the token limit (post hoc) left the verdicts unchanged.
+**Results.** With the tool alone, the agent succeeded on 47% (smaller model) and 52% (larger model) of requests; with the reminder, 63% and 80%; with the reminder and titles, 73% and 90%; with the note given directly, 95% and 98%. The reminder and titles together improved on the tool alone by +26.7 percentage points for the smaller model (95% CI +10.0 to +43.3) and +38.3 for the larger one (+25.0 to +53.3): verdict **helps**. The titles over the reminder alone added +10.0 points for both models, but the intervals included zero (−3.3 to +23.3 and −1.7 to +21.7): verdict **inconclusive**. The smaller model often did not search at all; the larger one searched but did not always find the note. The titles cost about 211 prompt tokens per request and, for the smaller model, unnecessary searches on 3 of 10 requests unrelated to memory.
 
-**Conclusion.** With the memory tool alone, these small agents reached the right note and answered correctly on about half of the implicit requests; a reminder together with the titles raised this clearly on the preregistered composite measure, at a cost in unnecessary searches and prompt tokens. The titles' own contribution over the reminder alone (about +10 points for both models) could not be established. The results concern a small, clean memory and keyword search.
+**Conclusion.** In a similar setup (small local model, small memory, keyword search), it is worth adding to the instructions a sentence that tells the agent it has a memory and when to consult it, together with the list of note titles, while watching for unnecessary searches. The experiment does not support a recommendation about the titles separately from the reminder: it cannot say whether they are needed or can be left out. The results do not extend to large memories, semantic search or other model families.
 
 **Keywords:** memory-augmented agents; local language models; tool calling; information retrieval; prompt engineering; preregistration; cluster bootstrap.
 
@@ -193,6 +193,8 @@ Autorul a citit toate răspunsurile rulării principale (fișierul `raspunsuri.m
 1. **Reînghețarea după actualizarea antetului.** Manifestul SHA-256 a fost generat întâi de autor, pe laptop, cu antetul protocolului încă pe „neînghețat”. Starea a fost actualizată, iar manifestul regenerat înainte de orice rulare principală. Codul, datele și planurile au rămas neschimbate. Efect asupra rezultatelor: niciunul.
 2. **Setări de încărcare nespecificate.** Dimensiunea lotului de evaluare a diferit între modele (512 și 2048). Protocolul nu o fixa; valorile au rămas constante. Efect: mai ales asupra vitezei; comparațiile principale se fac în interiorul aceluiași model.
 
+\clearpage
+
 ## 6. Rezultate
 
 ### 6.1 Rezultatele pe condiții
@@ -270,6 +272,16 @@ Datele descriptive sugerează mecanisme diferite la cele două modele. La 4B, pr
 
 Pe litera corectă singură, fără condiția țintei regăsite, diferențele sunt mai mici: B − D este +8,3 puncte la 4B și +5,0 la 9B, iar B − A este +13,3 și +30,0 (descriptiv, fără verdict). O parte din câștigul pe măsura compusă este deci câștig de regăsire, nu de răspuns corect. În C, notița este în context la toate cele 60 de cereri, deși 9B a căutat totuși în memorie la 46 dintre ele.
 
+\Needspace{8\baselineskip}
+
+**Ce aduce nou experimentul.**
+
+- *Anticipat și doar confirmat.* Că agenții folosesc slab memoria atunci când decizia de a căuta le aparține era deja arătat pe modele mari [2]; aici se confirmă pe modele locale mici (descriptiv, secțiunea 6.4). Că un efect de circa 10 puncte al titlurilor nu poate fi separat de zero la acest volum fusese anticipat de simularea din protocol (secțiunea 4.8). Că măsura nu dovedește folosirea notiței semnalase auditul (secțiunea 5.1).
+- *Propriu, în lucrările găsite de căutarea țintită (NoveltyGate).* O comparație controlată, pe aceleași cereri, între unealta singură, o frază de reamintire și o listă de titluri fără conținut, pe modele locale mici și în limba română. Pachetul reamintire plus titluri ajută față de unealta singură (confirmatoriu, secțiunea 6.3); contribuția reamintirii singure e doar descriptivă (secțiunea 6.4).
+- *Ipoteza de pornire.* H1, că titlurile ajută peste reamintire, nu a fost confirmată: rezultatul a avut forma unei estimări pozitive, de +10 puncte la ambele modele, cu intervale care cuprind zero (confirmatoriu, secțiunea 6.2).
+- *Predicții contrazise.* Protocolul nu a făcut predicții de mărime pentru efecte. H2, că efectul titlurilor diferă între modele, nu a fost susținută: diferența a fost 0,0 puncte (exploratoriu, secțiunea 6.4).
+- *Constatări neanticipate.* Cele două modele au eșuat diferit: modelul mic adesea nu căuta, iar cel mare căuta, dar nu găsea notița. Modelul mare a căutat în memorie chiar și când notița îi era dată direct, la 46 din 60 de cereri (descriptiv, secțiunea 6.4).
+
 ### 7.2 Ce nu arată rezultatele
 
 Rezultatele nu arată că titlurile, adăugate peste reamintire, îmbunătățesc reușita. Estimarea a fost de +10 puncte la ambele modele, dar intervalele conțin zero; un efect nul și un efect de aproximativ 20 de puncte sunt ambele compatibile cu datele. Rezultatele nu arată nici că titlurile nu ajută: verdictul „practic fără efect” nu a fost atins.
@@ -346,6 +358,8 @@ Niciuna dintre întrebările de mai jos nu a fost testată aici.
 ## 10. Concluzie
 
 Pe agenți locali mici (Qwen3.5 4B și 9B), cu o memorie de 40 de notițe și o căutare pe cuvinte, unealta de memorie singură a dus la o reușită de aproximativ 50% la cererile în care nevoia de memorie nu era spusă. O frază de reamintire împreună cu titlurile notițelor a crescut clar această proporție la ambele modele, pe măsura preînregistrată, cu un cost în căutări inutile și în tokeni de prompt. Contribuția proprie a titlurilor, peste simpla reamintire, a fost estimată la aproximativ +10 puncte la ambele modele, dar nu a putut fi confirmată; verdictul preînregistrat pentru întrebarea principală este neconcludent.
+
+\Needspace{12\baselineskip}
 
 ## Bibliografie
 
