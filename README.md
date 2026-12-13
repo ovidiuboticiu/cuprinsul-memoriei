@@ -31,7 +31,7 @@ Rezultatele privesc două modele din aceeași familie, o memorie mică și curat
 - `scripts/` – codul (Python, doar biblioteca standard), testele automate și manifestul `SHA256SUMS`;
 - `data/` – memoria fictivă, sarcinile, planurile și jurnalele complete ale pilotului și ale rulării principale (fiecare apel, interogare, rezultat al uneltei și răspuns);
 - `rezultate/` – raportul pilotului și analiza principală (`rezultate.json`, `rezumat.md`, `raspunsuri.md` cu toate răspunsurile);
-- `raport/` – raportul final (PDF), sursa lui Markdown, fișierele de construire și auditul pre-execuție integral (`audit_preexecutie.md`); `raport/variante/` păstrează două variante de structură folosite la alegerea formatului raportului.
+- `raport/` – raportul final (PDF), sursa lui Markdown, fișierele de construire și auditul pre-execuție integral (`audit_preexecutie.md`).
 
 ## Cum se rulează
 
