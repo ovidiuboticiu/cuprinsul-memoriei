@@ -31,7 +31,7 @@ Rezultatele privesc două modele din aceeași familie, o memorie mică și curat
 - `scripts/` – codul (Python, doar biblioteca standard), testele automate și manifestul `SHA256SUMS`;
 - `data/` – memoria fictivă, sarcinile, planurile și jurnalele complete ale pilotului și ale rulării principale (fiecare apel, interogare, rezultat al uneltei și răspuns);
 - `rezultate/` – raportul pilotului și analiza principală (`rezultate.json`, `rezumat.md`, `raspunsuri.md` cu toate răspunsurile);
-- `raport/` – raportul final (PDF), sursa lui Markdown, fișierele de construire și auditul pre-execuție integral (`audit_preexecutie.md`).
+- `raport/` – raportul final (PDF), sursa lui Markdown, fișierele de construire și auditul pre-execuție integral (`audit/audit_preexecutie.md`).
 
 ## Cum se rulează
 
@@ -77,7 +77,11 @@ Rularea cu modelul folosește aceleași comenzi ca în protocol, cu `python3` ș
 
 ## Procesul
 
-Protocol și cod → audit pre-execuție unic (Codex, pe commitul `a622422`; textul integral în `raport/audit_preexecutie.md`) → corecturi → pilot (220 de rulări, fără corectură) → înghețare → rulare principală (620 de rulări valide, 1 decembrie 2026) → analiză rulată o singură dată → citirea manuală a tuturor răspunsurilor de către autor → raport → evaluare independentă a experimentului și a raportului (ChatGPT, cu acces la repo) → o singură revizie a raportului.
+Protocol și cod → audit pre-execuție unic (Codex, pe commitul `a622422`; textul integral în `raport/audit/audit_preexecutie.md`) → corecturi → pilot (220 de rulări, fără corectură) → înghețare → rulare principală (620 de rulări valide, 1 decembrie 2026) → analiză rulată o singură dată → citirea manuală a tuturor răspunsurilor de către autor → raport → evaluare independentă a experimentului și a raportului (ChatGPT, cu acces la repo) → o singură revizie a raportului.
+
+## Notă despre trimiterile din protocol, cod și audit
+
+Protocolul înghețat, codul și auditul de dinaintea rulării conțin trimiteri formate din litera L și un număr de două cifre. Sunt numerele unor reguli dintr-un catalog de lecții pe care autorul îl ține din experimentele anterioare, aplicate aici la proiectarea experimentului (de exemplu: verificarea modelului încărcat, jurnalul care nu se poate rescrie, analiza rulată o singură dată). Ele nu se mai pot scoate din protocol și din cod fără a schimba versiunea înghețată, verificată prin amprentele SHA-256, iar auditul e publicat în forma lui originală. Pentru înțelegerea experimentului nu e nevoie de catalog: fiecare regulă e descrisă în text acolo unde e aplicată.
 
 ## Licențe
 

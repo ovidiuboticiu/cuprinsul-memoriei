@@ -8,3 +8,9 @@ __pycache__/
 *.pyc
 # Rezervarea rulării (fișier de blocare local)
 data/.rezervare.lock
+raport/build/report.tex
+raport/build/report.pdf
+raport/build/*.log
+raport/build/*.aux
+raport/build/*.toc
+raport/build/*.out

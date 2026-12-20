@@ -5,6 +5,7 @@ title: "Caută un agent AI local în memoria lui dacă îi pui în prompt lista 
 authors:
   - family-names: "Boticiu"
     given-names: "Ovidiu"
+    affiliation: "Cercetător independent, România"
 version: "1.0"
 date-released: 2026-12-04
 url: "https://github.com/ovidiuboticiu/cuprinsul-memoriei"
@@ -26,6 +27,7 @@ preferred-citation:
   authors:
     - family-names: "Boticiu"
       given-names: "Ovidiu"
+      affiliation: "Cercetător independent, România"
   title: "Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?"
   year: 2026
   url: "https://github.com/ovidiuboticiu/cuprinsul-memoriei/blob/main/raport/raport_cuprinsul_memoriei.pdf"

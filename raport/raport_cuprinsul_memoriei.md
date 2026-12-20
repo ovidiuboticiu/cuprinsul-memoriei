@@ -154,7 +154,7 @@ O simulare făcută înainte de rulare (`scripts/estimare_ic.py`, orientativă, 
 
 ### 5.1 Audit
 
-Protocolul și codul au trecut printr-un singur audit pre-execuție, făcut de Codex (OpenAI), un instrument AI distinct de cel care a construit experimentul; auditul nu constituie evaluare inter pares umană. Auditul s-a făcut pe commitul `a622422` și este publicat integral în `raport/audit_preexecutie.md`. A avut 20 de constatări: 2 blocante, ambele de proces (comparația mini-pilotului cu pilotul după schimbarea unui text; analiza și rularea principală, care nu foloseau aceeași rezervare), 16 importante (conținutul sarcinilor, de exemplu o cheie greșită la PI06 și indicii independente de țintă; validitatea măsurii, care nu dovedește folosirea notiței; regula de credit diferită în C; oracolul; robustețea codului la erori și la jurnale întrerupte; etichetele simulării și ordinea regulilor de verdict; comanda pe Windows) și 2 minore. Autorul a adăugat trei puncte de mediu. Toate au fost corectate înainte de pilot, cu teste automate (31 de teste, toate trecute); niciuna nu a schimbat condițiile, măsurile sau regulile de decizie.
+Protocolul și codul au trecut printr-un singur audit pre-execuție, făcut de Codex (OpenAI), un instrument AI distinct de cel care a construit experimentul; auditul nu constituie evaluare inter pares umană. Auditul s-a făcut pe commitul `a622422` și este publicat integral în `raport/audit/audit_preexecutie.md`. A avut 20 de constatări: 2 blocante, ambele de proces (comparația mini-pilotului cu pilotul după schimbarea unui text; analiza și rularea principală, care nu foloseau aceeași rezervare), 16 importante (conținutul sarcinilor, de exemplu o cheie greșită la PI06 și indicii independente de țintă; validitatea măsurii, care nu dovedește folosirea notiței; regula de credit diferită în C; oracolul; robustețea codului la erori și la jurnale întrerupte; etichetele simulării și ordinea regulilor de verdict; comanda pe Windows) și 2 minore. Autorul a adăugat trei puncte de mediu. Toate au fost corectate înainte de pilot, cu teste automate (31 de teste, toate trecute); niciuna nu a schimbat condițiile, măsurile sau regulile de decizie.
 
 ### 5.2 Pilot și corectura
 
@@ -318,7 +318,7 @@ Un agent real ar trebui evaluat separat pe acuratețe, regăsire, cost și căut
 
 ### 7.6 Lecții de proces
 
-Procesul fix (un audit, un pilot, înghețare, o singură analiză) a funcționat fără corectură după pilot, iar testele de flux au prins înainte de pilot o eroare care ar fi oprit rularea principală. Lecțiile noi, trecute în catalogul de lecții al autorului (L22–L29):
+Procesul fix (un audit, un pilot, înghețare, o singură analiză) a funcționat fără corectură după pilot, iar testele de flux au prins înainte de pilot o eroare care ar fi oprit rularea principală. Lecțiile noi, păstrate de autor pentru experimentele următoare:
 
 - limita de tokeni a fost subestimată în pilot (1 din 220 de răspunsuri tăiate, față de 25 din 620);
 - reperele strategiilor naive, calculate la audit, nu au fost recalculate după corecturile din sarcini, iar raportul a preluat inițial cifre vechi; o evaluare independentă a raportului, făcută cu ChatGPT, a găsit această eroare și una la numărul trunchierilor din pilot;
@@ -520,7 +520,7 @@ Pe agenți locali mici (Qwen3.5 4B și 9B), cu o memorie de 40 de notițe și o 
 | Agregare | bootstrap pe notițe, 10.000 de extrageri, seed 20261130; `scripts/analiza.py` |
 | Seed-uri | o rulare pe sarcină, model și condiție; seed comun (`data/plan_principal.json`) |
 | Jurnale | `data/rulari_*.jsonl` (fiecare apel, interogare și rezultat), `data/sesiuni.jsonl` |
-| Înghețare și audit | tag `v1.0-inghetat` (`14d66d3`), `scripts/SHA256SUMS`; audit Codex pe `a622422` (`raport/audit_preexecutie.md`) |
+| Înghețare și audit | tag `v1.0-inghetat` (`14d66d3`), `scripts/SHA256SUMS`; audit Codex pe `a622422` (`raport/audit/audit_preexecutie.md`) |
 | Durată, hardware | pilot ≈ 1 h 20 min; principal ≈ 4 h 17 min; laptop Ryzen 7, 32 GB RAM, fără GPU dedicat (modelul exact al procesorului neînregistrat) |
 | Disponibilitate | repo public; CC BY 4.0 (conținut) și MIT (cod), detalii în `LICENSES.md` |
 
