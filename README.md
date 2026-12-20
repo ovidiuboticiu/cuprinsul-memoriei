@@ -1,5 +1,7 @@
 # Cuprinsul memoriei
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25463890.svg)](https://doi.org/10.5281/zenodo.25463890)
+
 **Summary (English, AI-assisted translation; the Romanian text is authoritative).** *Does a small local AI agent search its memory more if its prompt lists the stored notes?* This preregistered experiment compared four conditions on Qwen3.5 4B and 9B (LM Studio, CPU only), with a BM25 memory-search tool over 40 fictional Romanian notes: the tool alone (A); plus a generic memory reminder (D); plus a table of contents of the 40 note titles (B); and the relevant note given directly (C). On 60 requests whose need for memory was implicit, the primary comparison B − D was +10.0 percentage points for both models and **inconclusive** (95% CI −3.3 to +23.3 and −1.7 to +21.7). The secondary comparison B − A was +26.7 and +38.3 points, **clearly positive** for both models. With the reminder and titles, the smaller model searched unnecessarily on 3 of 10 general requests (0 with the tool alone, 7 with the reminder alone); the titles added about 211 prompt tokens over the reminder alone. All materials are in Romanian. Independent research assisted by AI; without human peer review. Report: [raport/raport_cuprinsul_memoriei.pdf](raport/raport_cuprinsul_memoriei.pdf).
 
 **Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?**
@@ -86,6 +88,8 @@ Protocolul înghețat, codul și auditul de dinaintea rulării conțin trimiteri
 ## Licențe
 
 Raportul, protocolul, documentația, memoria fictivă, sarcinile și datele sunt publicate sub **CC BY 4.0**, iar codul Python din `scripts/` sub **MIT**. Detaliile sunt în [LICENSES.md](LICENSES.md). Pentru citare: [CITATION.cff](CITATION.cff).
+
+**Citare:** Boticiu, O. (2026). *Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor? Un experiment preînregistrat cu Qwen3.5 4B și 9B, pe un laptop fără placă video* (v1.0-raport-final) [Raport tehnic]. Zenodo. https://doi.org/10.5281/zenodo.25463890
 
 ## Autor și mod de lucru
 
