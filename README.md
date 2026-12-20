@@ -1,6 +1,6 @@
 # Cuprinsul memoriei
 
-**Summary (English, AI-assisted translation; the Romanian text is authoritative).** *Does a small local AI agent search its memory more if its prompt lists the stored notes?* This preregistered experiment compared four conditions on Qwen3.5 4B and 9B (LM Studio, CPU only), with a BM25 memory-search tool over 40 fictional Romanian notes: the tool alone (A); plus a generic memory reminder (D); plus a table of contents of the 40 note titles (B); and the relevant note given directly (C). On 60 requests whose need for memory was implicit, the primary comparison B − D was +10.0 percentage points for both models and **inconclusive** (95% CI −3.3 to +23.3 and −1.7 to +21.7). The secondary comparison B − A was +26.7 and +38.3 points, **clearly positive** for both models, at a cost in unnecessary searches and about 211 extra prompt tokens per request. All materials are in Romanian. Independent research assisted by AI; without human peer review. Report: [raport/raport_cuprinsul_memoriei.pdf](raport/raport_cuprinsul_memoriei.pdf).
+**Summary (English, AI-assisted translation; the Romanian text is authoritative).** *Does a small local AI agent search its memory more if its prompt lists the stored notes?* This preregistered experiment compared four conditions on Qwen3.5 4B and 9B (LM Studio, CPU only), with a BM25 memory-search tool over 40 fictional Romanian notes: the tool alone (A); plus a generic memory reminder (D); plus a table of contents of the 40 note titles (B); and the relevant note given directly (C). On 60 requests whose need for memory was implicit, the primary comparison B − D was +10.0 percentage points for both models and **inconclusive** (95% CI −3.3 to +23.3 and −1.7 to +21.7). The secondary comparison B − A was +26.7 and +38.3 points, **clearly positive** for both models. With the reminder and titles, the smaller model searched unnecessarily on 3 of 10 general requests (0 with the tool alone, 7 with the reminder alone); the titles added about 211 prompt tokens over the reminder alone. All materials are in Romanian. Independent research assisted by AI; without human peer review. Report: [raport/raport_cuprinsul_memoriei.pdf](raport/raport_cuprinsul_memoriei.pdf).
 
 **Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?**
 
@@ -12,7 +12,7 @@ Experimentul nu studiază uitarea din antrenare: informația există mereu în m
 
 ## Rezultatele pe scurt
 
-Patru condiții, construite prin adăugare: **A** — doar unealta de căutare; **D** — A plus o frază care amintește de memorie și de când trebuie consultată; **B** — D plus lista celor 40 de titluri; **C** — D plus notița relevantă, dată direct (reper). Măsura preînregistrată: „literă corectă și notița-țintă prezentă în rezultatele căutării”, la 60 de cereri implicite.
+Patru condiții, construite prin adăugare: **A** — doar unealta de căutare; **D** — A plus o scurtă reamintire a memoriei și de când trebuie consultată; **B** — D plus lista celor 40 de titluri; **C** — D plus notița relevantă, dată direct (reper). Măsura preînregistrată: „literă corectă și notița-țintă prezentă în rezultatele căutării”, la 60 de cereri implicite.
 
 | Model | A | D | B | C |
 |---|---|---|---|---|
